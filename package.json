@@ -1,0 +1,17 @@
+{
+  "name": "meu-novo",
+  "version": "1.0.0",
+  "description": "Um portfólio interativo com tema futurista e espacial, criado para demonstrar habilidades em desenvolvimento web e criar uma experiência única para visitantes.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "framer-motion": "^12.18.1",
+    "gsap": "^3.13.0",
+    "lucide-react": "^0.518.0"
+  }
+}

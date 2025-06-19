@@ -1,0 +1,92 @@
+/* ScrollFloat Component Styles */
+.scroll-float {
+  overflow: visible;
+  display: block;
+}
+
+.scroll-float-text {
+  display: inline-block;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.scroll-float .char {
+  display: inline-block;
+  white-space: pre-wrap;
+  min-width: 0.1em; /* Para garantir que espaços sejam visíveis */
+  opacity: 1; /* Garantir visibilidade inicial */
+}
+
+/* Estilos específicos para diferentes elementos */
+.section-title .scroll-float-text {
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+  background: inherit;
+  background-clip: inherit;
+  -webkit-background-clip: inherit;
+  color: inherit;
+}
+
+.about-description.scroll-float .scroll-float-text,
+.contact-description.scroll-float .scroll-float-text {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.6;
+  color: inherit;
+}
+
+.timeline-content.scroll-float .scroll-float-text {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.icon-label.scroll-float .scroll-float-text {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+.construction-message.scroll-float .scroll-float-text {
+  font-size: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+.footer-text.scroll-float .scroll-float-text {
+  font-size: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .scroll-float-text {
+    font-size: clamp(1rem, 4vw, 2rem);
+  }
+}
+
+/* Performance optimizations */
+.scroll-float .char {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Suporte para diferentes breakpoints */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-float .char {
+    will-change: auto;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/*
+    Name: scroll-float
+    Author: Adeilton Lima
+    Description: Pequena biblioteca que criei para fazer um efeito de flutuação em elementos HTML. A biblioteca usa o GSAP para fazer a animação.
+    optimizations: A biblioteca usa o GSAP para fazer a animação, que é uma biblioteca de animação de alta performance. A biblioteca também usa o requestAnimationFrame para fazer a animação, que é a maneira mais eficiente de fazer animações em JavaScript.
+*/
