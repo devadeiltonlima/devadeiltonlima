@@ -83,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function() {
     startSubtitleRotation();
     initializeScrollAnimations();
     startCodeTypingAnimation();
+    initializeProjectsCarousel();
     
     // Inicializar ícones do Lucide
     if (typeof lucide !== 'undefined') {
@@ -151,26 +152,35 @@ function startTypingAnimation() {
         return;
     }
     
+    // Primeiro, preenchemos o elemento com o nome para garantir que algo seja exibido
+    typingElement.textContent = rotatingTexts[0]; // "Adeilton Lima"
+    
     try {
-        // Certifique-se que o RotatingText está disponível
-        if (typeof RotatingText === 'undefined') {
-            console.error('❌ RotatingText não está disponível!');
-            return;
-        }
-        
-        // Criar instância do RotatingText com os textos definidos
-        new RotatingText(typingElement, {
-            texts: rotatingTexts,
-            mainClassName: "px-2 sm:px-2 md:px-3 bg-transparent overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg",
-            staggerFrom: "last",
-            staggerDuration: 0.025,
-            splitLevelClassName: "overflow-hidden pb-0.5 sm:pb-1 md:pb-1",
-            rotationInterval: 2000
-        });
-        
-        console.log('✅ RotatingText inicializado com sucesso!');
+        // Esperar que o DOM esteja totalmente pronto
+        setTimeout(() => {
+            // Verificar se o RotatingText está disponível
+            if (typeof RotatingText === 'undefined') {
+                console.error('❌ RotatingText não está disponível!');
+                return;
+            }
+            
+            // Remover qualquer instância anterior
+            typingElement.innerHTML = '';
+            
+            // Criar nova instância do RotatingText com rotação simples
+            new RotatingText(typingElement, {
+                texts: rotatingTexts,
+                mainClassName: "typing-effect",
+                rotationInterval: 3000,
+                simpleRotation: true // Usar o novo modo de rotação simples
+            });
+            
+            console.log('✅ RotatingText inicializado com sucesso!');
+        }, 500); // Aumentar o delay para garantir que os scripts estejam carregados
     } catch (error) {
         console.error('❌ Erro ao inicializar RotatingText:', error);
+        // Fallback em caso de falha - mostra pelo menos o primeiro texto
+        typingElement.textContent = rotatingTexts[0];
     }
 }
 
@@ -640,5 +650,116 @@ setInterval(() => {
         addGlitchEffect();
     }
 }, 10000);
+
+// Função para inicializar o carousel de projetos
+function initializeProjectsCarousel() {
+    const carouselContainer = document.getElementById('projectsCarousel');
+    if (!carouselContainer) {
+        console.error('❌ Container do carousel não encontrado!');
+        return;
+    }
+    
+    try {
+        // Verificar se a classe Carousel está disponível
+        if (typeof Carousel === 'undefined') {
+            console.error('❌ Classe Carousel não está disponível!');
+            return;
+        }
+        
+        // Calcular largura responsiva baseada na tela
+        function getResponsiveWidth() {
+            const screenWidth = window.innerWidth;
+            if (screenWidth <= 480) return 300;
+            if (screenWidth <= 768) return 350;
+            if (screenWidth <= 1200) return 400;
+            return 400;
+        }
+        
+        // Inicializar o carousel com configuração responsiva
+        const projectsCarousel = new Carousel(carouselContainer, {
+            baseWidth: getResponsiveWidth(),
+            autoplay: true,
+            autoplayDelay: 4000,
+            pauseOnHover: true,
+            loop: true,
+            round: false,
+            items: [
+                {
+                    title: "Projeto Web Full-Stack",
+                    description: "Sistema completo com backend Python, API REST e frontend moderno com dashboard interativo.",
+                    id: 1,
+                    icon: "globe",
+                    status: "Em Produção"
+                },
+                {
+                    title: "API RESTful",
+                    description: "API robusta em Python com FastAPI, autenticação JWT e documentação automática.",
+                    id: 2,
+                    icon: "settings",
+                    status: "Em Produção"
+                },
+                {
+                    title: "Sistema de Automação",
+                    description: "Automatização de processos empresariais com Python, IA e integração com APIs externas.",
+                    id: 3,
+                    icon: "bot",
+                    status: "Em Produção"
+                },
+                {
+                    title: "Dashboard Analytics",
+                    description: "Visualização de dados em tempo real com gráficos interativos e métricas de performance.",
+                    id: 4,
+                    icon: "bar-chart-3",
+                    status: "Em Produção"
+                },
+                {
+                    title: "App Mobile Backend",
+                    description: "Backend escalável para aplicativo mobile com notificações push e sincronização offline.",
+                    id: 5,
+                    icon: "smartphone",
+                    status: "Em Produção"
+                }
+            ]
+        });
+        
+        // Reajustar carousel quando a janela é redimensionada
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (projectsCarousel) {
+                    // Destruir carousel atual
+                    projectsCarousel.destroy();
+                    
+                    // Recriar com nova largura
+                    setTimeout(() => {
+                        initializeProjectsCarousel();
+                    }, 100);
+                }
+            }, 250);
+        });
+        
+        console.log('✅ Carousel de projetos inicializado com sucesso!');
+        
+        // Inicializar ícones do Lucide após criação do carousel
+        setTimeout(() => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }, 500);
+        
+    } catch (error) {
+        console.error('❌ Erro ao inicializar carousel de projetos:', error);
+        
+        // Fallback: criar um projeto simples se o carousel falhar
+        carouselContainer.innerHTML = `
+            <div style="text-align: center; padding: 40px; border: 1px solid #555; border-radius: 16px; background: linear-gradient(135deg, #0D0716 0%, #1a0b2e 50%, #16213e 100%);">
+                <div style="font-size: 48px; margin-bottom: 16px;">🚀</div>
+                <h3 style="color: #fff; margin-bottom: 8px;">Projetos em Desenvolvimento</h3>
+                <p style="color: #b8b8b8; margin: 0;">Novos projetos sendo construídos com tecnologias modernas!</p>
+            </div>
+        `;
+    }
+}
 
 console.log('🌟 Cosmic Code Portfolio fully loaded! Press "A" for a surprise! 🚀');

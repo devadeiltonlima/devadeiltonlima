@@ -10,41 +10,42 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/shiny-text.css">
     <link rel="stylesheet" href="css/scroll-float.css">
-    <link rel="stylesheet" href="css/MagnetLines.css">
     <link rel="stylesheet" href="css/RotatingText.css">
+    <link rel="stylesheet" href="css/Carousel.css">
+    <link rel="stylesheet" href="css/ProfileCard.css">
+    <link rel="stylesheet" href="css/Dock.css">
+    <link rel="stylesheet" href="css/InfiniteMenu.css">
+    <link rel="stylesheet" href="css/interactive-hover-button.css">
+    <link rel="stylesheet" href="css/TextReveal.css">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Biblioteca OGL para efeitos de partículas -->
+    <script src="https://unpkg.com/ogl@1.0.11/dist/ogl.umd.js"></script>
+    <!-- gl-matrix para operações matemáticas 3D -->
+    <script src="https://unpkg.com/gl-matrix@3.4.3/gl-matrix-min.js"></script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
 </head>
 <body>
     <!-- Partículas de fundo -->
     <canvas id="particlesCanvas"></canvas>
+    <!-- Novo sistema de partículas OGL -->
+    <div id="newParticlesContainer" class="new-particles-container"></div>
+    <!-- Container para o efeito Aurora em dispositivos móveis -->
+    <div id="auroraContainer" class="aurora-container"></div>
     
     <!-- Cursor personalizado -->
     <div class="custom-cursor"></div>
     
-    <!-- Navigation -->
+    <!-- Navigation - Only Logo and Theme Toggle -->
     <nav class="nav">
         <div class="nav-container">
             <div class="nav-logo">
                 <span class="logo-text">devadeiltonlima</span>
             </div>
-            <div class="nav-menu" id="navMenu">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#about" class="nav-link">Sobre</a>
-                <a href="#projects" class="nav-link">Projetos</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#contact" class="nav-link">Contato</a>
-            </div>
             <div class="theme-toggle">
                 <button id="themeToggle" class="theme-btn"><i data-lucide="moon"></i></button>
             </div>
-            <button id="mobileMenuButton" class="mobile-menu-button" aria-label="Abrir menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
         </div>
     </nav>
 
@@ -58,15 +59,30 @@
                 <span class="dynamic-subtitle" id="dynamicSubtitle">Backend Developer | Python Explorer | AI Enthusiast</span>
             </p>
             <div class="hero-buttons">
-                <button class="btn-primary" onclick="scrollToSection('about')">
-                    <span>Explorar Galáxia</span>
-                    <div class="btn-glow"></div>
+                <button class="interactive-hover-btn btn-primary" onclick="scrollToSection('about')">
+                    <div class="btn-content">
+                        <div class="btn-dot"></div>
+                        <span class="btn-text">Explorar Galáxia</span>
+                    </div>
+                    <div class="btn-hover-content">
+                        <span>Explorar Galáxia</span>
+                        <i data-lucide="arrow-right" class="btn-arrow"></i>
+                    </div>
                 </button>
-                <button class="btn-secondary" onclick="scrollToSection('contact')">
-                    <span>Fazer Contato</span>
-                    <div class="btn-glow"></div>
+                <button class="interactive-hover-btn btn-secondary" onclick="scrollToSection('contact')">
+                    <div class="btn-content">
+                        <div class="btn-dot"></div>
+                        <span class="btn-text">Fazer Contato</span>
+                    </div>
+                    <div class="btn-hover-content">
+                        <span>Fazer Contato</span>
+                        <i data-lucide="arrow-right" class="btn-arrow"></i>
+                    </div>
                 </button>
             </div>
+        </div>
+        <div class="profile-card-container">
+            <div id="profileCard"></div>
         </div>
         <div class="hero-decoration">
             <div class="floating-code">
@@ -80,50 +96,25 @@
     <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-gradient">Sobre Mim</span>
-                <div class="title-underline"></div>
-            </h2>
+            <h2 class="section-title text-reveal">Sobre Mim</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p class="about-description">
                         Iniciante em Python, futuro Engenheiro de Software em agosto/2025.
                         Construindo meus primeiros projetos e explorando o universo da programação! <i data-lucide="rocket" style="display: inline; width: 1em; height: 1em;"></i>
                     </p>
-                    <button class="ai-chat-btn" onclick="openAIChat()">
-                        <span><i data-lucide="bot" style="display: inline; width: 1em; height: 1em; margin-right: 0.5em;"></i>Converse com meu AI</span>
-                        <div class="btn-glow"></div>
+                    <button class="interactive-hover-btn btn-ai" onclick="openAIChat()">
+                        <div class="btn-content">
+                            <div class="btn-dot"></div>
+                            <span class="btn-text"><i data-lucide="bot" style="display: inline; width: 1em; height: 1em; margin-right: 0.5em;"></i>Converse com meu AI</span>
+                        </div>
+                        <div class="btn-hover-content">
+                            <span><i data-lucide="bot" style="display: inline; width: 1em; height: 1em; margin-right: 0.5em;"></i>Converse com meu AI</span>
+                            <i data-lucide="arrow-right" class="btn-arrow"></i>
+                        </div>
                     </button>
                 </div>
-                <div class="timeline">
-                    <div class="timeline-item" data-aos="fade-up" data-delay="100">
-                        <div class="timeline-icon">
-                            <i data-lucide="snake"></i>
-                        </div>
-                        <div class="timeline-content">
-                            <h3>Estudando Python</h3>
-                            <p>Aprendendo fundamentos e estruturas de dados</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item" data-aos="fade-up" data-delay="200">
-                        <div class="timeline-icon">
-                            <i data-lucide="zap"></i>
-                        </div>
-                        <div class="timeline-content">
-                            <h3>Primeiro Projeto</h3>
-                            <p>Desenvolvendo aplicações práticas</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item" data-aos="fade-up" data-delay="300">
-                        <div class="timeline-icon">
-                            <i data-lucide="target"></i>
-                        </div>
-                        <div class="timeline-content">
-                            <h3>Engenheiro de Software</h3>
-                            <p>Meta para agosto/2025</p>
-                        </div>
-                    </div>
-                </div>
+                <div id="infiniteMenuContainer" style="height: 600px; width: 100%; margin-top: 2rem;"></div>
             </div>
         </div>
     </section>
@@ -131,39 +122,9 @@
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-gradient">Projetos</span>
-                <div class="title-underline"></div>
-            </h2>
-            <div class="projects-grid">
-                <div class="project-card construction">
-                    <div class="card-header">
-                        <div class="construction-icon"><i data-lucide="construction"></i></div>
-                        <h3>Projeto em Construção</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="code-animation">
-                            <div class="code-line">
-                                <span class="code-typing" data-text="def build_amazing_project():"></span>
-                            </div>
-                            <div class="code-line">
-                                <span class="code-typing" data-text="    while learning:"></span>
-                            </div>
-                            <div class="code-line">
-                                <span class="code-typing" data-text="        code()"></span>
-                            </div>
-                            <div class="code-line">
-                                <span class="code-typing" data-text="        improve()"></span>
-                            </div>
-                            <div class="code-line">
-                                <span class="code-typing" data-text="    return 'Success!'"></span>
-                            </div>
-                        </div>
-                        <p class="construction-message">
-                            Atualizando minha galáxia de projetos em breve! <i data-lucide="rocket" style="display: inline; width: 1em; height: 1em;"></i>
-                        </p>
-                    </div>
-                </div>
+            <h2 class="section-title text-reveal">Projetos</h2>
+            <div class="projects-carousel-container">
+                <div id="projectsCarousel" class="projects-carousel"></div>
             </div>
         </div>
     </section>
@@ -171,10 +132,7 @@
     <!-- Skills Section -->
     <section id="skills" class="skills">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-gradient">Sistema Solar de Skills</span>
-                <div class="title-underline"></div>
-            </h2>
+            <h2 class="section-title text-reveal">Sistema Solar de Skills</h2>
             <div class="solar-system">
                 <div class="sun">
                     <div class="sun-core">
@@ -230,10 +188,7 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-gradient">Comunicação Intergaláctica</span>
-                <div class="title-underline"></div>
-            </h2>
+            <h2 class="section-title text-reveal">Comunicação Intergaláctica</h2>
             <div class="contact-content">
                 <p class="contact-description">
                     Pronto para uma nova aventura? Vamos construir algo incrível juntos!
@@ -308,12 +263,113 @@
     <!-- Easter Egg Rain -->
     <div id="easterEggRain" class="easter-egg-rain"></div>
 
+    <!-- Navigation Dock -->
+    <div id="navigationDock"></div>
+
     <script src="js/particles.js"></script>
-    <script src="js/MagnetLines.js"></script>
     <script src="js/shiny-text.js"></script>
     <script src="js/text-pressure.js"></script>
     <script src="js/scroll-float.js"></script>
     <script src="js/RotatingText.js"></script>
+    <script src="js/Carousel.js"></script>
+    <script src="js/ProfileCard.js"></script>
+    <script src="js/Dock.js"></script>
+    <script src="js/InfiniteMenu.js"></script>
+    <script src="js/TextReveal.js"></script>
     <script src="js/script.js"></script>
+    <script>
+        // Inicializar ProfileCard e Dock após o carregamento da página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Aguardar um pouco para garantir que todos os elementos estão carregados
+            setTimeout(() => {
+                createProfileCard('profileCard', {
+                    avatarUrl: './minha_foto.png',
+                    name: 'Adeilton Lima',
+                    title: 'Backend Developer',
+                    handle: 'devadeiltonlima',
+                    status: 'Online',
+                    contactText: 'Contato',
+                    showUserInfo: true,
+                    enableTilt: true
+                });
+
+                // Inicializar Dock de navegação
+                const dockItems = [
+                    { 
+                        icon: 'home', 
+                        label: 'Home', 
+                        onClick: () => scrollToSection('home') 
+                    },
+                    { 
+                        icon: 'user', 
+                        label: 'Sobre', 
+                        onClick: () => scrollToSection('about') 
+                    },
+                    { 
+                        icon: 'folder', 
+                        label: 'Projetos', 
+                        onClick: () => scrollToSection('projects') 
+                    },
+                    { 
+                        icon: 'zap', 
+                        label: 'Skills', 
+                        onClick: () => scrollToSection('skills') 
+                    },
+                    { 
+                        icon: 'mail', 
+                        label: 'Contato', 
+                        onClick: () => scrollToSection('contact') 
+                    }
+                ];
+
+                createDock('navigationDock', {
+                    items: dockItems,
+                    panelHeight: 68,
+                    baseItemSize: 50,
+                    magnification: 70
+                });
+
+                // Inicializar InfiniteMenu
+                const infiniteMenuItems = [
+                    {
+                        image: './icones/python.png',
+                        title: 'Python',
+                        description: 'Explorando a linguagem que mais amo',
+                        link: '#python'
+                    },
+                    {
+                        image: './icones/js.png',
+                        title: 'JavaScript',
+                        description: 'Aprendendo a magia do frontend',
+                        link: '#javascript'
+                    },
+                    {
+                        image: './icones/html5.png',
+                        title: 'HTML5',
+                        description: 'Estruturando a web moderna',
+                        link: '#html5'
+                    },
+                    {
+                        image: './icones/css3.png',
+                        title: 'CSS3',
+                        description: 'Criando interfaces bonitas e responsivas',
+                        link: '#css3'
+                    }
+                ];
+
+                setTimeout(() => {
+                    createInfiniteMenu('infiniteMenuContainer', {
+                        items: infiniteMenuItems,
+                        height: '600px'
+                    });
+                }, 500);
+
+                // Inicializar ícones Lucide após criar o dock
+                setTimeout(() => {
+                    lucide.createIcons();
+                }, 200);
+            }, 100);
+        });
+    </script>
 </body>
 </html>

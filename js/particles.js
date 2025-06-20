@@ -1,11 +1,12 @@
-class ParticleSystem {
+// Sistema de partículas simplificado e funcional usando Canvas 2D
+class SimpleParticleSystem {
     constructor(canvas) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
         this.particles = [];
         this.connections = [];
         this.mouse = { x: 0, y: 0 };
-        this.maxParticles = 100;
+        this.maxParticles = 200;
         this.connectionDistance = 120;
         this.mouseRadius = 150;
         
@@ -30,7 +31,7 @@ class ParticleSystem {
     createParticles() {
         this.particles = [];
         
-        // Criar partículas principais (estrelas)
+        // Criar partículas principais
         for (let i = 0; i < this.maxParticles; i++) {
             this.particles.push({
                 x: Math.random() * this.canvas.width,
@@ -42,21 +43,6 @@ class ParticleSystem {
                 twinkle: Math.random() * Math.PI * 2,
                 twinkleSpeed: Math.random() * 0.02 + 0.01,
                 type: 'star'
-            });
-        }
-        
-        // Adicionar algumas partículas especiais (nebulosas)
-        for (let i = 0; i < 10; i++) {
-            this.particles.push({
-                x: Math.random() * this.canvas.width,
-                y: Math.random() * this.canvas.height,
-                vx: (Math.random() - 0.5) * 0.2,
-                vy: (Math.random() - 0.5) * 0.2,
-                size: Math.random() * 20 + 10,
-                brightness: Math.random() * 0.3 + 0.1,
-                twinkle: Math.random() * Math.PI * 2,
-                twinkleSpeed: Math.random() * 0.01 + 0.005,
-                type: 'nebula'
             });
         }
     }
@@ -114,9 +100,6 @@ class ParticleSystem {
                 const particleA = this.particles[i];
                 const particleB = this.particles[j];
                 
-                // Só conectar estrelas (não nebulosas)
-                if (particleA.type !== 'star' || particleB.type !== 'star') continue;
-                
                 const dx = particleA.x - particleB.x;
                 const dy = particleA.y - particleB.y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
@@ -140,52 +123,34 @@ class ParticleSystem {
             
             this.ctx.save();
             
-            if (particle.type === 'star') {
-                // Desenhar estrela com brilho
-                const gradient = this.ctx.createRadialGradient(
-                    particle.x, particle.y, 0,
-                    particle.x, particle.y, particle.size * 3
-                );
-                
-                // Cores baseadas no tema
-                const isLightTheme = document.body.classList.contains('light-theme');
-                if (isLightTheme) {
-                    gradient.addColorStop(0, `rgba(139, 92, 246, ${alpha})`);
-                    gradient.addColorStop(0.5, `rgba(139, 92, 246, ${alpha * 0.5})`);
-                    gradient.addColorStop(1, `rgba(139, 92, 246, 0)`);
-                } else {
-                    gradient.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
-                    gradient.addColorStop(0.5, `rgba(6, 182, 212, ${alpha * 0.5})`);
-                    gradient.addColorStop(1, `rgba(6, 182, 212, 0)`);
-                }
-                
-                this.ctx.fillStyle = gradient;
-                this.ctx.beginPath();
-                this.ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
-                this.ctx.fill();
-                
-                // Núcleo da estrela
-                this.ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-                this.ctx.beginPath();
-                this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-                this.ctx.fill();
-                
-            } else if (particle.type === 'nebula') {
-                // Desenhar nebulosa
-                const gradient = this.ctx.createRadialGradient(
-                    particle.x, particle.y, 0,
-                    particle.x, particle.y, particle.size
-                );
-                
-                gradient.addColorStop(0, `rgba(139, 92, 246, ${alpha * 0.3})`);
-                gradient.addColorStop(0.5, `rgba(6, 182, 212, ${alpha * 0.2})`);
+            // Desenhar estrela com brilho
+            const gradient = this.ctx.createRadialGradient(
+                particle.x, particle.y, 0,
+                particle.x, particle.y, particle.size * 3
+            );
+            
+            // Cores baseadas no tema
+            const isLightTheme = document.body.classList.contains('light-theme');
+            if (isLightTheme) {
+                gradient.addColorStop(0, `rgba(139, 92, 246, ${alpha})`);
+                gradient.addColorStop(0.5, `rgba(139, 92, 246, ${alpha * 0.5})`);
                 gradient.addColorStop(1, `rgba(139, 92, 246, 0)`);
-                
-                this.ctx.fillStyle = gradient;
-                this.ctx.beginPath();
-                this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-                this.ctx.fill();
+            } else {
+                gradient.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+                gradient.addColorStop(0.5, `rgba(6, 182, 212, ${alpha * 0.5})`);
+                gradient.addColorStop(1, `rgba(6, 182, 212, 0)`);
             }
+            
+            this.ctx.fillStyle = gradient;
+            this.ctx.beginPath();
+            this.ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
+            this.ctx.fill();
+            
+            // Núcleo da estrela
+            this.ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+            this.ctx.beginPath();
+            this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            this.ctx.fill();
             
             this.ctx.restore();
         });
@@ -205,67 +170,6 @@ class ParticleSystem {
         });
     }
     
-    drawConstellations() {
-        // Desenhar algumas constelações predefinidas
-        const constellations = [
-            // Constelação pequena no canto superior direito
-            [
-                { x: this.canvas.width * 0.8, y: this.canvas.height * 0.15 },
-                { x: this.canvas.width * 0.85, y: this.canvas.height * 0.12 },
-                { x: this.canvas.width * 0.9, y: this.canvas.height * 0.18 },
-                { x: this.canvas.width * 0.87, y: this.canvas.height * 0.22 }
-            ],
-            // Constelação no meio-esquerda
-            [
-                { x: this.canvas.width * 0.1, y: this.canvas.height * 0.4 },
-                { x: this.canvas.width * 0.15, y: this.canvas.height * 0.35 },
-                { x: this.canvas.width * 0.12, y: this.canvas.height * 0.45 },
-                { x: this.canvas.width * 0.18, y: this.canvas.height * 0.42 }
-            ]
-        ];
-        
-        const isLightTheme = document.body.classList.contains('light-theme');
-        const color = isLightTheme ? '139, 92, 246' : '6, 182, 212';
-        
-        constellations.forEach(constellation => {
-            this.ctx.strokeStyle = `rgba(${color}, 0.4)`;
-            this.ctx.lineWidth = 1;
-            this.ctx.setLineDash([2, 3]);
-            
-            this.ctx.beginPath();
-            constellation.forEach((point, index) => {
-                if (index === 0) {
-                    this.ctx.moveTo(point.x, point.y);
-                } else {
-                    this.ctx.lineTo(point.x, point.y);
-                }
-            });
-            this.ctx.stroke();
-            this.ctx.setLineDash([]);
-            
-            // Desenhar estrelas da constelação
-            constellation.forEach(point => {
-                this.ctx.fillStyle = `rgba(255, 255, 255, 0.8)`;
-                this.ctx.beginPath();
-                this.ctx.arc(point.x, point.y, 2, 0, Math.PI * 2);
-                this.ctx.fill();
-                
-                // Brilho ao redor
-                const gradient = this.ctx.createRadialGradient(
-                    point.x, point.y, 0,
-                    point.x, point.y, 8
-                );
-                gradient.addColorStop(0, `rgba(${color}, 0.5)`);
-                gradient.addColorStop(1, `rgba(${color}, 0)`);
-                
-                this.ctx.fillStyle = gradient;
-                this.ctx.beginPath();
-                this.ctx.arc(point.x, point.y, 8, 0, Math.PI * 2);
-                this.ctx.fill();
-            });
-        });
-    }
-    
     animate() {
         // Limpar canvas
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -275,73 +179,55 @@ class ParticleSystem {
         this.findConnections();
         this.drawConnections();
         this.drawParticles();
-        this.drawConstellations();
         
         // Próximo frame
         requestAnimationFrame(() => this.animate());
+    }
+    
+    destroy() {
+        // Cleanup se necessário
+        if (this.canvas && this.canvas.parentNode) {
+            this.canvas.parentNode.removeChild(this.canvas);
+        }
     }
 }
 
 // Inicializar sistema de partículas quando o DOM estiver pronto
 document.addEventListener('DOMContentLoaded', () => {
-    const canvas = document.getElementById('particlesCanvas');
-    if (canvas) {
-        new ParticleSystem(canvas);
-    }
+    console.log('🚀 Iniciando sistema de partículas...');
+    
+    setTimeout(() => {
+        // Esconder/remover sistemas antigos
+        const oldCanvas = document.getElementById('particlesCanvas');
+        const auroraContainer = document.getElementById('auroraContainer');
+        const magnetContainer = document.getElementById('magnetLinesContainer');
+        const newParticlesContainer = document.getElementById('newParticlesContainer');
+        
+        if (oldCanvas) oldCanvas.style.display = 'none';
+        if (auroraContainer) auroraContainer.style.display = 'none';
+        if (magnetContainer) magnetContainer.style.display = 'none';
+        if (newParticlesContainer) newParticlesContainer.style.display = 'none';
+        
+        // Usar o canvas existente ou criar um novo
+        let canvas = oldCanvas;
+        if (!canvas) {
+            canvas = document.createElement('canvas');
+            canvas.id = 'particlesCanvas';
+            document.body.appendChild(canvas);
+        } else {
+            canvas.style.display = 'block';
+        }
+        
+        // Inicializar o novo sistema
+        window.particleSystem = new SimpleParticleSystem(canvas);
+        console.log('✅ Sistema de partículas inicializado com sucesso!');
+        
+    }, 100);
 });
 
-// Função para criar efeito de meteoro ocasional
-function createMeteor() {
-    const canvas = document.getElementById('particlesCanvas');
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    const startX = Math.random() * canvas.width;
-    const startY = -10;
-    const endX = startX + (Math.random() * 200 + 100);
-    const endY = Math.random() * canvas.height * 0.5;
-    
-    let progress = 0;
-    const speed = 0.02;
-    
-    function animateMeteor() {
-        if (progress >= 1) return;
-        
-        progress += speed;
-        const currentX = startX + (endX - startX) * progress;
-        const currentY = startY + (endY - startY) * progress;
-        
-        // Rastro do meteoro
-        const gradient = ctx.createLinearGradient(
-            currentX - 20, currentY - 20,
-            currentX + 20, currentY + 20
-        );
-        gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        gradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.8)');
-        gradient.addColorStop(1, 'rgba(139, 92, 246, 0.4)');
-        
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(currentX - 15, currentY - 15);
-        ctx.lineTo(currentX + 5, currentY + 5);
-        ctx.stroke();
-        
-        // Núcleo do meteoro
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.beginPath();
-        ctx.arc(currentX, currentY, 2, 0, Math.PI * 2);
-        ctx.fill();
-        
-        setTimeout(() => animateMeteor(), 16);
+// Cleanup no unload
+window.addEventListener('beforeunload', () => {
+    if (window.particleSystem && typeof window.particleSystem.destroy === 'function') {
+        window.particleSystem.destroy();
     }
-    
-    animateMeteor();
-}
-
-// Criar meteoro aleatoriamente
-setInterval(() => {
-    if (Math.random() < 0.1) { // 10% de chance a cada 5 segundos
-        createMeteor();
-    }
-}, 5000);
+});

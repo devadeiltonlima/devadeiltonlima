@@ -80,17 +80,53 @@ body.light-theme {
     pointer-events: none;
 }
 
+/* Novo sistema de partículas OGL */
+.new-particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.new-particles-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
 /* Responsividade para efeitos de fundo */
 @media (min-width: 769px) {
-    /* Desktop: esconder partículas */
+    /* Desktop: usar novo sistema de partículas */
     #particlesCanvas {
         display: none !important;
+    }
+    
+    .aurora-container {
+        display: none !important;
+    }
+    
+    .new-particles-container {
+        display: block !important;
     }
 }
 
 @media (max-width: 768px) {
-    /* Mobile: mostrar partículas, esconder MagnetLines */
+    /* Mobile: usar novo sistema de partículas */
     #particlesCanvas {
+        display: none !important;
+    }
+    
+    .aurora-container {
+        display: none !important;
+    }
+    
+    .new-particles-container {
         display: block !important;
     }
     
@@ -828,7 +864,7 @@ section {
 .footer {
     background: var(--secondary-bg);
     text-align: center;
-    padding: 2rem 0;
+    padding: 2rem 0 6rem 0; /* Adiciona espaço extra na parte inferior para o dock */
     border-top: 1px solid rgba(139, 92, 246, 0.3);
 }
 
@@ -1047,6 +1083,39 @@ section {
     }
 }
 
+/* Adiciona estilo para a animação de digitação */
+.typing-effect {
+    display: inline-block;
+    font-weight: 700;
+    background: linear-gradient(to right, #8b5cf6, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+
+#typingText {
+    min-height: 64px;
+    display: inline-block;
+}
+
+/* Estilos para os elementos do RotatingText */
+.text-rotate-element {
+    display: inline-block;
+}
+
+.text-rotate-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
     .nav-container {
@@ -1188,4 +1257,54 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--accent-cyan);
+}
+
+/* Estilos para o efeito Aurora em dispositivos móveis */
+.aurora-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+  overflow: hidden;
+}
+
+.aurora-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Controle de visibilidade para desktop vs mobile */
+@media (min-width: 769px) {
+  /* Desktop: mostrar partículas, esconder aurora */
+  #particlesCanvas {
+    display: block !important;
+  }
+  
+  .aurora-container {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mobile: mostrar aurora, esconder partículas */
+  #particlesCanvas {
+    display: none !important;
+  }
+  
+  .aurora-container {
+    display: block !important;
+  }
+  
+  #magnetLinesContainer,
+  .magnetLines-container {
+    display: none !important;
+  }
 }

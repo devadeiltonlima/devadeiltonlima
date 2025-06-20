@@ -22,6 +22,7 @@ class RotatingText {
       loop: true,
       auto: true,
       splitBy: "characters",
+      simpleRotation: false, // Nova opção para rotação simples
       onNext: null,
       mainClassName: "",
       splitLevelClassName: "",
@@ -162,7 +163,27 @@ class RotatingText {
     srText.textContent = this.props.texts[this.currentTextIndex];
     this.element.appendChild(srText);
 
-    // Criar container principal
+    // Modo de rotação simples - sem animação por caracteres
+    if (this.props.simpleRotation) {
+      const textElement = document.createElement('div');
+      textElement.className = cn("text-rotate", this.props.mainClassName);
+      textElement.textContent = this.props.texts[this.currentTextIndex];
+      textElement.style.opacity = '0';
+      
+      this.element.appendChild(textElement);
+      
+      // Fade in animation
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          textElement.style.transition = 'opacity 0.5s ease';
+          textElement.style.opacity = '1';
+        });
+      });
+      
+      return;
+    }
+
+    // Criar container principal para o modo de animação padrão
     const container = document.createElement('div');
     container.className = cn(
       this.props.splitBy === "lines" ? "text-rotate-lines" : "text-rotate"
