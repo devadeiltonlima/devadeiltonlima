@@ -4,6 +4,7 @@ let typingIndex = 0;
 let isTyping = false;
 let currentSubtitleIndex = 0;
 let easterEggActive = false;
+let isScrolling = false;
 
 // Configuração da API do Gemini
 const GEMINI_API_KEY = 'AIzaSyBAlRox30y15REpROHbzVCa-Bl5BSNO200';
@@ -38,7 +39,7 @@ function getSystemPrompt() {
    - Bom: "Tô focando em Python agora, ainda aprendendo, mas já consigo fazer uns scripts legais!"
 
 2. **Contexto atual (SEMPRE INCLUIR):**
-   - Hoje é ${currentDateTime}. Adeilton começará como Engenheiro de Software em **agosto de 2024**.
+   - Hoje é ${currentDateTime}. Adeilton começará como Engenheiro de Software em **agosto de 2025**.
    - Ele está no início da carreira, construindo projetos aos poucos. Não invente experiências.
 
 3. **Se não souber:** Diga: "Ainda não tenho experiência com isso, mas é algo que quero aprender!".
@@ -51,7 +52,7 @@ function getSystemPrompt() {
 - Nome completo: Adeilton Corrêa Lima
 - Desenvolvedor backend júnior especializado em Python
 - Skills: Python (85%), SQL (65%), Git (70%), JavaScript (45%)
-- Meta: Tornar-se Engenheiro de Software em agosto de 2024
+- Meta: Tornar-se Engenheiro de Software em agosto de 2025
 - Personalidade: Entusiasta da tecnologia, humilde, sempre aprendendo
 - Projetos: Desenvolvendo primeiros projetos em Python
 - Interesses: Programação, IA, novas tecnologias
@@ -79,11 +80,11 @@ const subtitles = [
 document.addEventListener('DOMContentLoaded', function() {
     initializePortfolio();
     setupEventListeners();
-    startTypingAnimation();
-    startSubtitleRotation();
+    checkDeviceSize();
     initializeScrollAnimations();
-    startCodeTypingAnimation();
-    initializeProjectsCarousel();
+    initializeTypingEffect();
+    initializeTimeline();
+    initializeSkillsAnimations();
     
     // Inicializar ícones do Lucide
     if (typeof lucide !== 'undefined') {
@@ -93,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Função principal de inicialização
 function initializePortfolio() {
-    console.log('🚀 Cosmic Code Portfolio initialized!');
+    console.log('🚀 Portfolio inicializado!');
     
     // Adicionar classe de fade-in aos elementos
     const sections = document.querySelectorAll('section');
@@ -105,8 +106,27 @@ function initializePortfolio() {
             section.style.transition = 'all 0.6s ease-out';
             section.style.opacity = '1';
             section.style.transform = 'translateY(0)';
-        }, index * 200);
+        }, 300 + index * 200);
     });
+}
+
+// Verificar tamanho do dispositivo e ajustar elementos conforme necessário
+function checkDeviceSize() {
+    const isMobile = window.innerWidth <= 768;
+    const isTablet = window.innerWidth <= 1024 && window.innerWidth > 768;
+    const isDesktop = window.innerWidth > 1024;
+    
+    // Ajustar elementos com base no tamanho da tela
+    if (isMobile) {
+        console.log('📱 Visualização mobile detectada');
+        // Ajustes específicos para mobile
+    } else if (isTablet) {
+        console.log('📱 Visualização tablet detectada');
+        // Ajustes específicos para tablet
+    } else {
+        console.log('🖥️ Visualização desktop detectada');
+        // Ajustes específicos para desktop
+    }
 }
 
 // Setup de event listeners
@@ -116,114 +136,158 @@ function setupEventListeners() {
         link.addEventListener('click', handleNavigation);
     });
     
-    // Botão de tema
-    const themeToggle = document.getElementById('themeToggle');
-    if (themeToggle) {
-        themeToggle.addEventListener('click', toggleTheme);
+    // Toggle do menu mobile
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    const mobileMenuOverlay = document.createElement('div');
+    mobileMenuOverlay.classList.add('mobile-menu-overlay');
+    document.body.appendChild(mobileMenuOverlay);
+    
+    navToggle.addEventListener('click', () => {
+        navToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+        mobileMenuOverlay.classList.toggle('active');
+        document.body.classList.toggle('menu-open');
+    });
+    
+    // Fechar menu ao clicar em um link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                closeMenu();
+            }
+        });
+    });
+    
+    // Header scroll effect com debounce
+    let scrollTimeout;
+    window.addEventListener('scroll', function() {
+        if (scrollTimeout) {
+            window.cancelAnimationFrame(scrollTimeout);
+        }
+        
+        scrollTimeout = window.requestAnimationFrame(function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    });
+    
+    // Formulário de contato
+    const contactForm = document.querySelector('.contato-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulação de envio
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando...';
+            
+            setTimeout(() => {
+                alert('Mensagem enviada com sucesso! Entrarei em contato em breve.');
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }, 1500);
+        });
     }
-
-    // Botão de menu mobile
-    const mobileMenuButton = document.getElementById('mobileMenuButton');
-    if (mobileMenuButton) {
-        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+    
+    // Animação das barras de progresso ao entrar na viewport
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const progressBars = entry.target.querySelectorAll('.skill-progress');
+                progressBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 200);
+                });
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    const skillsSection = document.querySelector('.habilidades-atuais');
+    if (skillsSection) {
+        observer.observe(skillsSection);
     }
-    
-    // Modal de chat com IA
-    setupAIChatModal();
-    
-    // Easter egg - tecla 'A'
-    document.addEventListener('keydown', handleEasterEgg);
-    
-    // Hover effects nos planetas
-    setupPlanetHoverEffects();
-    
-    // Animações de scroll
-    window.addEventListener('scroll', handleScrollAnimations);
     
     // Redimensionamento da janela
-    window.addEventListener('resize', handleWindowResize);
-}
+    window.addEventListener('resize', function() {
+        checkDeviceSize();
+    });
 
-// Função para inicializar o RotatingText
-function startTypingAnimation() {
-    const typingElement = document.getElementById('typingText');
-    if (!typingElement) {
-        console.error('❌ Elemento typingText não encontrado!');
-        return;
-    }
-    
-    // Primeiro, preenchemos o elemento com o nome para garantir que algo seja exibido
-    typingElement.textContent = rotatingTexts[0]; // "Adeilton Lima"
-    
-    try {
-        // Esperar que o DOM esteja totalmente pronto
-        setTimeout(() => {
-            // Verificar se o RotatingText está disponível
-            if (typeof RotatingText === 'undefined') {
-                console.error('❌ RotatingText não está disponível!');
-                return;
-            }
-            
-            // Remover qualquer instância anterior
-            typingElement.innerHTML = '';
-            
-            // Criar nova instância do RotatingText com rotação simples
-            new RotatingText(typingElement, {
-                texts: rotatingTexts,
-                mainClassName: "typing-effect",
-                rotationInterval: 3000,
-                simpleRotation: true // Usar o novo modo de rotação simples
-            });
-            
-            console.log('✅ RotatingText inicializado com sucesso!');
-        }, 500); // Aumentar o delay para garantir que os scripts estejam carregados
-    } catch (error) {
-        console.error('❌ Erro ao inicializar RotatingText:', error);
-        // Fallback em caso de falha - mostra pelo menos o primeiro texto
-        typingElement.textContent = rotatingTexts[0];
-    }
-}
-
-// Rotação de subtítulos
-function startSubtitleRotation() {
-    const subtitleElement = document.getElementById('dynamicSubtitle');
-    if (!subtitleElement) return;
-    
-    function rotateSubtitle() {
-        subtitleElement.style.opacity = '0';
-        subtitleElement.style.transform = 'translateY(20px)';
+    // Adicionar StarBorder aos links de navegação
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        // Criar um wrapper para o StarBorder
+        const starBorderWrapper = document.createElement('div');
+        starBorderWrapper.className = 'star-border-wrapper';
         
+        // Clonar o link e inserir o wrapper
+        const clonedLink = link.cloneNode(true);
+        link.parentNode.replaceChild(starBorderWrapper, link);
+        starBorderWrapper.appendChild(clonedLink);
+
+        // Adicionar estilos para o wrapper
+        starBorderWrapper.style.display = 'inline-block';
+        starBorderWrapper.style.margin = '0 0.5rem';
+    });
+}
+
+// Função para fechar o menu
+function closeMenu() {
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    const overlay = document.querySelector('.mobile-menu-overlay');
+    
+    if (navToggle) navToggle.classList.remove('active');
+    if (navMenu) navMenu.classList.remove('active');
+    document.body.classList.remove('menu-open');
+    
+    if (overlay) {
+        overlay.classList.remove('active');
         setTimeout(() => {
-            currentSubtitleIndex = (currentSubtitleIndex + 1) % subtitles.length;
-            subtitleElement.textContent = subtitles[currentSubtitleIndex];
-            subtitleElement.style.opacity = '1';
-            subtitleElement.style.transform = 'translateY(0)';
+            overlay.remove();
         }, 300);
     }
-    
-    setInterval(rotateSubtitle, 4000);
 }
 
 // Navegação suave
 function handleNavigation(e) {
     e.preventDefault();
-    const targetId = e.target.getAttribute('href').substring(1);
+    const targetId = this.getAttribute('href');
     scrollToSection(targetId);
 }
 
-function scrollToSection(sectionId) {
-    const section = document.getElementById(sectionId);
-    if (section) {
-        section.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-    }
-    // Fecha o menu mobile após clicar em um link
-    const navMenu = document.getElementById('navMenu');
-    if (navMenu.classList.contains('active')) {
-        navMenu.classList.remove('active');
-    }
+function scrollToSection(targetId) {
+    if (!targetId) return;
+    
+    const targetSection = document.querySelector(targetId);
+    if (!targetSection) return;
+    
+    const offsetTop = targetSection.offsetTop;
+    const headerHeight = document.querySelector('.header').offsetHeight;
+    
+    if (isScrolling) return;
+    isScrolling = true;
+    
+    window.scrollTo({
+        top: offsetTop - headerHeight, // Ajuste para o header fixo
+        behavior: 'smooth'
+    });
+    
+    setTimeout(() => {
+        isScrolling = false;
+    }, 1000);
 }
 
 // Toggle de tema
@@ -244,12 +308,6 @@ function toggleTheme() {
     
     // Salvar preferência
     localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
-}
-
-// Toggle do menu mobile
-function toggleMobileMenu() {
-    const navMenu = document.getElementById('navMenu');
-    navMenu.classList.toggle('active');
 }
 
 // Carregar tema salvo
@@ -455,22 +513,42 @@ function createEmojiRain() {
     const rainContainer = document.getElementById('EasterEggRain');
     if (!rainContainer) return;
     
-    const emojis = ['🐍', '💻', '⚡', '🚀', '⭐', '💎', '🔥', '✨', '🌟', '💜', '🎯', '🧠'];
+    const emojis = [
+        '<i data-lucide="python"></i>',
+        '<i data-lucide="code"></i>',
+        '<i data-lucide="zap"></i>',
+        '<i data-lucide="rocket"></i>',
+        '<i data-lucide="star"></i>',
+        '<i data-lucide="gem"></i>',
+        '<i data-lucide="flame"></i>',
+        '<i data-lucide="sparkles"></i>',
+        '<i data-lucide="star"></i>',
+        '<i data-lucide="heart"></i>',
+        '<i data-lucide="target"></i>',
+        '<i data-lucide="brain"></i>'
+    ];
     
     for (let i = 0; i < 50; i++) {
         setTimeout(() => {
-            const emoji = document.createElement('div');
-            emoji.className = 'Easter-egg-emoji';
-            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-            emoji.style.left = Math.random() * 100 + '%';
-            emoji.style.animationDuration = (Math.random() * 2 + 2) + 's';
-            emoji.style.animationDelay = Math.random() * 0.5 + 's';
+            const iconWrapper = document.createElement('div');
+            iconWrapper.className = 'Easter-egg-emoji';
+            iconWrapper.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            iconWrapper.style.left = Math.random() * 100 + '%';
+            iconWrapper.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            iconWrapper.style.animationDelay = Math.random() * 0.5 + 's';
             
-            rainContainer.appendChild(emoji);
+            rainContainer.appendChild(iconWrapper);
+            
+            // Inicializar ícones do Lucide
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons({
+                    icons: iconWrapper.querySelectorAll('[data-lucide]')
+                });
+            }
             
             setTimeout(() => {
-                if (emoji.parentNode) {
-                    emoji.parentNode.removeChild(emoji);
+                if (iconWrapper.parentNode) {
+                    iconWrapper.parentNode.removeChild(iconWrapper);
                 }
             }, 4000);
         }, i * 100);
@@ -536,70 +614,53 @@ function hideSkillTooltip() {
 
 // Animações de scroll
 function initializeScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
-    };
+    const animatedElements = [
+        ...document.querySelectorAll('.card'),
+        ...document.querySelectorAll('.timeline-item'),
+        ...document.querySelectorAll('.objetivo-card'),
+        ...document.querySelectorAll('.projeto-card'),
+        ...document.querySelectorAll('.future-skill')
+    ];
     
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in-up');
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.1 });
     
-    // Observar elementos que precisam de animação
-    const elementsToAnimate = document.querySelectorAll('.timeline-item, .project-card, .contact-icon');
-    elementsToAnimate.forEach(el => observer.observe(el));
+    animatedElements.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(30px)';
+        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(element);
+    });
 }
 
-// Handle scroll animations
-function handleScrollAnimations() {
-    const scrolled = window.pageYOffset;
-    const rate = scrolled * -0.5;
+// Inicializar efeito de digitação
+function initializeTypingEffect() {
+    const heroTagline = document.querySelector('.hero-tagline');
+    if (!heroTagline) return;
     
-    // Parallax no hero
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        hero.style.transform = `translateY(${rate}px)`;
-    }
+    const text = heroTagline.textContent;
+    heroTagline.textContent = '';
     
-    // Animação da navbar
-    const nav = document.querySelector('.nav');
-    if (nav) {
-        if (scrolled > 100) {
-            nav.style.background = 'rgba(0, 0, 0, 0.95)';
-            nav.style.backdropFilter = 'blur(20px)';
-        } else {
-            nav.style.background = 'rgba(0, 0, 0, 0.9)';
-            nav.style.backdropFilter = 'blur(10px)';
+    let i = 0;
+    const speed = 50; // velocidade da digitação em ms
+    
+    function typeWriter() {
+        if (i < text.length) {
+            heroTagline.textContent += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
         }
     }
-}
-
-// Animação de digitação de código
-function startCodeTypingAnimation() {
-    const codeElements = document.querySelectorAll('.code-typing');
     
-    codeElements.forEach((element, index) => {
-        const text = element.getAttribute('data-text');
-        let charIndex = 0;
-        
-        const typeCode = () => {
-            if (charIndex < text.length) {
-                element.textContent = text.substring(0, charIndex + 1);
-                charIndex++;
-                setTimeout(typeCode, 50);
-            }
-        };
-        
-        // Iniciar animação com delay
-        setTimeout(() => {
-            element.style.opacity = '1';
-            typeCode();
-        }, index * 500 + 1000);
-    });
+    // Iniciar após um pequeno delay
+    setTimeout(typeWriter, 1000);
 }
 
 // Handle window resize
@@ -762,4 +823,119 @@ function initializeProjectsCarousel() {
     }
 }
 
+// Inicializar efeito de partículas (removido, agora não faz nada)
+function initializeParticles() {
+    // Função mantida vazia para não quebrar as chamadas existentes
+    console.log('Partículas desativadas');
+}
+
 console.log('🌟 Cosmic Code Portfolio fully loaded! Press "A" for a surprise! 🚀');
+
+// Função para inicializar a timeline com scroll parallax
+function initializeTimeline() {
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const timelineContainer = document.querySelector('.timeline-container');
+
+    if (!timelineContainer || !timelineItems.length) return;
+
+    // Função para verificar se um elemento está visível na viewport
+    function isElementInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return (
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+        );
+    }
+
+    // Função para atualizar a timeline
+    function updateTimeline() {
+        timelineItems.forEach(item => {
+            if (isElementInViewport(item)) {
+                item.classList.add('active');
+            }
+        });
+    }
+
+    // Inicializar o Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, {
+        threshold: 0.3
+    });
+
+    // Observar cada item da timeline
+    timelineItems.forEach(item => {
+        observer.observe(item);
+    });
+
+    // Atualizar no scroll
+    window.addEventListener('scroll', () => {
+        requestAnimationFrame(updateTimeline);
+    });
+
+    // Atualizar no redimensionamento
+    window.addEventListener('resize', () => {
+        requestAnimationFrame(updateTimeline);
+    });
+
+    // Atualização inicial
+    updateTimeline();
+}
+
+// Função para inicializar as animações das habilidades
+function initializeSkillsAnimations() {
+    const skillCards = document.querySelectorAll('.skill-card');
+    
+    // Função para animar as barras de progresso
+    function animateProgressBars() {
+        skillCards.forEach((card, index) => {
+            const progress = card.querySelector('.skill-progress');
+            const percentage = progress.parentElement.parentElement.previousElementSibling.querySelector('.skill-percentage').textContent;
+            
+            setTimeout(() => {
+                progress.style.width = percentage;
+            }, index * 200);
+        });
+    }
+
+    // Observar quando as skills ficam visíveis
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'slideUp 0.5s ease forwards';
+                // Animar a barra de progresso quando o card ficar visível
+                const progress = entry.target.querySelector('.skill-progress');
+                const percentage = progress.parentElement.parentElement.previousElementSibling.querySelector('.skill-percentage').textContent;
+                progress.style.width = percentage;
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    // Observar cada card de skill
+    skillCards.forEach(card => {
+        observer.observe(card);
+    });
+
+    // Adicionar hover effects
+    skillCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-5px)';
+            card.style.borderColor = 'var(--accent-blue)';
+            card.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0)';
+            card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            card.style.boxShadow = 'none';
+        });
+    });
+}

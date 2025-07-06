@@ -1,14 +1,19 @@
-// Sistema de partículas simplificado e funcional usando Canvas 2D
-class SimpleParticleSystem {
-    constructor(canvas) {
-        this.canvas = canvas;
-        this.ctx = canvas.getContext('2d');
+// Sistema de partículas moderno para o novo design
+class ParticleSystem {
+    constructor(containerId) {
+        this.container = document.getElementById(containerId);
+        if (!this.container) {
+            console.error('Container de partículas não encontrado:', containerId);
+            return;
+        }
+        
+        this.canvas = document.createElement('canvas');
+        this.container.appendChild(this.canvas);
+        this.ctx = this.canvas.getContext('2d');
+        
         this.particles = [];
-        this.connections = [];
-        this.mouse = { x: 0, y: 0 };
-        this.maxParticles = 200;
-        this.connectionDistance = 120;
-        this.mouseRadius = 150;
+        this.mouse = { x: null, y: null, radius: 180 };
+        this.isMobile = window.innerWidth <= 768;
         
         this.setupCanvas();
         this.createParticles();
@@ -20,174 +25,205 @@ class SimpleParticleSystem {
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
         
-        // Estilo do canvas
-        this.canvas.style.position = 'fixed';
+        this.canvas.style.position = 'absolute';
         this.canvas.style.top = '0';
         this.canvas.style.left = '0';
-        this.canvas.style.zIndex = '-1';
+        this.canvas.style.width = '100%';
+        this.canvas.style.height = '100%';
         this.canvas.style.pointerEvents = 'none';
     }
     
     createParticles() {
+        // Reduzindo quantidade de partículas para um visual mais limpo
+        const particleCount = this.isMobile 
+            ? Math.min(30, Math.floor((this.canvas.width * this.canvas.height) / 30000))
+            : Math.min(60, Math.floor((this.canvas.width * this.canvas.height) / 25000));
+            
         this.particles = [];
         
-        // Criar partículas principais
-        for (let i = 0; i < this.maxParticles; i++) {
+        // Cores do tema atualizadas
+        const colors = ['#3AAFFF', '#F8A100', '#ffffff'];
+        
+        for (let i = 0; i < particleCount; i++) {
+            // Partículas menores para visual mais suave
+            const size = Math.random() * (this.isMobile ? 1.5 : 2) + 0.5;
+            const x = Math.random() * (this.canvas.width - size * 2) + size;
+            const y = Math.random() * (this.canvas.height - size * 2) + size;
+            // Movimento mais lento e suave
+            const directionX = Math.random() * 0.3 - 0.15;
+            const directionY = Math.random() * 0.3 - 0.15;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            // Opacidade mais baixa para efeito mais sutil
+            const opacity = Math.random() * 0.3 + 0.15;
+            
             this.particles.push({
-                x: Math.random() * this.canvas.width,
-                y: Math.random() * this.canvas.height,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                size: Math.random() * 3 + 1,
-                brightness: Math.random() * 0.8 + 0.2,
-                twinkle: Math.random() * Math.PI * 2,
-                twinkleSpeed: Math.random() * 0.02 + 0.01,
-                type: 'star'
+                x,
+                y,
+                size,
+                directionX,
+                directionY,
+                color,
+                opacity,
+                originalOpacity: opacity,
+                pulsate: Math.random() > 0.7, // Algumas partículas pulsam
+                pulseSpeed: 0.01 + Math.random() * 0.02,
+                pulseAmount: 0,
+                pulseDirection: 1
             });
         }
     }
     
     setupEventListeners() {
         window.addEventListener('resize', () => {
+            this.isMobile = window.innerWidth <= 768;
             this.setupCanvas();
             this.createParticles();
         });
         
-        window.addEventListener('mousemove', (e) => {
-            this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY;
+        // Eventos de mouse/touch
+        document.addEventListener('mousemove', (event) => {
+            this.mouse.x = event.clientX;
+            this.mouse.y = event.clientY;
         });
-    }
-    
-    updateParticles() {
-        this.particles.forEach(particle => {
-            // Movimento básico
-            particle.x += particle.vx;
-            particle.y += particle.vy;
-            
-            // Efeito de cintilação
-            particle.twinkle += particle.twinkleSpeed;
-            
-            // Interação com mouse
-            const dx = this.mouse.x - particle.x;
-            const dy = this.mouse.y - particle.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            
-            if (distance < this.mouseRadius) {
-                const force = (this.mouseRadius - distance) / this.mouseRadius;
-                const angle = Math.atan2(dy, dx);
-                particle.vx += Math.cos(angle) * force * 0.01;
-                particle.vy += Math.sin(angle) * force * 0.01;
-            }
-            
-            // Aplicar atrito
-            particle.vx *= 0.99;
-            particle.vy *= 0.99;
-            
-            // Limites da tela (wraparound)
-            if (particle.x < 0) particle.x = this.canvas.width;
-            if (particle.x > this.canvas.width) particle.x = 0;
-            if (particle.y < 0) particle.y = this.canvas.height;
-            if (particle.y > this.canvas.height) particle.y = 0;
-        });
-    }
-    
-    findConnections() {
-        this.connections = [];
         
-        for (let i = 0; i < this.particles.length; i++) {
-            for (let j = i + 1; j < this.particles.length; j++) {
-                const particleA = this.particles[i];
-                const particleB = this.particles[j];
-                
-                const dx = particleA.x - particleB.x;
-                const dy = particleA.y - particleB.y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-                
-                if (distance < this.connectionDistance) {
-                    this.connections.push({
-                        particleA,
-                        particleB,
-                        distance,
-                        opacity: 1 - (distance / this.connectionDistance)
-                    });
-                }
-            }
-        }
-    }
-    
-    drawParticles() {
-        this.particles.forEach(particle => {
-            const twinkleAlpha = Math.sin(particle.twinkle) * 0.3 + 0.7;
-            const alpha = particle.brightness * twinkleAlpha;
-            
-            this.ctx.save();
-            
-            // Desenhar estrela com brilho
-            const gradient = this.ctx.createRadialGradient(
-                particle.x, particle.y, 0,
-                particle.x, particle.y, particle.size * 3
-            );
-            
-            // Cores baseadas no tema
-            const isLightTheme = document.body.classList.contains('light-theme');
-            if (isLightTheme) {
-                gradient.addColorStop(0, `rgba(139, 92, 246, ${alpha})`);
-                gradient.addColorStop(0.5, `rgba(139, 92, 246, ${alpha * 0.5})`);
-                gradient.addColorStop(1, `rgba(139, 92, 246, 0)`);
-            } else {
-                gradient.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
-                gradient.addColorStop(0.5, `rgba(6, 182, 212, ${alpha * 0.5})`);
-                gradient.addColorStop(1, `rgba(6, 182, 212, 0)`);
-            }
-            
-            this.ctx.fillStyle = gradient;
-            this.ctx.beginPath();
-            this.ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
-            this.ctx.fill();
-            
-            // Núcleo da estrela
-            this.ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-            this.ctx.beginPath();
-            this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-            this.ctx.fill();
-            
-            this.ctx.restore();
+        document.addEventListener('mouseout', () => {
+            this.mouse.x = null;
+            this.mouse.y = null;
         });
-    }
-    
-    drawConnections() {
-        this.connections.forEach(connection => {
-            const isLightTheme = document.body.classList.contains('light-theme');
-            const color = isLightTheme ? '139, 92, 246' : '6, 182, 212';
-            
-            this.ctx.strokeStyle = `rgba(${color}, ${connection.opacity * 0.3})`;
-            this.ctx.lineWidth = 1;
-            this.ctx.beginPath();
-            this.ctx.moveTo(connection.particleA.x, connection.particleA.y);
-            this.ctx.lineTo(connection.particleB.x, connection.particleB.y);
-            this.ctx.stroke();
+        
+        // Suporte para dispositivos touch
+        document.addEventListener('touchmove', (event) => {
+            if (event.touches[0]) {
+                this.mouse.x = event.touches[0].clientX;
+                this.mouse.y = event.touches[0].clientY;
+            }
+        }, { passive: true });
+        
+        document.addEventListener('touchend', () => {
+            this.mouse.x = null;
+            this.mouse.y = null;
         });
     }
     
     animate() {
-        // Limpar canvas
+        requestAnimationFrame(() => this.animate());
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         
-        // Atualizar e desenhar
-        this.updateParticles();
-        this.findConnections();
-        this.drawConnections();
-        this.drawParticles();
-        
-        // Próximo frame
-        requestAnimationFrame(() => this.animate());
+        for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i];
+            
+            // Efeito de pulsação suave para algumas partículas
+            if (p.pulsate) {
+                p.pulseAmount += p.pulseSpeed * p.pulseDirection;
+                if (p.pulseAmount > 0.5) p.pulseDirection = -1;
+                if (p.pulseAmount < 0) p.pulseDirection = 1;
+                
+                p.opacity = p.originalOpacity + p.pulseAmount * 0.1;
+                p.size = p.size + p.pulseAmount * 0.3;
+            }
+            
+            // Desenhar partícula com brilho sutil
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            this.ctx.fillStyle = p.color;
+            this.ctx.globalAlpha = p.opacity;
+            this.ctx.fill();
+            
+            // Adicionar brilho sutil (glow)
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.size * 2, 0, Math.PI * 2);
+            this.ctx.fillStyle = p.color;
+            this.ctx.globalAlpha = p.opacity * 0.2;
+            this.ctx.fill();
+            
+            // Atualizar posição com movimento mais suave
+            p.x += p.directionX;
+            p.y += p.directionY;
+            
+            // Verificar limites da tela com transição suave
+            if (p.x < 0) {
+                p.x = 0;
+                p.directionX = Math.abs(p.directionX) * 0.7;
+            } else if (p.x > this.canvas.width) {
+                p.x = this.canvas.width;
+                p.directionX = -Math.abs(p.directionX) * 0.7;
+            }
+            
+            if (p.y < 0) {
+                p.y = 0;
+                p.directionY = Math.abs(p.directionY) * 0.7;
+            } else if (p.y > this.canvas.height) {
+                p.y = this.canvas.height;
+                p.directionY = -Math.abs(p.directionY) * 0.7;
+            }
+            
+            // Interação com o mouse mais suave
+            if (this.mouse.x !== null && this.mouse.y !== null) {
+                const dx = p.x - this.mouse.x;
+                const dy = p.y - this.mouse.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const mouseRadius = this.isMobile ? 120 : 180;
+                
+                if (distance < mouseRadius) {
+                    // Interação mais suave, mais natural
+                    const force = (mouseRadius - distance) / mouseRadius;
+                    const directionX = dx / distance;
+                    const directionY = dy / distance;
+                    
+                    // Movimento mais suave e gradual
+                    p.x += directionX * force * 1.2;
+                    p.y += directionY * force * 1.2;
+                    p.opacity = Math.min(p.originalOpacity * 1.5, 0.7); // Limite de opacidade
+                } else if (distance < mouseRadius * 1.5) {
+                    // Transição suave de volta ao normal
+                    const normalizeFactor = 1 - ((distance - mouseRadius) / mouseRadius);
+                    p.opacity = p.originalOpacity + (normalizeFactor * 0.3);
+                } else {
+                    p.opacity = p.pulsate ? p.opacity : p.originalOpacity;
+                }
+            } else {
+                p.opacity = p.pulsate ? p.opacity : p.originalOpacity;
+            }
+            
+            // Conectar partículas próximas de forma mais suave (menos conexões)
+            if ((!this.isMobile && i % 3 === 0) || (this.isMobile && i % 4 === 0)) {
+                this.connectParticles(p, i);
+            }
+        }
     }
     
-    destroy() {
-        // Cleanup se necessário
-        if (this.canvas && this.canvas.parentNode) {
-            this.canvas.parentNode.removeChild(this.canvas);
+    connectParticles(particle, index) {
+        // Distâncias maiores para conexões mais espaçadas e elegantes
+        const connectionDistance = this.isMobile ? 120 : 200;
+        
+        for (let j = index + 1; j < this.particles.length; j++) {
+            const p2 = this.particles[j];
+            
+            const dx = particle.x - p2.x;
+            const dy = particle.y - p2.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance < connectionDistance) {
+                // Opacidade muito baixa para as conexões - efeito sutil
+                const opacity = (1 - (distance / connectionDistance)) * 0.1;
+                
+                // Desenhar linha de conexão muito fina e sutil
+                this.ctx.beginPath();
+                
+                // Usar gradiente para linhas
+                const gradient = this.ctx.createLinearGradient(
+                    particle.x, particle.y, p2.x, p2.y
+                );
+                gradient.addColorStop(0, particle.color);
+                gradient.addColorStop(1, p2.color);
+                
+                this.ctx.strokeStyle = gradient;
+                this.ctx.globalAlpha = opacity;
+                this.ctx.lineWidth = 0.5;
+                this.ctx.moveTo(particle.x, particle.y);
+                this.ctx.lineTo(p2.x, p2.y);
+                this.ctx.stroke();
+            }
         }
     }
 }
@@ -197,37 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('🚀 Iniciando sistema de partículas...');
     
     setTimeout(() => {
-        // Esconder/remover sistemas antigos
-        const oldCanvas = document.getElementById('particlesCanvas');
-        const auroraContainer = document.getElementById('auroraContainer');
-        const magnetContainer = document.getElementById('magnetLinesContainer');
-        const newParticlesContainer = document.getElementById('newParticlesContainer');
-        
-        if (oldCanvas) oldCanvas.style.display = 'none';
-        if (auroraContainer) auroraContainer.style.display = 'none';
-        if (magnetContainer) magnetContainer.style.display = 'none';
-        if (newParticlesContainer) newParticlesContainer.style.display = 'none';
-        
-        // Usar o canvas existente ou criar um novo
-        let canvas = oldCanvas;
-        if (!canvas) {
-            canvas = document.createElement('canvas');
-            canvas.id = 'particlesCanvas';
-            document.body.appendChild(canvas);
-        } else {
-            canvas.style.display = 'block';
-        }
-        
-        // Inicializar o novo sistema
-        window.particleSystem = new SimpleParticleSystem(canvas);
+        new ParticleSystem('particles-background');
         console.log('✅ Sistema de partículas inicializado com sucesso!');
-        
     }, 100);
-});
-
-// Cleanup no unload
-window.addEventListener('beforeunload', () => {
-    if (window.particleSystem && typeof window.particleSystem.destroy === 'function') {
-        window.particleSystem.destroy();
-    }
 });

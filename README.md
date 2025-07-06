@@ -189,7 +189,7 @@ Um portfólio interativo com tema futurista e espacial, criado para demonstrar h
 
 ## 👨‍💻 Sobre o Desenvolvedor
 
-**Adeilton Lima** - Desenvolvedor Python iniciante com paixão por tecnologia e inovação. Atualmente estudando para se tornar Engenheiro de Software em agosto/2024.
+**Adeilton Lima** - Desenvolvedor Python iniciante com paixão por tecnologia e inovação. Atualmente estudando para se tornar Engenheiro de Software em agosto/2025.
 
 ---
 

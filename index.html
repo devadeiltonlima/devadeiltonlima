@@ -3,218 +3,429 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adeilton Lima - Cosmic Code Portfolio</title>
+    <title>Adeilton Lima | Desenvolvedor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/shiny-text.css">
-    <link rel="stylesheet" href="css/scroll-float.css">
-    <link rel="stylesheet" href="css/RotatingText.css">
-    <link rel="stylesheet" href="css/Carousel.css">
-    <link rel="stylesheet" href="css/ProfileCard.css">
-    <link rel="stylesheet" href="css/Dock.css">
-    <link rel="stylesheet" href="css/InfiniteMenu.css">
-    <link rel="stylesheet" href="css/interactive-hover-button.css">
-    <link rel="stylesheet" href="css/TextReveal.css">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="css/TextTrail.css">
+    <link rel="stylesheet" href="css/StarBorder.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Biblioteca OGL para efeitos de partículas -->
-    <script src="https://unpkg.com/ogl@1.0.11/dist/ogl.umd.js"></script>
-    <!-- gl-matrix para operações matemáticas 3D -->
-    <script src="https://unpkg.com/gl-matrix@3.4.3/gl-matrix-min.js"></script>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m18 16 4-4-4-4'/><path d='m6 8-4 4 4 4'/><path d='m14.5 4-5 16'/></svg>">
 </head>
 <body>
-    <!-- Partículas de fundo -->
-    <canvas id="particlesCanvas"></canvas>
-    <!-- Novo sistema de partículas OGL -->
-    <div id="newParticlesContainer" class="new-particles-container"></div>
-    <!-- Container para o efeito Aurora em dispositivos móveis -->
-    <div id="auroraContainer" class="aurora-container"></div>
-    
-    <!-- Cursor personalizado -->
-    <div class="custom-cursor"></div>
-    
-    <!-- Navigation - Only Logo and Theme Toggle -->
-    <nav class="nav">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">devadeiltonlima</span>
-            </div>
-            <div class="theme-toggle">
-                <button id="themeToggle" class="theme-btn"><i data-lucide="moon"></i></button>
-            </div>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">AL</div>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+                    <li><a href="#jornada" class="nav-link">Jornada</a></li>
+                    <li><a href="#objetivos" class="nav-link">Objetivos</a></li>
+                    <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
         </div>
-    </nav>
+    </header>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="typing-text" id="typingText"></span>
-            </h1>
-            <p class="hero-subtitle">
-                <span class="dynamic-subtitle" id="dynamicSubtitle">Backend Developer | Python Explorer | AI Enthusiast</span>
-            </p>
-            <div class="hero-buttons">
-                <button class="interactive-hover-btn btn-primary" onclick="scrollToSection('about')">
-                    <div class="btn-content">
-                        <div class="btn-dot"></div>
-                        <span class="btn-text">Explorar Galáxia</span>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-image">
+                    <img src="minha_foto.png" alt="Adeilton Lima" class="profile-image">
+                    <div class="image-glow"></div>
+                </div>
+                <div class="hero-text">
+                    <h1 class="hero-name">Adeilton Corrêa Lima</h1>
+                    <h2 class="hero-tagline">Futuro Engenheiro de Software que transforma café em código</h2>
+                    <p class="hero-subtitle">Aprendiz curioso • Solucionador de problemas • Apaixonado por tecnologia</p>
+                    <div class="hero-buttons">
+                        <a href="#habilidades" class="btn btn-primary"><i data-lucide="code"></i> Minhas Habilidades</a>
+                        <a href="#contato" class="btn btn-secondary"><i data-lucide="message-circle"></i> Vamos Conversar</a>
                     </div>
-                    <div class="btn-hover-content">
-                        <span>Explorar Galáxia</span>
-                        <i data-lucide="arrow-right" class="btn-arrow"></i>
-                    </div>
-                </button>
-                <button class="interactive-hover-btn btn-secondary" onclick="scrollToSection('contact')">
-                    <div class="btn-content">
-                        <div class="btn-dot"></div>
-                        <span class="btn-text">Fazer Contato</span>
-                    </div>
-                    <div class="btn-hover-content">
-                        <span>Fazer Contato</span>
-                        <i data-lucide="arrow-right" class="btn-arrow"></i>
-                    </div>
-                </button>
+                </div>
             </div>
-        </div>
-        <div class="profile-card-container">
-            <div id="profileCard"></div>
-        </div>
-        <div class="hero-decoration">
-            <div class="floating-code">
-                <span>print("Hello, Universe!")</span>
-                <span>def explore_cosmos():</span>
-                <span>    return "Adventure awaits"</span>
+            
+            <!-- Movido para fora do hero-content para não sobrepor os botões -->
+            <div class="scroll-indicator">
+                <div class="scroll-arrow"></div>
+                <span>Role para explorar</span>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
+    <!-- Sobre Mim Section -->
+    <section id="sobre" class="sobre">
         <div class="container">
-            <h2 class="section-title text-reveal">Sobre Mim</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-description">
-                        Iniciante em Python, futuro Engenheiro de Software em agosto/2025.
-                        Construindo meus primeiros projetos e explorando o universo da programação! <i data-lucide="rocket" style="display: inline; width: 1em; height: 1em;"></i>
-                    </p>
-                    <button class="interactive-hover-btn btn-ai" onclick="openAIChat()">
-                        <div class="btn-content">
-                            <div class="btn-dot"></div>
-                            <span class="btn-text"><i data-lucide="bot" style="display: inline; width: 1em; height: 1em; margin-right: 0.5em;"></i>Converse com meu AI</span>
-                        </div>
-                        <div class="btn-hover-content">
-                            <span><i data-lucide="bot" style="display: inline; width: 1em; height: 1em; margin-right: 0.5em;"></i>Converse com meu AI</span>
-                            <i data-lucide="arrow-right" class="btn-arrow"></i>
-                        </div>
-                    </button>
-                </div>
-                <div id="infiniteMenuContainer" style="height: 600px; width: 100%; margin-top: 2rem;"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title text-reveal">Projetos</h2>
-            <div class="projects-carousel-container">
-                <div id="projectsCarousel" class="projects-carousel"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title text-reveal">Sistema Solar de Skills</h2>
-            <div class="solar-system">
-                <div class="sun">
-                    <div class="sun-core">
-                        <i data-lucide="laptop"></i>
-                        <p>Coding</p>
+            <div class="sobre-grid">
+                <!-- Coluna da Esquerda -->
+                <div class="sobre-left">
+                    <h2 class="section-title">Quem sou eu</h2>
+                    <div class="sobre-text">
+                        <p>Olá! Sou Adeilton, um futuro Engenheiro de Software apaixonado por tecnologia e inovação. Estou no início da minha jornada na programação, focando principalmente em Python e desenvolvimento backend.</p>
+                        <p>Minha paixão por resolver problemas me trouxe para o mundo da programação, onde cada desafio é uma oportunidade de aprendizado. Estou constantemente explorando novas tecnologias e construindo projetos para aprimorar minhas habilidades.</p>
+                        <blockquote class="sobre-quote">
+                            "Acredito que a tecnologia pode mudar o mundo, e eu quero fazer parte dessa mudança."
+                        </blockquote>
                     </div>
                 </div>
-                
-                <!-- Python - Planeta principal -->
-                <div class="orbit orbit-1">
-                    <div class="planet python" data-skill="Python">
-                        <div class="planet-surface">
-                            <i data-lucide="snake"></i>
+                <!-- Coluna da Direita -->
+                <div class="sobre-right">
+                    <div class="caracteristicas-grid">
+                        <div class="caracteristica-card">
+                            <div class="card-icon">
+                                <i data-lucide="brain"></i>
+                            </div>
+                            <h3>Curioso por natureza</h3>
+                            <p>Sempre buscando aprender algo novo</p>
                         </div>
-                        <div class="planet-ring"></div>
-                        <div class="skill-level">85%</div>
-                    </div>
-                </div>
-                
-                <!-- SQL - Planeta menor -->
-                <div class="orbit orbit-2">
-                    <div class="planet sql" data-skill="SQL">
-                        <div class="planet-surface">
-                            <i data-lucide="database"></i>
+                        <div class="caracteristica-card">
+                            <div class="card-icon">
+                                <i data-lucide="dumbbell"></i>
+                            </div>
+                            <h3>Não desisto fácil</h3>
+                            <p>Persistência é meu segundo nome</p>
                         </div>
-                        <div class="skill-level">65%</div>
-                    </div>
-                </div>
-                
-                <!-- Git - Planeta menor -->
-                <div class="orbit orbit-3">
-                    <div class="planet git" data-skill="Git">
-                        <div class="planet-surface">
-                            <i data-lucide="git-branch"></i>
+                        <div class="caracteristica-card">
+                            <div class="card-icon">
+                                <i data-lucide="coffee"></i>
+                            </div>
+                            <h3>Movido a café</h3>
+                            <p>Combustível para código de qualidade</p>
                         </div>
-                        <div class="skill-level">70%</div>
-                    </div>
-                </div>
-                
-                <!-- JavaScript - Planeta em desenvolvimento -->
-                <div class="orbit orbit-4">
-                    <div class="planet javascript" data-skill="JavaScript">
-                        <div class="planet-surface">
-                            <i data-lucide="zap"></i>
+                        <div class="caracteristica-card">
+                            <div class="card-icon">
+                                <i data-lucide="users"></i>
+                            </div>
+                            <h3>Fácil comunicação</h3>
+                            <p>Adoro trabalhar em equipe</p>
                         </div>
-                        <div class="skill-level">45%</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <!-- Habilidades Section -->
+    <section id="habilidades" class="habilidades">
         <div class="container">
-            <h2 class="section-title text-reveal">Comunicação Intergaláctica</h2>
-            <div class="contact-content">
-                <p class="contact-description">
-                    Pronto para uma nova aventura? Vamos construir algo incrível juntos!
-                </p>
-                <div class="contact-icons">
-                    <a href="https://wa.me/5511999999999" class="contact-icon whatsapp" target="_blank">
-                        <div class="icon-wrapper">
-                            <i data-lucide="smartphone"></i>
+            <div class="habilidades-grid">
+                <!-- Coluna da Esquerda -->
+                <div class="habilidades-left">
+                    <h2 class="section-title">Habilidades em Construção</h2>
+                    <p class="habilidades-intro">Estou constantemente aprendendo e aprimorando minhas habilidades técnicas. Aqui está meu progresso atual:</p>
+                </div>
+                <!-- Coluna da Direita -->
+                <div class="habilidades-right">
+                    <div class="skills-container">
+                        <!-- Python -->
+                        <div class="skill-card" data-skill="Python">
+                            <div class="skill-header">
+                                <div class="skill-icon">
+                                    <img src="icones/python.png" alt="Python">
+                                </div>
+                                <div class="skill-info">
+                                    <h3>Python</h3>
+                                    <div class="skill-level">Avançado</div>
+                                </div>
+                                <div class="skill-percentage">85%</div>
+                            </div>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 85%">
+                                        <div class="progress-glow"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-details">
+                                <ul>
+                                    <li>Desenvolvimento Backend</li>
+                                    <li>APIs RESTful</li>
+                                    <li>Automação</li>
+                                </ul>
+                            </div>
                         </div>
-                        <span class="icon-label">WhatsApp</span>
-                        <div class="hologram-effect"></div>
-                    </a>
-                    <a href="https://www.linkedin.com/in/adeiltoncorrealima/" class="contact-icon linkedin" target="_blank">
-                        <div class="icon-wrapper">
-                            <i data-lucide="linkedin"></i>
+
+                        <!-- JavaScript -->
+                        <div class="skill-card" data-skill="JavaScript">
+                            <div class="skill-header">
+                                <div class="skill-icon">
+                                    <img src="icones/js.png" alt="JavaScript">
+                                </div>
+                                <div class="skill-info">
+                                    <h3>JavaScript</h3>
+                                    <div class="skill-level">Intermediário</div>
+                                </div>
+                                <div class="skill-percentage">45%</div>
+                            </div>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 45%">
+                                        <div class="progress-glow"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-details">
+                                <ul>
+                                    <li>Frontend Interativo</li>
+                                    <li>Manipulação DOM</li>
+                                    <li>ES6+</li>
+                                </ul>
+                            </div>
                         </div>
-                        <span class="icon-label">LinkedIn</span>
-                        <div class="hologram-effect"></div>
-                    </a>
-                    <a href="mailto:adeiltonlima@email.com" class="contact-icon email">
-                        <div class="icon-wrapper">
-                            <i data-lucide="mail"></i>
+
+                        <!-- HTML/CSS -->
+                        <div class="skill-card" data-skill="HTML/CSS">
+                            <div class="skill-header">
+                                <div class="skill-icon">
+                                    <img src="icones/html5.png" alt="HTML5">
+                                </div>
+                                <div class="skill-info">
+                                    <h3>HTML/CSS</h3>
+                                    <div class="skill-level">Intermediário</div>
+                                </div>
+                                <div class="skill-percentage">65%</div>
+                            </div>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 65%">
+                                        <div class="progress-glow"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-details">
+                                <ul>
+                                    <li>Design Responsivo</li>
+                                    <li>Flexbox/Grid</li>
+                                    <li>Animações</li>
+                                </ul>
+                            </div>
                         </div>
-                        <span class="icon-label">Email</span>
-                        <div class="hologram-effect"></div>
-                    </a>
+
+                        <!-- Git -->
+                        <div class="skill-card" data-skill="Git">
+                            <div class="skill-header">
+                                <div class="skill-icon">
+                                    <i data-lucide="git-branch"></i>
+                                </div>
+                                <div class="skill-info">
+                                    <h3>Git</h3>
+                                    <div class="skill-level">Intermediário</div>
+                                </div>
+                                <div class="skill-percentage">70%</div>
+                            </div>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 70%">
+                                        <div class="progress-glow"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-details">
+                                <ul>
+                                    <li>Controle de Versão</li>
+                                    <li>Colaboração</li>
+                                    <li>Git Flow</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jornada Section -->
+    <section id="jornada" class="jornada">
+        <div class="container">
+            <div class="jornada-grid">
+                <!-- Coluna da Esquerda -->
+                <div class="jornada-left">
+                    <h2 class="section-title">Minha Jornada Tech</h2>
+                    <div class="timeline-container">
+                        <div class="timeline-line"></div>
+                        <div class="timeline-items">
+                            <div class="timeline-item" data-year="2025">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2025</div>
+                                    <h3>Primeiro 'Hello World' em Python</h3>
+                                    <p>O início da minha jornada na programação, descobrindo o poder do código.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item" data-year="2025">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2025</div>
+                                    <h3>Começando Engenharia de Software</h3>
+                                    <p>Iniciando minha formação acadêmica para solidificar meus conhecimentos.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item" data-year="2025">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2025</div>
+                                    <h3>Primeiro portfólio online</h3>
+                                    <p>Criando minha presença digital para mostrar meus projetos e habilidades.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item" data-year="Futuro">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">Futuro</div>
+                                    <h3>Desenvolvedor em empresa internacional</h3>
+                                    <p>Meu objetivo é trabalhar em projetos de impacto global.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivos Section -->
+    <section id="objetivos" class="objetivos">
+        <div class="container">
+            <div class="objetivos-grid">
+                <!-- Coluna da Esquerda -->
+                <div class="objetivos-left">
+                    <h2 class="section-title">Minha Visão de Futuro</h2>
+                    <div class="objetivos-text">
+                        <p>Busco construir uma carreira sólida em desenvolvimento de software, trabalhando em projetos desafiadores que me permitam crescer constantemente e impactar positivamente a vida das pessoas através da tecnologia.</p>
+                    </div>
+                </div>
+                <!-- Coluna da Direita -->
+                <div class="objetivos-right">
+                    <div class="objetivos-cards">
+                        <div class="objetivo-card">
+                            <div class="objetivo-icon">
+                                <i data-lucide="briefcase"></i>
+                            </div>
+                            <h3>Estágio antes de formar</h3>
+                            <p>Ganhar experiência prática enquanto estudo</p>
+                        </div>
+                        <div class="objetivo-card">
+                            <div class="objetivo-icon">
+                                <i data-lucide="globe"></i>
+                            </div>
+                            <h3>Trabalho internacional</h3>
+                            <p>Colaborar com equipes globais em projetos inovadores</p>
+                        </div>
+                        <div class="objetivo-card">
+                            <div class="objetivo-icon">
+                                <i data-lucide="rocket"></i>
+                            </div>
+                            <h3>Projetos que impactam</h3>
+                            <p>Desenvolver soluções que façam diferença na vida das pessoas</p>
+                        </div>
+                        <div class="objetivo-card">
+                            <div class="objetivo-icon">
+                                <i data-lucide="trending-up"></i>
+                            </div>
+                            <h3>Crescimento contínuo</h3>
+                            <p>Nunca parar de aprender e evoluir como profissional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos Section -->
+    <section id="projetos" class="projetos">
+        <div class="container">
+            <div class="projetos-grid">
+                <!-- Coluna da Esquerda -->
+                <div class="projetos-left">
+                    <h2 class="section-title">Meus Projetos</h2>
+                    <div class="projetos-text">
+                        <p>Aqui você encontra alguns dos projetos que desenvolvi durante minha jornada de aprendizado. Cada projeto representa um desafio superado e novas habilidades adquiridas.</p>
+                    </div>
+                </div>
+                <!-- Coluna da Direita -->
+                <div class="projetos-right">
+                    <div class="projetos-cards">
+                        <div class="projeto-card em-breve">
+                            <div class="projeto-thumb">
+                                <i data-lucide="code" class="projeto-icon"></i>
+                            </div>
+                            <div class="projeto-info">
+                                <h3>Portfólio em construção</h3>
+                                <p>Estou trabalhando em novos projetos que serão adicionados em breve. Fique ligado para acompanhar meu progresso!</p>
+                                <div class="projeto-links">
+                                    <a href="#contato" class="btn btn-secondary">
+                                        <i data-lucide="message-circle"></i>
+                                        Vamos conversar sobre ideias
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="contato">
+        <div class="container">
+            <div class="contato-grid">
+                <!-- Coluna da Esquerda -->
+                <div class="contato-left">
+                    <h2 class="section-title">Vamos Construir Algo Juntos?</h2>
+                    <div class="social-links-container">
+                        <h3>Me encontre nas redes</h3>
+                        <div class="social-links">
+                            <a href="https://github.com/devadeiltonlima" target="_blank" class="social-link">
+                                <i data-lucide="github"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.instagram.com/ahadeilton" target="_blank" class="social-link">
+                                <i data-lucide="instagram"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/adeiltoncorrealima/" target="_blank" class="social-link">
+                                <i data-lucide="linkedin"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:adeiltonlima@email.com" class="social-link">
+                                <i data-lucide="mail"></i>
+                                <span>Email</span>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="contato-closing">Sempre aberto para novas oportunidades e cafés ☕</p>
+                </div>
+                <!-- Coluna da Direita -->
+                <div class="contato-right">
+                    <form class="contato-form">
+                        <div class="form-group">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" placeholder="Como posso ajudar você?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Enviar mensagem</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -223,153 +434,23 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p class="footer-text">
-                Portfólio em constante evolução, assim como meu código. Volte em breve! <i data-lucide="rocket" style="display: inline; width: 1em; height: 1em;"></i>
-            </p>
-            <div class="footer-stars">
-                <i data-lucide="star" class="star"></i>
-                <i data-lucide="star" class="star"></i>
-                <i data-lucide="star" class="star"></i>
+            <div class="footer-content">
+                <div class="footer-logo">AL</div>
+                <p>&copy; 2025 Adeilton Lima. Todos os direitos reservados.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
             </div>
         </div>
     </footer>
 
-    <!-- AI Chat Modal -->
-    <div id="aiChatModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i data-lucide="bot" style="display: inline; width: 1em; height: 1em; margin-right: 0.5em;"></i>Chat com IA - Adeilton Lima</h3>
-                <span class="close-modal">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="chat-container" id="chatContainer">
-                    <div class="chat-message ai-message">
-                        <span class="message-avatar"><i data-lucide="bot"></i></span>
-                        <div class="message-content">
-                            Olá! Sou a IA do Adeilton. Posso responder perguntas sobre ele, seus projetos e experiência. Como posso ajudar?
-                        </div>
-                    </div>
-                </div>
-                <div class="chat-input-container">
-                    <input type="text" id="chatInput" placeholder="Digite sua pergunta...">
-                    <button id="sendMessage" class="send-btn">
-                        <i data-lucide="send"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Easter Egg Rain -->
-    <div id="easterEggRain" class="easter-egg-rain"></div>
-
-    <!-- Navigation Dock -->
-    <div id="navigationDock"></div>
-
-    <script src="js/particles.js"></script>
-    <script src="js/shiny-text.js"></script>
-    <script src="js/text-pressure.js"></script>
-    <script src="js/scroll-float.js"></script>
-    <script src="js/RotatingText.js"></script>
-    <script src="js/Carousel.js"></script>
-    <script src="js/ProfileCard.js"></script>
-    <script src="js/Dock.js"></script>
-    <script src="js/InfiniteMenu.js"></script>
-    <script src="js/TextReveal.js"></script>
+    <!-- Scripts -->
     <script src="js/script.js"></script>
-    <script>
-        // Inicializar ProfileCard e Dock após o carregamento da página
-        document.addEventListener('DOMContentLoaded', function() {
-            // Aguardar um pouco para garantir que todos os elementos estão carregados
-            setTimeout(() => {
-                createProfileCard('profileCard', {
-                    avatarUrl: './minha_foto.png',
-                    name: 'Adeilton Lima',
-                    title: 'Backend Developer',
-                    handle: 'devadeiltonlima',
-                    status: 'Online',
-                    contactText: 'Contato',
-                    showUserInfo: true,
-                    enableTilt: true
-                });
-
-                // Inicializar Dock de navegação
-                const dockItems = [
-                    { 
-                        icon: 'home', 
-                        label: 'Home', 
-                        onClick: () => scrollToSection('home') 
-                    },
-                    { 
-                        icon: 'user', 
-                        label: 'Sobre', 
-                        onClick: () => scrollToSection('about') 
-                    },
-                    { 
-                        icon: 'folder', 
-                        label: 'Projetos', 
-                        onClick: () => scrollToSection('projects') 
-                    },
-                    { 
-                        icon: 'zap', 
-                        label: 'Skills', 
-                        onClick: () => scrollToSection('skills') 
-                    },
-                    { 
-                        icon: 'mail', 
-                        label: 'Contato', 
-                        onClick: () => scrollToSection('contact') 
-                    }
-                ];
-
-                createDock('navigationDock', {
-                    items: dockItems,
-                    panelHeight: 68,
-                    baseItemSize: 50,
-                    magnification: 70
-                });
-
-                // Inicializar InfiniteMenu
-                const infiniteMenuItems = [
-                    {
-                        image: './icones/python.png',
-                        title: 'Python',
-                        description: 'Explorando a linguagem que mais amo',
-                        link: '#python'
-                    },
-                    {
-                        image: './icones/js.png',
-                        title: 'JavaScript',
-                        description: 'Aprendendo a magia do frontend',
-                        link: '#javascript'
-                    },
-                    {
-                        image: './icones/html5.png',
-                        title: 'HTML5',
-                        description: 'Estruturando a web moderna',
-                        link: '#html5'
-                    },
-                    {
-                        image: './icones/css3.png',
-                        title: 'CSS3',
-                        description: 'Criando interfaces bonitas e responsivas',
-                        link: '#css3'
-                    }
-                ];
-
-                setTimeout(() => {
-                    createInfiniteMenu('infiniteMenuContainer', {
-                        items: infiniteMenuItems,
-                        height: '600px'
-                    });
-                }, 500);
-
-                // Inicializar ícones Lucide após criar o dock
-                setTimeout(() => {
-                    lucide.createIcons();
-                }, 200);
-            }, 100);
-        });
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/TextTrail.js"></script>
+    <script src="js/StarBorder.js"></script>
 </body>
 </html>
