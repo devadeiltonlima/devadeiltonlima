@@ -179,23 +179,128 @@ function setupEventListeners() {
     // Formulário de contato
     const contactForm = document.querySelector('.contato-form');
     if (contactForm) {
+        // Função para validar campos
+        function validateForm() {
+            const nome = contactForm.querySelector('#nome').value.trim();
+            const email = contactForm.querySelector('#email').value.trim();
+            const mensagem = contactForm.querySelector('#mensagem').value.trim();
+            let isValid = true;
+
+            // Limpar mensagens de erro anteriores
+            contactForm.querySelectorAll('.error-message').forEach(el => el.remove());
+            contactForm.querySelectorAll('.form-group').forEach(el => el.classList.remove('error'));
+
+            // Validar nome
+            if (!nome) {
+                showError('nome', 'Por favor, digite seu nome');
+                isValid = false;
+            }
+
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                showError('email', 'Por favor, digite seu email');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                showError('email', 'Por favor, digite um email válido');
+                isValid = false;
+            }
+
+            // Validar mensagem
+            if (!mensagem) {
+                showError('mensagem', 'Por favor, digite sua mensagem');
+                isValid = false;
+            } else if (mensagem.length < 10) {
+                showError('mensagem', 'A mensagem deve ter pelo menos 10 caracteres');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Função para mostrar mensagens de erro
+        function showError(fieldId, message) {
+            const field = contactForm.querySelector(`#${fieldId}`);
+            const formGroup = field.closest('.form-group');
+
+            formGroup.classList.add('error');
+
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.textContent = message;
+            errorDiv.style.cssText = `
+                color: #ff6b6b;
+                font-size: 0.875rem;
+                margin-top: 0.5rem;
+                animation: slideDown 0.3s ease;
+            `;
+
+            formGroup.appendChild(errorDiv);
+        }
+
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
+            // Validar formulário antes de enviar
+            if (!validateForm()) {
+                // Scroll para o primeiro campo com erro
+                const firstError = contactForm.querySelector('.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
             // Simulação de envio
             const submitBtn = contactForm.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
-            
+
             submitBtn.disabled = true;
             submitBtn.textContent = 'Enviando...';
-            
+
+            // Simular envio com delay
             setTimeout(() => {
-                alert('Mensagem enviada com sucesso! Entrarei em contato em breve.');
+                // Mostrar sucesso
+                showSuccessMessage();
+
+                // Resetar formulário
                 contactForm.reset();
                 submitBtn.disabled = false;
                 submitBtn.textContent = originalText;
+
+                // Limpar mensagens de erro
+                contactForm.querySelectorAll('.error-message').forEach(el => el.remove());
+                contactForm.querySelectorAll('.form-group').forEach(el => el.classList.remove('error'));
             }, 1500);
         });
+
+        // Função para mostrar mensagem de sucesso
+        function showSuccessMessage() {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message';
+            successDiv.textContent = '✅ Mensagem enviada com sucesso! Entrarei em contato em breve.';
+            successDiv.style.cssText = `
+                background: rgba(46, 204, 113, 0.1);
+                color: #2ecc71;
+                padding: 1rem;
+                border-radius: 8px;
+                border: 1px solid rgba(46, 204, 113, 0.3);
+                margin-bottom: 1rem;
+                animation: slideDown 0.3s ease;
+                text-align: center;
+                font-weight: 500;
+            `;
+
+            // Inserir antes do formulário
+            contactForm.parentNode.insertBefore(successDiv, contactForm);
+
+            // Remover mensagem após 5 segundos
+            setTimeout(() => {
+                if (successDiv.parentNode) {
+                    successDiv.remove();
+                }
+            }, 5000);
+        }
     }
     
     // Animação das barras de progresso ao entrar na viewport
