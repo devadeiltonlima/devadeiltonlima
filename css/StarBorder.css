@@ -26,7 +26,7 @@
   border-radius: 50%;
   animation: star-movement-bottom linear infinite alternate;
   z-index: 0;
-  background: radial-gradient(circle, cyan, transparent 10%);
+  background: radial-gradient(circle, #2563EB, transparent 10%);
 }
 
 .border-gradient-top {
@@ -39,7 +39,7 @@
   border-radius: 50%;
   animation: star-movement-top linear infinite alternate;
   z-index: 0;
-  background: radial-gradient(circle, cyan, transparent 10%);
+  background: radial-gradient(circle, #3B82F6, transparent 10%);
 }
 
 .inner-content {

@@ -131,12 +131,13 @@ function checkDeviceSize() {
 
 // Setup de event listeners
 function setupEventListeners() {
-    // Navegação suave
-    document.querySelectorAll('.nav-link').forEach(link => {
+    // Navegação suave - ainda funcional para links gerais
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', handleNavigation);
     });
     
-    // Toggle do menu mobile
+    // Toggle do menu mobile - DESABILITADO (usando nova navbar)
+    /*
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
     const mobileMenuOverlay = document.createElement('div');
@@ -158,8 +159,10 @@ function setupEventListeners() {
             }
         });
     });
+    */
     
-    // Header scroll effect com debounce
+    // Header scroll effect com debounce - DESABILITADO (usando nova navbar)
+    /*
     let scrollTimeout;
     window.addEventListener('scroll', function() {
         if (scrollTimeout) {
@@ -175,6 +178,7 @@ function setupEventListeners() {
             }
         });
     });
+    */
     
     // Formulário de contato
     const contactForm = document.querySelector('.contato-form');
@@ -348,7 +352,8 @@ function setupEventListeners() {
     });
 }
 
-// Função para fechar o menu
+// Função para fechar o menu - DESABILITADA (usando nova navbar)
+/*
 function closeMenu() {
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
@@ -365,6 +370,7 @@ function closeMenu() {
         }, 300);
     }
 }
+*/
 
 // Navegação suave
 function handleNavigation(e) {

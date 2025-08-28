@@ -5,10 +5,10 @@
     align-items: center;
     justify-content: center;
     padding: 12px 24px;
-    border: 1px solid var(--primary-color, #00ffff);
+    border: 1px solid var(--primary-color, #2563EB);
     border-radius: 50px;
     background: var(--bg-color, transparent);
-    color: var(--text-color, #ffffff);
+    color: var(--text-color, #2563EB);
     font-weight: 600;
     font-size: 16px;
     cursor: pointer;
@@ -20,7 +20,9 @@
 
 .interactive-hover-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0, 255, 255, 0.3);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+    background: var(--primary-color, #2563EB);
+    color: white;
 }
 
 .interactive-hover-btn .btn-content {
@@ -34,7 +36,7 @@
 .interactive-hover-btn .btn-dot {
     width: 8px;
     height: 8px;
-    background: var(--primary-color, #00ffff);
+    background: var(--primary-color, #2563EB);
     border-radius: 50%;
     transition: all 0.3s ease;
 }

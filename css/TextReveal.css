@@ -25,7 +25,7 @@
     padding: 1.25rem;
     font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: bold;
-    color: rgba(0, 0, 0, 0.2);
+    color: rgba(37, 99, 235, 0.15);
     line-height: 1.2;
     text-align: center;
     justify-content: center;
@@ -52,16 +52,16 @@
 
 .text-reveal-word-animated {
     opacity: 0;
-    color: var(--primary-color, #00d4ff);
+    color: var(--primary-color, #2563EB);
     transition: opacity 0.1s ease-out;
-    background: linear-gradient(135deg, var(--primary-color, #00d4ff), var(--secondary-color, #ff6b6b));
+    background: linear-gradient(135deg, var(--primary-color, #2563EB), var(--secondary-color, #3B82F6));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
 .dark-theme .text-reveal-word-animated {
-    background: linear-gradient(135deg, var(--primary-color, #00d4ff), var(--secondary-color, #ff6b6b));
+    background: linear-gradient(135deg, var(--primary-color, #2563EB), var(--secondary-color, #3B82F6));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

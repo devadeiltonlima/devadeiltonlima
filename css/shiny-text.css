@@ -1,11 +1,11 @@
 /* Arquivo criado para o efeito de texto brilhante */
 .shiny-text {
-  color: #b5b5b5a4; /* Adjust this color to change intensity/style */
+  color: #6B7280; /* Cinza médio para melhor legibilidade */
   background: linear-gradient(
     120deg,
-    rgba(255, 255, 255, 0) 40%,
-    rgba(255, 255, 255, 0.8) 50%,
-    rgba(255, 255, 255, 0) 60%
+    rgba(37, 99, 235, 0) 40%,
+    rgba(37, 99, 235, 0.8) 50%,
+    rgba(37, 99, 235, 0) 60%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
