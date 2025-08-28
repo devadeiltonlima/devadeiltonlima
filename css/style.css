@@ -848,8 +848,22 @@ section {
     overflow: hidden;
 }
 
+.jornada::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 20%, rgba(58, 175, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(248, 161, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
 .jornada-grid {
     position: relative;
+    z-index: 1;
 }
 
 .jornada-left {
@@ -869,13 +883,145 @@ section {
     transform: translateX(-50%);
     width: 4px;
     height: 100%;
-    background: linear-gradient(to bottom, 
-        transparent,
-        var(--accent-blue) 10%,
-        var(--accent-orange) 90%,
-        transparent
+    background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(58, 175, 255, 0.2) 10%,
+        rgba(58, 175, 255, 0.4) 20%,
+        rgba(248, 161, 0, 0.4) 80%,
+        rgba(248, 161, 0, 0.2) 90%,
+        transparent 100%
     );
-    opacity: 0.3;
+    opacity: 0.6;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow:
+        0 0 20px rgba(58, 175, 255, 0.3),
+        inset 0 0 20px rgba(248, 161, 0, 0.2);
+}
+
+.timeline-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle, var(--accent-blue) 0%, var(--accent-orange) 100%);
+    border-radius: 50%;
+    opacity: 0.8;
+    transform: translateY(-50%);
+    box-shadow: 0 0 20px rgba(58, 175, 255, 0.6);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.timeline-line::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -10px;
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle, var(--accent-orange) 0%, var(--accent-blue) 100%);
+    border-radius: 50%;
+    opacity: 0.8;
+    transform: translateY(50%);
+    box-shadow: 0 0 20px rgba(248, 161, 0, 0.6);
+    animation: pulse 2s ease-in-out infinite reverse;
+}
+
+/* Elementos decorativos parallax */
+.parallax-bg {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.parallax-bg-1 {
+    top: 20%;
+    left: 10%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
+    animation: float 4s ease-in-out infinite;
+}
+
+.parallax-bg-2 {
+    top: 60%;
+    right: 15%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, var(--accent-orange) 0%, transparent 70%);
+    animation: float 5s ease-in-out infinite reverse;
+}
+
+.parallax-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    animation: particleFloat 4s ease-in-out infinite;
+}
+
+.particle-1 {
+    top: 30%;
+    left: 20%;
+    width: 8px;
+    height: 8px;
+    animation-delay: 0s;
+    animation-duration: 3s;
+}
+
+.particle-2 {
+    top: 70%;
+    left: 80%;
+    width: 6px;
+    height: 6px;
+    background: var(--accent-orange);
+    animation-delay: 1s;
+    animation-duration: 4s;
+}
+
+.particle-3 {
+    top: 50%;
+    left: 60%;
+    width: 4px;
+    height: 4px;
+    animation-delay: 2s;
+    animation-duration: 3.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(90deg);
+    }
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0.5;
+    }
+    33% {
+        transform: translateY(-20px) translateX(8px) scale(1.1);
+        opacity: 0.8;
+    }
+    66% {
+        transform: translateY(-35px) translateX(-5px) scale(1.2);
+        opacity: 1;
+    }
 }
 
 .timeline-items {
@@ -884,12 +1030,14 @@ section {
 
 .timeline-item {
     position: relative;
-    margin-bottom: 4rem;
+    margin-bottom: 6rem;
     opacity: 0;
-    transform: translateY(100px);
-    transition: all 0.6s ease;
+    transform: translateY(100px) scale(0.9);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     width: 100%;
     padding-left: calc(50% + 30px);
+    filter: blur(1px);
+    will-change: transform, opacity, filter;
 }
 
 .timeline-item:nth-child(even) {
@@ -900,19 +1048,30 @@ section {
 
 .timeline-item.active {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+.timeline-item.active:nth-child(even) {
+    transform: translateY(0) scale(1) rotate(1deg);
+}
+
+.timeline-item.active:nth-child(odd) {
+    transform: translateY(0) scale(1) rotate(-1deg);
 }
 
 .timeline-dot {
     position: absolute;
     left: 50%;
     top: 0;
-    transform: translate(-50%, 0);
-    width: 20px;
-    height: 20px;
+    transform: translate(-50%, 0) scale(0);
+    width: 16px;
+    height: 16px;
     background: var(--accent-blue);
     border-radius: 50%;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    will-change: transform, background, box-shadow;
 }
 
 .timeline-item:nth-child(even) .timeline-dot {
@@ -921,7 +1080,113 @@ section {
 
 .timeline-item.active .timeline-dot {
     background: var(--accent-orange);
-    box-shadow: 0 0 20px rgba(248, 161, 0, 0.4);
+    box-shadow: 0 0 20px rgba(248, 161, 0, 0.6);
+    transform: translate(-50%, 0) scale(1.2);
+    border-color: var(--accent-orange);
+}
+
+.timeline-dot::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 30%, rgba(248, 161, 0, 0.3) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.timeline-item.active .timeline-dot::before {
+    opacity: 1;
+}
+
+/* Conectores da timeline */
+.timeline-connector {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent-blue), var(--accent-orange));
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 1;
+    will-change: opacity, transform;
+}
+
+.timeline-item.active .timeline-connector {
+    opacity: 0.6;
+    animation: connectorDraw 1s ease-out forwards;
+}
+
+/* Efeitos de glow nos conteúdos */
+.timeline-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--border-radius);
+    background: linear-gradient(45deg,
+        rgba(58, 175, 255, 0.1) 0%,
+        rgba(248, 161, 0, 0.1) 50%,
+        rgba(58, 175, 255, 0.1) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+    filter: blur(8px);
+    will-change: opacity;
+}
+
+.timeline-item.active .timeline-glow {
+    opacity: 0.5;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes connectorDraw {
+    from {
+        height: 0;
+        opacity: 0;
+    }
+    to {
+        height: 100%;
+        opacity: 0.6;
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes slideUpFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideUpStaggered {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(15px) scale(0.975);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .timeline-content {
@@ -930,17 +1195,29 @@ section {
     border-radius: var(--border-radius);
     border: 1px solid rgba(255, 255, 255, 0.1);
     position: relative;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(10px);
+    transform: translateZ(0);
+    will-change: transform, opacity;
 }
 
 .timeline-content::before {
     content: attr(data-year);
     position: absolute;
-    top: -30px;
+    top: -40px;
     left: 0;
     font-family: var(--font-heading);
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: var(--text-secondary);
+    background: rgba(30, 30, 30, 0.8);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transform: translateY(40px) scale(0.8);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-weight: 600;
 }
 
 .timeline-item:nth-child(even) .timeline-content::before {
@@ -948,22 +1225,176 @@ section {
     right: 0;
 }
 
+.timeline-item.active .timeline-content::before {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    transition-delay: 0.1s;
+}
+
+/* Estilos permanentes para elementos já ativados */
+.timeline-item.activated {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+    filter: blur(0) !important;
+}
+
+.timeline-item.activated .timeline-connector {
+    opacity: 0.6 !important;
+}
+
+.timeline-item.activated .timeline-dot {
+    transform: translate(-50%, 0) scale(1.2) !important;
+    background: var(--accent-orange) !important;
+    box-shadow: 0 0 20px rgba(248, 161, 0, 0.6) !important;
+    border-color: var(--accent-orange) !important;
+}
+
+.timeline-item.activated .timeline-dot::before {
+    opacity: 1 !important;
+}
+
+.timeline-item.activated .timeline-content {
+    transform: translateX(0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+.timeline-item.activated .timeline-content::before {
+    transform: translateY(0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+.timeline-item.activated .timeline-date {
+    transform: translateY(0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+.timeline-item.activated .timeline-content h3 {
+    transform: translateY(0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+.timeline-item.activated .timeline-content h3::after {
+    width: 100% !important;
+}
+
+.timeline-item.activated .timeline-content p {
+    transform: translateY(0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+.timeline-item.activated .timeline-glow {
+    opacity: 0.5 !important;
+}
+
+/* Estilos permanentes para a linha da timeline */
+.timeline-line.activated {
+    height: 100% !important;
+    opacity: 1 !important;
+    background: linear-gradient(to bottom,
+        transparent,
+        var(--accent-blue) 10%,
+        var(--accent-orange) 90%,
+        transparent
+    ) !important;
+    box-shadow:
+        0 0 20px rgba(58, 175, 255, 0.3) !important,
+        inset 0 0 20px rgba(248, 161, 0, 0.2) !important;
+}
+
+.timeline-content::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--border-radius);
+    background: linear-gradient(45deg,
+        rgba(58, 175, 255, 0.1) 0%,
+        rgba(248, 161, 0, 0.1) 50%,
+        rgba(58, 175, 255, 0.1) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+}
+
+.timeline-item.active .timeline-content::after {
+    opacity: 1;
+}
+
 .timeline-date {
     font-family: var(--font-heading);
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     color: var(--accent-blue);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transform: translateY(30px) scale(0.8);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.timeline-date::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.timeline-item.active .timeline-date {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    transition-delay: 0.2s;
 }
 
 .timeline-content h3 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
     color: var(--text-primary);
+    line-height: 1.3;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(40px) scale(0.9);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.timeline-content h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+    transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.timeline-item.active .timeline-content h3 {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    transition-delay: 0.3s;
+}
+
+.timeline-item.active .timeline-content h3::after {
+    width: 100%;
+    transition-delay: 0.6s;
 }
 
 .timeline-content p {
     color: var(--text-secondary);
-    line-height: 1.6;
+    line-height: 1.7;
+    font-size: 1rem;
+    transform: translateY(50px) scale(0.95);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.timeline-item.active .timeline-content p {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    transition-delay: 0.4s;
 }
 
 /* Media Queries para Timeline */
@@ -977,6 +1408,7 @@ section {
         padding-left: 60px;
         padding-right: 0;
         text-align: left;
+        margin-bottom: 4rem;
     }
 
     .timeline-dot {
@@ -991,7 +1423,163 @@ section {
     .timeline-item:nth-child(even) .timeline-content::before {
         left: 0;
         right: auto;
+        transform: translateY(30px) scale(0.8);
     }
+
+    .timeline-item.active .timeline-content::before {
+        transform: translateY(0) scale(1);
+    }
+
+    .timeline-content {
+        padding: 1.5rem;
+    }
+
+    .timeline-content h3 {
+        font-size: 1.3rem;
+        transform: translateY(30px) scale(0.9);
+    }
+
+    .timeline-item.active .timeline-content h3 {
+        transform: translateY(0) scale(1);
+    }
+
+    .timeline-date {
+        font-size: 1.1rem;
+        transform: translateY(25px) scale(0.8);
+    }
+
+    .timeline-item.active .timeline-date {
+        transform: translateY(0) scale(1);
+    }
+
+    .timeline-content p {
+        transform: translateY(35px) scale(0.95);
+        font-size: 0.95rem;
+    }
+
+    .timeline-item.active .timeline-content p {
+        transform: translateY(0) scale(1);
+    }
+
+    /* Ajustes para elementos decorativos em mobile */
+    .parallax-bg-1 {
+        width: 150px;
+        height: 150px;
+        left: 5%;
+        top: 15%;
+    }
+
+    .parallax-bg-2 {
+        width: 120px;
+        height: 120px;
+        right: 10%;
+        top: 55%;
+    }
+
+    .particle-1 {
+        width: 6px;
+        height: 6px;
+        top: 25%;
+        left: 15%;
+    }
+
+    .particle-2 {
+        width: 5px;
+        height: 5px;
+        top: 65%;
+        left: 75%;
+    }
+
+    .particle-3 {
+        width: 3px;
+        height: 3px;
+        top: 45%;
+        left: 55%;
+    }
+}
+
+/* Animações Parallax para Timeline */
+@keyframes lineDraw {
+    from {
+        height: 0;
+        opacity: 0;
+    }
+    to {
+        height: 100%;
+        opacity: 1;
+    }
+}
+
+@keyframes timelineItemEnter {
+    from {
+        opacity: 0;
+        transform: translateY(100px) scale(0.8);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes dotGlow {
+    0% {
+        box-shadow: 0 0 5px rgba(248, 161, 0, 0.3);
+        transform: translate(-50%, 0) scale(1);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(248, 161, 0, 0.8);
+        transform: translate(-50%, 0) scale(1.3);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(248, 161, 0, 0.3);
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+@keyframes contentGlow {
+    0% {
+        box-shadow: 0 0 0 rgba(58, 175, 255, 0);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(58, 175, 255, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(58, 175, 255, 0);
+    }
+}
+
+/* Efeitos de hover para timeline */
+.timeline-item:hover .timeline-content {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: translate(-50%, 0) scale(1.5);
+    box-shadow: 0 0 30px rgba(248, 161, 0, 0.8);
+}
+
+/* Efeitos parallax no scroll */
+.jornada.scroll-active .timeline-line {
+    animation: lineDraw 2s ease-out forwards;
+}
+
+.jornada.scroll-active .timeline-item:nth-child(1) {
+    animation: timelineItemEnter 0.8s ease-out 0.2s forwards;
+}
+
+.jornada.scroll-active .timeline-item:nth-child(2) {
+    animation: timelineItemEnter 0.8s ease-out 0.5s forwards;
+}
+
+.jornada.scroll-active .timeline-item:nth-child(3) {
+    animation: timelineItemEnter 0.8s ease-out 0.8s forwards;
+}
+
+.jornada.scroll-active .timeline-item:nth-child(4) {
+    animation: timelineItemEnter 0.8s ease-out 1.1s forwards;
 }
 
 /* Objetivos Section */
