@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/TextTrail.css">
     <link rel="stylesheet" href="css/StarBorder.css">
     <link rel="stylesheet" href="css/CardNav.css">
+    <link rel="stylesheet" href="css/BlobCursor.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -221,6 +222,38 @@
                                 </ul>
                             </div>
                         </div>
+
+                        <!-- React -->
+                        <div class="skill-card learning-skill" data-skill="React">
+                            <div class="skill-header">
+                                <div class="skill-icon">
+                                    <i data-lucide="atom"></i>
+                                </div>
+                                <div class="skill-info">
+                                    <h3>React</h3>
+                                    <div class="skill-level">Aprendendo</div>
+                                </div>
+                                <div class="skill-percentage">25%</div>
+                            </div>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-progress learning-progress" style="width: 25%">
+                                        <div class="progress-glow"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-details">
+                                <ul>
+                                    <li>Componentes</li>
+                                    <li>JSX</li>
+                                    <li>Hooks básicos</li>
+                                </ul>
+                            </div>
+                            <div class="learning-badge">
+                                <i data-lucide="book-open"></i>
+                                <span>Estudando</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -355,18 +388,76 @@
                 <!-- Coluna da Direita -->
                 <div class="projetos-right">
                     <div class="projetos-cards">
-                        <div class="projeto-card em-breve">
+                        <div class="projeto-card featured-project">
                             <div class="projeto-thumb">
-                                <i data-lucide="code" class="projeto-icon"></i>
+                                <div class="projeto-preview">
+                                    <iframe src="https://promfyt.netlify.app/#generator" class="projeto-iframe" loading="lazy"></iframe>
+                                    <div class="projeto-overlay">
+                                        <div class="projeto-overlay-content">
+                                            <i data-lucide="external-link" class="overlay-icon"></i>
+                                            <span>Clique para visualizar</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <div class="projeto-info">
-                                <h3>Portfólio em construção</h3>
-                                <p>Estou trabalhando em novos projetos que serão adicionados em breve. Fique ligado para acompanhar meu progresso!</p>
+                                <div class="projeto-header">
+                                    <h3>Promfyt</h3>
+                                    <div class="projeto-status">
+                                        <span class="status-badge status-live">
+                                            <i data-lucide="globe"></i>
+                                            Online
+                                        </span>
+                                    </div>
+                                </div>
+                                <p>Um gerador de prompts profissionais para modelos de IA, construído com React e Vite. Interface intuitiva e responsiva.</p>
+                                <div class="projeto-tech">
+                                    <span class="tech-tag">React</span>
+                                    <span class="tech-tag">Vite</span>
+                                    <span class="tech-tag">JavaScript</span>
+                                    <span class="tech-tag">CSS3</span>
+                                </div>
                                 <div class="projeto-links">
-                                    <a href="#contato" class="btn btn-secondary">
-                                        <i data-lucide="message-circle"></i>
-                                        Vamos conversar sobre ideias
+                                    <a href="https://promfyt.netlify.app/#generator" target="_blank" class="btn btn-primary">
+                                        <i data-lucide="external-link"></i>
+                                        Ver projeto
                                     </a>
+                                    <a href="https://github.com/devadeiltonlima" target="_blank" class="btn btn-secondary">
+                                        <i data-lucide="github"></i>
+                                        Código
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Card de mais projetos em breve -->
+                        <div class="projeto-card coming-soon">
+                            <div class="projeto-thumb">
+                                <div class="coming-soon-content">
+                                    <i data-lucide="code" class="coming-soon-icon"></i>
+                                    <div class="coming-soon-animation">
+                                        <div class="dot dot-1"></div>
+                                        <div class="dot dot-2"></div>
+                                        <div class="dot dot-3"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="projeto-info">
+                                <div class="projeto-header">
+                                    <h3>Mais projetos em breve</h3>
+                                    <div class="projeto-status">
+                                        <span class="status-badge status-development">
+                                            <i data-lucide="clock"></i>
+                                            Em desenvolvimento
+                                        </span>
+                                    </div>
+                                </div>
+                                <p>Estou trabalhando em novos projetos incríveis! Fique ligado para ver as próximas criações.</p>
+                                <div class="projeto-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"></div>
+                                    </div>
+                                    <span class="progress-text">Em progresso...</span>
                                 </div>
                             </div>
                         </div>
@@ -445,6 +536,7 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="js/BlobCursor.js"></script>
     <script src="js/script.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="js/TextTrail.js"></script>

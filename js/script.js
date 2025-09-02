@@ -6,10 +6,6 @@ let currentSubtitleIndex = 0;
 let easterEggActive = false;
 let isScrolling = false;
 
-// Configuração da API do Gemini
-const GEMINI_API_KEY = 'AIzaSyBAlRox30y15REpROHbzVCa-Bl5BSNO200';
-const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent';
-
 // Função para obter data e hora atual em português
 function getCurrentDateTime() {
     const now = new Date();
@@ -51,7 +47,7 @@ function getSystemPrompt() {
 **Informações sobre Adeilton:**
 - Nome completo: Adeilton Corrêa Lima
 - Desenvolvedor backend júnior especializado em Python
-- Skills: Python (85%), SQL (65%), Git (70%), JavaScript (45%)
+- Skills: Python (85%), HTML/CSS (65%), Git (70%), JavaScript (45%), React (25% - aprendendo)
 - Meta: Tornar-se Engenheiro de Software em agosto de 2025
 - Personalidade: Entusiasta da tecnologia, humilde, sempre aprendendo
 - Projetos: Desenvolvendo primeiros projetos em Python
@@ -376,6 +372,7 @@ function closeMenu() {
 function handleNavigation(e) {
     e.preventDefault();
     const targetId = this.getAttribute('href');
+    console.log(`Clique detectado no link: ${targetId}`);
     scrollToSection(targetId);
 }
 
@@ -383,16 +380,24 @@ function scrollToSection(targetId) {
     if (!targetId) return;
     
     const targetSection = document.querySelector(targetId);
-    if (!targetSection) return;
+    if (!targetSection) {
+        console.warn(`Seção ${targetId} não encontrada`);
+        return;
+    }
     
     const offsetTop = targetSection.offsetTop;
-    const headerHeight = document.querySelector('.header').offsetHeight;
+    
+    // Tentar encontrar o header, se não existir, usar offset 0
+    const header = document.querySelector('.header') || document.querySelector('header') || document.querySelector('.navbar');
+    const headerHeight = header ? header.offsetHeight : 80; // Fallback para 80px
     
     if (isScrolling) return;
     isScrolling = true;
     
+    console.log(`Navegando para ${targetId}, offset: ${offsetTop}, header height: ${headerHeight}`);
+    
     window.scrollTo({
-        top: offsetTop - headerHeight, // Ajuste para o header fixo
+        top: Math.max(0, offsetTop - headerHeight), // Garantir que não seja negativo
         behavior: 'smooth'
     });
     
@@ -688,7 +693,8 @@ function showSkillTooltip(skill, element) {
         'Python': 'Linguagem principal para desenvolvimento backend e automação',
         'SQL': 'Gerenciamento e consulta de bancos de dados',
         'Git': 'Controle de versão e colaboração em projetos',
-        'JavaScript': 'Desenvolvimento frontend e interatividade web'
+        'JavaScript': 'Desenvolvimento frontend e interatividade web',
+        'React': 'Biblioteca JavaScript para construção de interfaces - estudando atualmente!'
     };
     
     const tooltip = document.createElement('div');
@@ -1357,3 +1363,25 @@ function initializeSkillsAnimations() {
         });
     });
 }
+
+// Inicializar BlobCursor
+document.addEventListener('DOMContentLoaded', () => {
+    new BlobCursor({
+        blobType: "circle",
+        fillColor: "#5227FF",
+        trailCount: 3,
+        sizes: [40, 80, 50], // Tamanhos menores
+        innerSizes: [15, 25, 18], // Tamanhos menores proporcionais
+        innerColor: "rgba(255,255,255,0.8)",
+        opacities: [0.6, 0.6, 0.6],
+        shadowColor: "rgba(0,0,0,0.75)",
+        shadowBlur: 5,
+        shadowOffsetX: 10,
+        shadowOffsetY: 10,
+        filterStdDeviation: 20, // Menor para blobs menores
+        useFilter: true,
+        fastDuration: 0.1,
+        slowDuration: 0.5,
+        zIndex: 100
+    });
+});
