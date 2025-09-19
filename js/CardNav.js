@@ -68,15 +68,21 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="card-nav-container">
                 <nav class="card-nav" style="background-color: ${config.baseColor};">
                     <div class="card-nav-top">
-                        <div class="hamburger-menu" role="button" aria-label="Open menu" tabindex="0" style="color: ${config.menuColor || '#000'};">
-                            <div class="hamburger-line"></div>
-                            <div class="hamburger-line"></div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="hamburger-menu" role="button" aria-label="Open menu" tabindex="0" style="color: ${config.menuColor || '#000'};">
+                                <div class="hamburger-line"></div>
+                                <div class="hamburger-line"></div>
+                            </div>
+                            <button type="button" class="theme-toggle-button" aria-label="Alternar tema">
+                                <i data-lucide="moon" class="lucide-moon"></i>
+                                <i data-lucide="sun" class="lucide-sun"></i>
+                            </button>
                         </div>
                         <div class="logo-container">
                             <img src="${config.logo}" alt="${config.logoAlt}" class="logo" />
                         </div>
                         <button type="button" class="card-nav-cta-button" style="background-color: ${config.buttonBgColor}; color: ${config.buttonTextColor};">
-                            Get Started
+                            Contato
                         </button>
                     </div>
                     <div class="card-nav-content" aria-hidden="true">
@@ -88,6 +94,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     root.innerHTML = createCardNavHTML();
+
+    // Renderiza os ícones do Lucide que acabaram de ser adicionados ao DOM
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
 
     const navEl = root.querySelector('.card-nav');
     const cards = Array.from(root.querySelectorAll('.nav-card'));

@@ -93,6 +93,10 @@ body.dark-mode {
     display: none;
 }
 
+.dark-mode .theme-toggle-button .lucide-sun {
+    color: var(--accent-blue);
+}
+
 
 /* Base Styles */
 html {
