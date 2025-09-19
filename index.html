@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="css/StarBorder.css">
     <link rel="stylesheet" href="css/CardNav.css">
     <link rel="stylesheet" href="css/BlobCursor.css">
+    <link rel="stylesheet" href="css/ElectricBorder.css">
+    <link rel="stylesheet" href="css/GradualBlur.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -24,9 +26,17 @@
     <section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
-                <div class="hero-image">
-                    <img src="minha_foto.png" alt="Adeilton Lima" class="profile-image">
+                <div class="hero-image electric-border" style="--electric-border-color: #7df9ff;">
+                    <img src="minha_foto.png" alt="Adeilton Lima" class="profile-image eb-content">
                     <div class="image-glow"></div>
+                    
+                    <!-- Camadas para o Efeito Electric Border -->
+                    <div class="eb-layers">
+                        <div class="eb-stroke"></div>
+                        <div class="eb-glow-1"></div>
+                        <div class="eb-glow-2"></div>
+                        <div class="eb-background-glow"></div>
+                    </div>
                 </div>
                 <div class="hero-text">
                     <h1 class="hero-name">Adeilton Corrêa Lima</h1>
@@ -535,12 +545,31 @@
         </div>
     </footer>
 
+    <!-- Botão Voltar ao Topo -->
+    <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
     <!-- Scripts -->
+    <script src="js/ElectricBorder.js"></script>
     <script src="js/BlobCursor.js"></script>
     <script src="js/script.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="js/TextTrail.js"></script>
     <script src="js/StarBorder.js"></script>
     <script src="js/CardNavTest.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js"></script>
+    <script src="js/GradualBlur.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            new GradualBlur({
+                preset: 'page-footer',
+                strength: 2,
+                divCount: 5,
+                height: '4rem'
+            });
+        });
+    </script>
+
 </body>
 </html>

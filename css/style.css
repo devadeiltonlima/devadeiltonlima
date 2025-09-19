@@ -280,11 +280,13 @@ section {
     justify-content: flex-end;
     align-items: center;
     width: 40%;
+    border-radius: 50%; /* Garante que o container também seja um círculo */
 }
 
 .profile-image {
-    width: 100%;
-    max-width: 450px;
+    width: 450px;
+    height: 450px;
+    max-width: 100%;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid var(--accent-blue);
@@ -816,6 +818,13 @@ section {
     font-weight: 600;
 }
 
+.skill-card.learning-skill .skill-percentage {
+    position: absolute;
+    top: 2.5rem;
+    right: 1.5rem;
+    color: var(--accent-blue);
+}
+
 .learning-progress {
     background: linear-gradient(90deg, var(--accent-purple), rgba(139, 92, 246, 0.7)) !important;
     animation: learningPulse 2s ease-in-out infinite alternate;
@@ -826,6 +835,7 @@ section {
     top: 1rem;
     right: 1rem;
     display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 0.3rem;
     background: rgba(139, 92, 246, 0.1);
@@ -2541,8 +2551,11 @@ section {
         justify-content: center;
     }
     
-    .profile-image {
+    .hero-image.electric-border, .profile-image {
+        width: 350px !important;
+        height: 350px !important;
         max-width: 350px;
+        border-radius: 50%;
     }
     
     .hero-name {
@@ -2849,6 +2862,10 @@ section {
     .profile-image {
         max-width: 600px;
     }
+    .hero-image.electric-border {
+        width: 600px;
+        height: 600px;
+    }
     
     .header {
         max-width: 1800px;
@@ -3024,6 +3041,10 @@ section {
     .profile-image {
         max-width: 450px;
     }
+    .hero-image.electric-border {
+        width: 450px;
+        height: 450px;
+    }
     
     /* Botões ainda menores em telas muito grandes */
     .hero .btn {
@@ -3100,5 +3121,103 @@ body.menu-open {
     100% {
         transform: translateY(100vh) rotate(360deg);
         opacity: 0;
+    }
+}
+
+/* Botão Voltar ao Topo */
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: 50%;
+    color: var(--white-pure);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.8);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1101;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+    background: var(--gradient-hover);
+}
+
+.back-to-top:active {
+    transform: translateY(-1px) scale(0.95);
+}
+
+.back-to-top i {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.5;
+    transition: transform 0.3s ease;
+}
+
+.back-to-top:hover i {
+    transform: translateY(-2px);
+}
+
+/* Animação de pulso para o botão */
+@keyframes backToTopPulse {
+    0% {
+        box-shadow: var(--shadow-lg);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(37, 99, 235, 0.1);
+    }
+    100% {
+        box-shadow: var(--shadow-lg);
+    }
+}
+
+.back-to-top.visible {
+    animation: backToTopPulse 2s infinite;
+}
+
+/* Responsividade para o botão */
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 50px;
+        height: 50px;
+    }
+
+    .back-to-top i {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-to-top {
+        bottom: 1rem;
+        right: 1rem;
+        width: 45px;
+        height: 45px;
+    }
+
+    .back-to-top i {
+        width: 18px;
+        height: 18px;
     }
 }

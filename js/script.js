@@ -1384,4 +1384,70 @@ document.addEventListener('DOMContentLoaded', () => {
         slowDuration: 0.5,
         zIndex: 100
     });
+
+    // Inicializar botão voltar ao topo
+    initializeBackToTop();
 });
+
+// Função para inicializar o botão voltar ao topo
+function initializeBackToTop() {
+    const backToTopBtn = document.getElementById('backToTop');
+
+    if (!backToTopBtn) {
+        console.warn('Botão voltar ao topo não encontrado');
+        return;
+    }
+
+    // Função para mostrar/ocultar o botão baseado no scroll
+    function toggleBackToTop() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        // Mostrar o botão quando o usuário rolar mais de 300px
+        if (scrollTop > 300) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    }
+
+    // Função para rolar suavemente ao topo
+    function scrollToTop() {
+        // Usar scrollTo com comportamento smooth
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+
+        // Fallback para navegadores que não suportam scrollTo com behavior
+        if (!('scrollBehavior' in document.documentElement.style)) {
+            const scrollStep = -window.scrollY / (500 / 15);
+            const scrollInterval = setInterval(() => {
+                if (window.scrollY !== 0) {
+                    window.scrollBy(0, scrollStep);
+                } else {
+                    clearInterval(scrollInterval);
+                }
+            }, 15);
+        }
+    }
+
+    // Adicionar event listener para o scroll
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+
+    // Adicionar event listener para o clique no botão
+    backToTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToTop();
+
+        // Adicionar efeito de feedback visual
+        backToTopBtn.style.transform = 'translateY(-1px) scale(0.95)';
+        setTimeout(() => {
+            backToTopBtn.style.transform = '';
+        }, 150);
+    });
+
+    // Verificar posição inicial do scroll
+    toggleBackToTop();
+
+    console.log('✅ Botão voltar ao topo inicializado com sucesso!');
+}

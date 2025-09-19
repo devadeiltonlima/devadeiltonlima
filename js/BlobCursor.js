@@ -52,6 +52,11 @@ class BlobCursor {
   }
 
   init() {
+    // Desativa o efeito em telas menores que 768px (tablets e celulares)
+    if (window.innerWidth <= 768) {
+      return;
+    }
+
     this.createContainer();
     this.createFilter();
     this.createBlobs();
