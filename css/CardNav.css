@@ -1,23 +1,12 @@
-/* Reset para remover estilos conflitantes da navbar antiga */
-.header {
-  display: none !important;
-}
-
-/* Ajustar padding do body para a nova navbar */
-body {
-  padding-top: 0 !important;
-}
-
 .card-nav-container {
-  position: fixed;
+  position: absolute;
   top: 2em;
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
   max-width: 800px;
-  z-index: 9999 !important;
+  z-index: 99;
   box-sizing: border-box;
-  pointer-events: auto;
 }
 
 .card-nav {
@@ -64,7 +53,10 @@ body {
   width: 30px;
   height: 2px;
   background-color: currentColor;
-  transition: transform 0.25s ease, opacity 0.2s ease, margin 0.3s ease;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease,
+    margin 0.3s ease;
   transform-origin: 50% 50%;
 }
 
@@ -163,11 +155,6 @@ body {
 
 .nav-card-link:hover {
   opacity: 0.75;
-}
-
-.nav-card-link-icon {
-  width: 14px;
-  height: 14px;
 }
 
 @media (max-width: 768px) {

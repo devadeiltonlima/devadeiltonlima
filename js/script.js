@@ -104,6 +104,14 @@ function initializePortfolio() {
             section.style.transform = 'translateY(0)';
         }, 300 + index * 200);
     });
+
+    // Inicialização do Tema Escuro
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.body.classList.add('dark-mode');
+    }
+    // O lucide é chamado depois, então o ícone será atualizado lá.
 }
 
 // Verificar tamanho do dispositivo e ajustar elementos conforme necessário
@@ -346,6 +354,24 @@ function setupEventListeners() {
         starBorderWrapper.style.display = 'inline-block';
         starBorderWrapper.style.margin = '0 0.5rem';
     });
+
+    // Event listener para o botão de tema
+    // Usamos um seletor que vai funcionar mesmo que o botão seja adicionado dinamicamente
+    document.body.addEventListener('click', function(e) {
+        const themeButton = e.target.closest('.theme-toggle-button');
+        if (themeButton) {
+            document.body.classList.toggle('dark-mode');
+            
+            // Salvar preferência
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+
+            // Re-renderizar ícones do lucide para garantir que o ícone correto seja mostrado
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+    });
 }
 
 // Função para fechar o menu - DESABILITADA (usando nova navbar)
@@ -406,39 +432,8 @@ function scrollToSection(targetId) {
     }, 1000);
 }
 
-// Toggle de tema
-function toggleTheme() {
-    document.body.classList.toggle('light-theme');
-    const themeBtn = document.getElementById('themeToggle');
-    
-    if (document.body.classList.contains('light-theme')) {
-        themeBtn.innerHTML = '<i data-lucide="sun"></i>';
-    } else {
-        themeBtn.innerHTML = '<i data-lucide="moon"></i>';
-    }
-    
-    // Reinicializar ícones do Lucide
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-    
-    // Salvar preferência
-    localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
-}
-
-// Carregar tema salvo
-function loadSavedTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        document.body.classList.add('light-theme');
-        document.getElementById('themeToggle').innerHTML = '<i data-lucide="sun"></i>';
-    }
-    
-    // Reinicializar ícones do Lucide
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-}
+// As funções toggleTheme e loadSavedTheme foram integradas e modernizadas
+// dentro de initializePortfolio e setupEventListeners, portanto podem ser removidas.
 
 // Setup do modal de chat com IA
 function setupAIChatModal() {
@@ -790,8 +785,8 @@ function handleWindowResize() {
     }
 }
 
-// Carregar tema salvo na inicialização
-document.addEventListener('DOMContentLoaded', loadSavedTheme);
+// A chamada loadSavedTheme foi movida para a função initializePortfolio
+// e não é mais necessária aqui.
 
 // Função para adicionar efeito de glitch ocasional no título
 function addGlitchEffect() {

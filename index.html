@@ -10,18 +10,17 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/TextTrail.css">
     <link rel="stylesheet" href="css/StarBorder.css">
-    <link rel="stylesheet" href="css/CardNav.css">
     <link rel="stylesheet" href="css/BlobCursor.css">
     <link rel="stylesheet" href="css/ElectricBorder.css">
     <link rel="stylesheet" href="css/GradualBlur.css">
+    <link rel="stylesheet" href="css/CardNav.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m18 16 4-4-4-4'/><path d='m6 8-4 4 4 4'/><path d='m14.5 4-5 16'/></svg>">
 </head>
 <body>
-    <!-- A nova navbar será inserida automaticamente pelo JavaScript -->
-
+    <div id="card-nav-root"></div>
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="container">
@@ -440,6 +439,47 @@
                             </div>
                         </div>
                         
+                        <div class="projeto-card featured-project">
+                            <div class="projeto-thumb">
+                                <div class="projeto-preview">
+                                    <iframe src="https://simuladorosifaculdade.netlify.app/" class="projeto-iframe" loading="lazy"></iframe>
+                                    <div class="projeto-overlay">
+                                        <div class="projeto-overlay-content">
+                                            <i data-lucide="external-link" class="overlay-icon"></i>
+                                            <span>Clique para visualizar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="projeto-info">
+                                <div class="projeto-header">
+                                    <h3>Simulador OSI</h3>
+                                    <div class="projeto-status">
+                                        <span class="status-badge status-live">
+                                            <i data-lucide="globe"></i>
+                                            Online
+                                        </span>
+                                    </div>
+                                </div>
+                                <p>Simulador didático do modelo OSI, demonstrando o encapsulamento e desencapsulamento de dados passo a passo.</p>
+                                <div class="projeto-tech">
+                                    <span class="tech-tag">HTML5</span>
+                                    <span class="tech-tag">CSS3</span>
+                                    <span class="tech-tag">JavaScript</span>
+                                </div>
+                                <div class="projeto-links">
+                                    <a href="https://simuladorosifaculdade.netlify.app/" target="_blank" class="btn btn-primary">
+                                        <i data-lucide="external-link"></i>
+                                        Ver projeto
+                                    </a>
+                                    <a href="https://github.com/devadeiltonlima" target="_blank" class="btn btn-secondary">
+                                        <i data-lucide="github"></i>
+                                        Código
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <!-- Card de mais projetos em breve -->
                         <div class="projeto-card coming-soon">
                             <div class="projeto-thumb">
@@ -554,10 +594,10 @@
     <script src="js/ElectricBorder.js"></script>
     <script src="js/BlobCursor.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/CardNav.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="js/TextTrail.js"></script>
     <script src="js/StarBorder.js"></script>
-    <script src="js/CardNavTest.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js"></script>
     <script src="js/GradualBlur.js"></script>
     <script>

@@ -42,6 +42,58 @@
     --border-radius: 12px;
 }
 
+body.dark-mode {
+    --bg-primary: #0D1117;
+    --bg-secondary: #161B22;
+    --accent-blue: #3B82F6;
+    --accent-blue-light: #60A5FA;
+    --accent-blue-dark: #2563EB;
+    --text-primary: #E6EDF3;
+    --text-secondary: #8D96A0;
+    --white-pure: #0D1117;
+    --card-bg: rgba(22, 27, 34, 0.85);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 16px rgba(59, 130, 246, 0.3);
+    --shadow-white: 0 4px 12px rgba(255, 255, 255, 0.05);
+}
+
+.theme-toggle-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-primary);
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    margin-right: 10px; /* Espaço entre o botão de tema e o de contato */
+}
+
+.theme-toggle-button:hover {
+    background-color: rgba(128, 128, 128, 0.2);
+}
+
+.theme-toggle-button .lucide-sun {
+    display: none;
+}
+
+.theme-toggle-button .lucide-moon {
+    display: block;
+}
+
+.dark-mode .theme-toggle-button .lucide-sun {
+    display: block;
+}
+
+.dark-mode .theme-toggle-button .lucide-moon {
+    display: none;
+}
+
+
 /* Base Styles */
 html {
     scroll-behavior: smooth;
@@ -270,7 +322,7 @@ section {
     padding: 0 2rem;
     max-width: 1800px;
     margin: 0 auto;
-    margin-bottom: 50px;
+    margin-bottom: 10rem; /* Aumenta o espaço inferior */
 }
 
 .hero-image {
@@ -496,7 +548,8 @@ section {
 
 /* Sobre Section */
 .sobre {
-    padding: 4rem 0;
+    padding-top: 8rem; /* Aumenta o espaçamento superior */
+    padding-bottom: 4rem;
     background: var(--bg-primary);
 }
 
@@ -2535,6 +2588,7 @@ section {
         text-align: center;
         gap: 3rem;
         padding: 2rem;
+        margin-bottom: 5rem; /* Ajusta o espaço inferior para telas menores */
     }
     
     .hero-buttons {
