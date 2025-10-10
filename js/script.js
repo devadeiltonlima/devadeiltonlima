@@ -372,6 +372,46 @@ function setupEventListeners() {
             }
         }
     });
+    // Adicionar event listener para o link de email
+    const emailLink = document.querySelector('a[href="mailto:adeiltoncorreialima705@gmail.com"]');
+    console.log('Email link encontrado:', emailLink); // Para debug
+    if (emailLink) {
+        emailLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Criar o modal se não existir
+            let modalOverlay = document.querySelector('.email-modal-overlay');
+            if (!modalOverlay) {
+                modalOverlay = document.createElement('div');
+                modalOverlay.className = 'email-modal-overlay';
+                modalOverlay.innerHTML = `
+                    <div class="email-modal">
+                        <h3>Meu Email</h3>
+                        <p>Para me contatar, envie um email para:</p>
+                        <div class="email-address">adeiltoncorreialima705@gmail.com</div>
+                        <button class="btn btn-primary">Fechar</button>
+                    </div>
+                `;
+                document.body.appendChild(modalOverlay);
+                
+                // Adicionar event listener para o botão de fechar
+                const closeBtn = modalOverlay.querySelector('.btn');
+                closeBtn.addEventListener('click', function() {
+                    modalOverlay.classList.remove('active');
+                });
+                
+                // Adicionar event listener para fechar ao clicar fora do modal
+                modalOverlay.addEventListener('click', function(e) {
+                    if (e.target === modalOverlay) {
+                        modalOverlay.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Mostrar o modal
+            modalOverlay.classList.add('active');
+        });
+    }
 }
 
 // Função para fechar o menu - DESABILITADA (usando nova navbar)
@@ -943,7 +983,7 @@ function initializeParticles() {
 
 console.log('🌟 Cosmic Code Portfolio fully loaded! Press "A" for a surprise! 🚀');
 
-// Função para inicializar a timeline com scroll parallax
+// Função para inicializar a timeline
 function initializeTimeline() {
     const timelineItems = document.querySelectorAll('.timeline-item');
     const timelineContainer = document.querySelector('.timeline-container');
@@ -952,358 +992,98 @@ function initializeTimeline() {
 
     if (!timelineContainer || !timelineItems.length) return;
 
-    // Verificar se GSAP e ScrollTrigger estão disponíveis
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-        // Timeline principal para coordenar todas as animações
-        const masterTimeline = gsap.timeline({
-            scrollTrigger: {
-                trigger: jornadaSection,
-                start: 'top 80%',
-                end: 'bottom 20%',
-                toggleClass: 'scroll-active',
-                onEnter: () => {
-                    console.log('🎯 Timeline parallax ativada!');
-                }
-            }
-        });
-
-        // Animação da linha da timeline - sem reversão
-        gsap.set(timelineLine, { height: 0, opacity: 0 });
-
-        gsap.to(timelineLine, {
-            height: '100%',
-            opacity: 1,
-            duration: 1.5,
-            ease: 'power2.out',
-            scrollTrigger: {
-                trigger: timelineContainer,
-                start: 'top 85%',
-                end: 'bottom 30%',
-                scrub: 2, // Mais suave
-                toggleActions: 'play none none none', // Sem reversão
-                once: true, // Executa apenas uma vez
-                onEnter: () => {
-                    // Adiciona classe permanente quando a linha é ativada
-                    timelineLine.classList.add('activated');
-                }
-            }
-        });
-
-        // Animações para elementos decorativos parallax - mais responsivas
-        const parallaxBg1 = document.querySelector('.parallax-bg-1');
-        const parallaxBg2 = document.querySelector('.parallax-bg-2');
-        const particles = document.querySelectorAll('.particle');
-
-        if (parallaxBg1) {
-            gsap.to(parallaxBg1, {
-                yPercent: -40, // Movimento maior
-                rotation: 60, // Rotação maior
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: jornadaSection,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 2 // Scrub mais suave
-                }
-            });
+    // Garantir que o conteúdo esteja visível inicialmente
+    timelineItems.forEach(item => {
+        // Remover quaisquer estilos que possam estar escondendo o conteúdo
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0) scale(1)';
+        item.style.filter = 'blur(0px)';
+        item.style.visibility = 'visible';
+        
+        const content = item.querySelector('.timeline-content');
+        const dot = item.querySelector('.timeline-dot');
+        
+        if (content) {
+            content.style.opacity = '1';
+            content.style.transform = 'translateX(0) scale(1)';
+            content.style.visibility = 'visible';
         }
-
-        if (parallaxBg2) {
-            gsap.to(parallaxBg2, {
-                yPercent: -60, // Movimento maior
-                rotation: -45, // Rotação maior
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: jornadaSection,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 2 // Scrub mais suave
-                }
-            });
+        
+        if (dot) {
+            dot.style.transform = 'translate(-50%, 0) scale(1)';
+            dot.style.opacity = '1';
+            dot.style.visibility = 'visible';
         }
+    });
 
-        particles.forEach((particle, index) => {
-            gsap.to(particle, {
-                yPercent: -120 + (index * 25), // Movimento maior
-                xPercent: Math.sin(index) * 60, // Movimento lateral maior
-                rotation: 720, // Rotação completa 2x
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: jornadaSection,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 2 // Scrub mais suave
-                }
-            });
-        });
-
-        // Animações para cada item da timeline - mais responsivas
+    // Configurar animações simples sem efeitos de parallax
+    if (typeof gsap !== 'undefined') {
+        // Animações simples para mostrar os itens quando a página carrega
         timelineItems.forEach((item, index) => {
-            const dot = item.querySelector('.timeline-dot');
-            const connector = item.querySelector('.timeline-connector');
             const content = item.querySelector('.timeline-content');
-            const glow = content.querySelector('.timeline-glow');
-            const date = content.querySelector('.timeline-date');
-            const title = content.querySelector('h3');
-            const paragraph = content.querySelector('p');
-
-            // Timeline para cada item - sem reversão
-            const itemTimeline = gsap.timeline({
-                scrollTrigger: {
-                    trigger: item,
-                    start: 'top 90%', // Aparece mais cedo
-                    end: 'bottom 10%',
-                    toggleActions: 'play none none none', // Sem reversão
-                    once: true, // Executa apenas uma vez
-                    scrub: false, // Remove scrub para evitar conflitos
-                    onEnter: () => {
-                        // Adiciona classe permanente quando o item é ativado
-                        item.classList.add('activated');
-                    }
-                }
-            });
-
-            // Elementos do conteúdo para animação sequencial
-            const yearLabel = content.querySelector('.timeline-content::before');
-
-            // Sequência de animações para cada item - mais rápida
-            itemTimeline
-                .fromTo(item, {
-                    opacity: 0,
-                    y: 80,
-                    scale: 0.9,
-                    filter: 'blur(8px)'
-                }, {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    filter: 'blur(0)',
-                    duration: 0.6, // Mais rápido
-                    ease: 'back.out(1.7)'
-                }, 0)
-
-                .fromTo(connector, {
-                    scaleY: 0,
-                    opacity: 0
-                }, {
-                    scaleY: 1,
-                    opacity: 0.6,
-                    duration: 0.8, // Mais rápido
-                    ease: 'power2.out'
-                }, 0.05) // Delay menor
-
-                .fromTo(dot, {
-                    scale: 0,
-                    rotation: -180
-                }, {
-                    scale: 1.2,
-                    rotation: 0,
-                    duration: 0.5, // Mais rápido
-                    ease: 'elastic.out(1, 0.3)'
-                }, 0.1) // Delay menor
-
-                .fromTo(content, {
-                    x: index % 2 === 0 ? -30 : 30, // Movimento menor
-                    opacity: 0,
-                    scale: 0.95
-                }, {
-                    x: 0,
-                    opacity: 1,
-                    scale: 1,
-                    duration: 0.5, // Mais rápido
-                    ease: 'power2.out'
-                }, 0.2) // Delay menor
-
-                .fromTo(glow, {
-                    opacity: 0,
-                    scale: 0.9
-                }, {
-                    opacity: 0.5,
-                    scale: 1,
-                    duration: 0.6,
-                    ease: 'power2.out'
-                }, 0.25)
-
-                // Year label aparece primeiro
-                .fromTo(yearLabel, {
-                    opacity: 0,
-                    y: 40,
-                    scale: 0.8
-                }, {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 0.6,
-                    ease: 'back.out(1.7)'
-                }, 0.3)
-
-                // Data aparece em seguida
-                .fromTo(date, {
-                    opacity: 0,
-                    y: 30,
-                    scale: 0.8
-                }, {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 0.6,
-                    ease: 'back.out(1.7)'
-                }, 0.4)
-
-                // Título aparece depois
-                .fromTo(title, {
-                    opacity: 0,
-                    y: 40,
-                    scale: 0.9
-                }, {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 0.6,
-                    ease: 'back.out(1.7)'
-                }, 0.5)
-
-                // Parágrafo aparece por último
-                .fromTo(paragraph, {
-                    opacity: 0,
-                    y: 50,
-                    scale: 0.95
-                }, {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 0.6,
-                    ease: 'back.out(1.7)'
-                }, 0.6);
-
-            // Efeitos parallax nos elementos - movimento suave sem reversão de entrada
-            gsap.to(item, {
-                yPercent: index % 2 === 0 ? -30 : 30, // Movimento maior
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: item,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 2, // Scrub mais suave
-                    toggleActions: 'none none none none' // Apenas movimento parallax
-                }
-            });
-
-            // Animação especial para o glow - sem reversão
-            gsap.to(glow, {
-                opacity: 0.8,
-                scale: 1.1,
-                ease: 'power2.inOut',
-                scrollTrigger: {
-                    trigger: item,
-                    start: 'center center',
-                    end: 'bottom center',
-                    scrub: 2, // Scrub mais suave
-                    toggleActions: 'play none none none', // Sem reversão
-                    once: true
-                }
-            });
-        });
-
-        // Efeitos de parallax na linha - apenas movimento visual
-        gsap.to(timelineLine, {
-            background: 'linear-gradient(to bottom, transparent, rgba(58, 175, 255, 0.8) 20%, rgba(58, 175, 255, 1) 50%, rgba(248, 161, 0, 1) 80%, rgba(248, 161, 0, 0.8) 90%, transparent)',
-            ease: 'none',
-            scrollTrigger: {
-                trigger: timelineContainer,
-                start: 'top center',
-                end: 'bottom center',
-                scrub: 2, // Scrub mais suave
-                toggleActions: 'none none none none' // Apenas movimento visual
+            const dot = item.querySelector('.timeline-dot');
+            
+            // Animação simples para cada item
+            if (content) {
+                gsap.fromTo(content, 
+                    { opacity: 0, y: 30, scale: 0.95 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.6, delay: index * 0.1, ease: 'power2.out' }
+                );
+            }
+            
+            if (dot) {
+                gsap.fromTo(dot, 
+                    { opacity: 0, scale: 0.5 },
+                    { opacity: 1, scale: 1, duration: 0.4, delay: index * 0.1, ease: 'elastic.out(1, 0.3)' }
+                );
             }
         });
 
-        // Efeito de brilho pulsante na linha - sem reversão
-        gsap.to(timelineLine, {
-            boxShadow: '0 0 30px rgba(58, 175, 255, 0.6), inset 0 0 30px rgba(248, 161, 0, 0.4)',
-            ease: 'power2.inOut',
-            scrollTrigger: {
-                trigger: timelineContainer,
-                start: 'top center',
-                end: 'bottom center',
-                scrub: 2,
-                toggleActions: 'play none none none', // Sem reversão
-                once: true
-            }
-        });
+        // Animação simples para a linha do tempo
+        gsap.fromTo(timelineLine, 
+            { scaleY: 0, opacity: 0 }, 
+            { scaleY: 1, opacity: 0.8, duration: 1, delay: 0.5, ease: 'power2.out' }
+        );
 
-        console.log('✨ Timeline parallax inicializada com GSAP!');
+        console.log('✨ Timeline inicializada com GSAP!');
 
     } else {
-        // Fallback para Intersection Observer se GSAP não estiver disponível
+        // Fallback: usar Intersection Observer para mostrar os itens quando entrarem na viewport
         console.warn('⚠️ GSAP não encontrado, usando Intersection Observer como fallback');
-
+        
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('active', 'activated'); // Adiciona ambas as classes
-                    // Animar elementos internos sequencialmente
-                    const content = entry.target.querySelector('.timeline-content');
-                    const date = content.querySelector('.timeline-date');
-                    const title = content.querySelector('h3');
-                    const paragraph = content.querySelector('p');
-                    const yearLabel = content.querySelector('.timeline-content::before');
-
-                    // Sequência de animações com delays
-                    setTimeout(() => {
-                        if (yearLabel) {
-                            yearLabel.style.opacity = '1';
-                            yearLabel.style.transform = 'translateY(0) scale(1)';
-                        }
-                    }, 200);
-
-                    setTimeout(() => {
-                        if (date) {
-                            date.style.opacity = '1';
-                            date.style.transform = 'translateY(0) scale(1)';
-                        }
-                    }, 400);
-
-                    setTimeout(() => {
-                        if (title) {
-                            title.style.opacity = '1';
-                            title.style.transform = 'translateY(0) scale(1)';
-                        }
-                    }, 600);
-
-                    setTimeout(() => {
-                        if (paragraph) {
-                            paragraph.style.opacity = '1';
-                            paragraph.style.transform = 'translateY(0) scale(1)';
-                        }
-                    }, 800);
-
-                    observer.unobserve(entry.target);
+                    const item = entry.target;
+                    
+                    // Animação simples com CSS
+                    item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0) scale(1)';
+                    
+                    const content = item.querySelector('.timeline-content');
+                    const dot = item.querySelector('.timeline-dot');
+                    
+                    if (content) {
+                        content.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        content.style.opacity = '1';
+                        content.style.transform = 'translateX(0) scale(1)';
+                    }
+                    
+                    if (dot) {
+                        dot.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                        dot.style.opacity = '1';
+                        dot.style.transform = 'translate(-50%, 0) scale(1)';
+                    }
                 }
             });
-        }, {
-            threshold: 0.3,
-            rootMargin: '0px 0px -50px 0px'
+        }, { 
+            threshold: 0.1
         });
 
         timelineItems.forEach(item => {
             observer.observe(item);
         });
-
-        // Animação básica da linha
-        const lineObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    jornadaSection.classList.add('scroll-active');
-                    timelineLine.classList.add('activated'); // Adiciona classe permanente
-                    lineObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-
-        lineObserver.observe(timelineContainer);
     }
 }
 

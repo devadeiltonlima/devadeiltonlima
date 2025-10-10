@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://devadeiltonlima.github.io/devadeiltonlima/sitemap.xml
+
+# Disallow sensitive directories
+Disallow: /node_modules/
+Disallow: /.git/

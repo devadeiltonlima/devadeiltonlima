@@ -197,6 +197,28 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+    // Adicionar evento de clique ao botão "Contato"
+    const contactButton = root.querySelector('.card-nav-cta-button');
+    if (contactButton) {
+        contactButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Usar a função scrollToSection do script.js se disponível, senão usar scrollIntoView
+            if (typeof scrollToSection === 'function') {
+                scrollToSection('#contato');
+            } else {
+                const targetElement = document.querySelector('#contato');
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            }
+            // Fechar o menu se estiver aberto
+            if (isExpanded) {
+                toggleMenu();
+            }
+        });
+    }
 
 
     window.addEventListener('resize', () => {

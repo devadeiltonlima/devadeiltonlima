@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap');
+
+/* Estilos padrão para mobile (original) */
+.age-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(25, 255, 0.1);
+    border-radius: 15px;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    max-width: 300px;
+    margin: 1rem auto;
+    z-index: 10;
+    position: relative;
+}
+
+.age-counter-header {
+    margin-bottom: 0.25rem;
+}
+
+.age-counter-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #fff;
+    margin: 0 0 0.1rem 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.age-counter-subtitle {
+    font-size: 0.6rem;
+    color: #ccc;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.age-display {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #7df9ff;
+    margin: 0.25rem 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.time-units {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Ajustado para 3 colunas */
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0 1rem;
+}
+
+.time-unit {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(25, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 0.4rem;
+    text-align: center;
+}
+
+.time-unit-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #7df9ff;
+    margin: 0.1rem 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.time-unit-label {
+    font-size: 0.6rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.birthday-countdown {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #7df9ff;
+    animation: pulse 1.5s infinite;
+    font-family: 'Poppins', sans-serif;
+}
+
+.birthday-soon {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        background: rgba(125, 249, 255, 0.15);
+        border-color: rgba(125, 249, 255, 0.3);
+    }
+    50% {
+        background: rgba(125, 249, 255, 0.25);
+        border-color: rgba(125, 249, 255, 0.5);
+    }
+}
+
+/* Media query para desktop (novos estilos) */
+@media (min-width: 769px) {
+    .age-counter {
+        position: absolute;
+        bottom: -20px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        background: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 0 0 40px 40px; /* Ajustado para um visual mais suave */
+        padding: 1rem;
+        border-top: 1px solid rgba(125, 249, 255, 0.2);
+        text-align: center;
+        font-family: "Doto", sans-serif;
+        z-index: 10;
+        overflow: hidden; /* Garante que o conteúdo não vaze */
+    }
+
+    .age-counter-title {
+        font-size: 0.9rem;
+        font-family: "Doto", sans-serif;
+    }
+
+    .age-counter-subtitle {
+        font-size: 0.7rem;
+        font-family: "Doto", sans-serif;
+    }
+
+    .age-display {
+        font-size: 2rem;
+        font-family: "Doto", sans-serif;
+        text-shadow: 0 0 8px rgba(125, 249, 255, 0.8), 0 0 12px rgba(125, 249, 255, 0.5);
+    }
+
+    .time-unit-value {
+        font-size: 1.4rem;
+        font-family: "Doto", sans-serif;
+        text-shadow: 0 0 6px rgba(125, 249, 255, 0.7);
+    }
+
+    .time-unit-label {
+        font-size: 0.6rem;
+        font-family: "Doto", sans-serif;
+    }
+
+    .birthday-countdown {
+        font-size: 2.5rem;
+        font-family: "Doto", sans-serif;
+        text-shadow: 0 0 10px rgba(125, 249, 255, 1), 0 0 20px rgba(125, 249, 255, 0.7);
+    }
+
+    .birthday-soon {
+        box-shadow: 0 0 20px rgba(125, 249, 255, 0.5);
+    }
+}
+
+/* Ajustes para mobile */
+@media (max-width: 768px) {
+    .age-counter {
+        padding: 0.8rem;
+        margin: 1rem auto;
+        max-width: 280px;
+    }
+    
+    .age-counter-title {
+        font-size: 0.7rem;
+    }
+    
+    .age-display {
+        font-size: 1.5rem;
+    }
+    
+    .time-unit {
+        padding: 0.4rem;
+    }
+    
+    .time-unit-value {
+        font-size: 1rem;
+    }
+    
+    .time-unit-label {
+        font-size: 0.5rem;
+    }
+    
+    .time-units {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.4rem;
+    }
+}
