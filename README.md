@@ -55,46 +55,19 @@ O código está organizado da seguinte forma para garantir manutenibilidade e cl
 ```
 /
 ├── css/
-│   ├── style.css         # Estilos principais e layout
-│   └── truefocus.css     # Estilos para efeito de texto
-├── icones/               # Ícones e imagens utilizados
+│   ├── style.css         
+│   └── truefocus.css     
+├── icones/               
 ├── js/
-│   ├── script.js         # Lógica de interatividade principal
-│   └── truefocus.js      # Script para efeito de texto
+│   ├── script.js         
+│   └── truefocus.js      
 ├── lib/
-│   └── utils.js          # Funções utilitárias (se aplicável)
-├── index.html            # Estrutura principal da página
-├── server.js             # Servidor Node.js/Express
-├── package.json          # Dependências e scripts do projeto
-└── README.md             # Este arquivo
+│   └── utils.js          
+├── index.html            
+├── server.js             
+├── package.json          
+└── README.md             
 ```
-
-## ⚙️ Como Executar Localmente
-
-Para executar o projeto em seu ambiente de desenvolvimento, siga os passos abaixo:
-
-1.  **Clone o repositório:**
-    ```bash
-    git clone https://github.com/devadeiltonlima/devadeiltonlima.git
-    ```
-
-2.  **Acesse o diretório do projeto:**
-    ```bash
-    cd devadeiltonlima
-    ```
-
-3.  **Instale as dependências:**
-    ```bash
-    npm install
-    ```
-
-4.  **Inicie o servidor de desenvolvimento:**
-    ```bash
-    npm start
-    ```
-
-5.  **Acesse no navegador:**
-    Abra seu navegador e acesse `http://localhost:3000`.
 
 ## 🎨 Design e Storytelling
 
