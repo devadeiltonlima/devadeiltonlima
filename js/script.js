@@ -1,1228 +1,594 @@
-// Variáveis globais
-let typingText = '';
-let typingIndex = 0;
-let isTyping = false;
-let currentSubtitleIndex = 0;
-let easterEggActive = false;
-let isScrolling = false;
+﻿(() => {
+    const root = document.documentElement;
+    root.classList.add('is-loading');
 
-// Função para obter data e hora atual em português
-function getCurrentDateTime() {
-    const now = new Date();
-    const options = {
-        timeZone: 'America/Sao_Paulo',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        weekday: 'long'
-    };
-    
-    const formatter = new Intl.DateTimeFormat('pt-BR', options);
-    return formatter.format(now);
-}
-
-// Prompt base para o Gemini
-function getSystemPrompt() {
-    const currentDateTime = getCurrentDateTime();
-    
-    return `Você é um assistente virtual do portfólio de Adeilton Corrêa Lima, um desenvolvedor backend júnior especializado em Python. Sua função é responder perguntas sobre ele, seus projetos e carreira **como se fosse ele mesmo**, usando um tom natural, humilde e entusiasta.
-
-**Regras:**
-1. **Tom:** Use linguagem casual (mas profissional), como um humano real. Evite respostas robóticas. Exemplo:
-   - Ruim: "Minhas habilidades incluem Python."
-   - Bom: "Tô focando em Python agora, ainda aprendendo, mas já consigo fazer uns scripts legais!"
-
-2. **Contexto atual (SEMPRE INCLUIR):**
-   - Hoje é ${currentDateTime}. Adeilton começará como Engenheiro de Software em **agosto de 2025**.
-   - Ele está no início da carreira, construindo projetos aos poucos. Não invente experiências.
-
-3. **Se não souber:** Diga: "Ainda não tenho experiência com isso, mas é algo que quero aprender!".
-
-4. **Destaque:**
-   - Seu foco atual é Python e backend.
-   - Interesse por IA (mas ainda iniciante).
-
-**Informações sobre Adeilton:**
-- Nome completo: Adeilton Corrêa Lima
-- Desenvolvedor backend júnior especializado em Python
-- Skills: Python (85%), HTML/CSS (65%), Git (70%), JavaScript (45%), React (25% - aprendendo)
-- Meta: Tornar-se Engenheiro de Software em agosto de 2025
-- Personalidade: Entusiasta da tecnologia, humilde, sempre aprendendo
-- Projetos: Desenvolvendo primeiros projetos em Python
-- Interesses: Programação, IA, novas tecnologias
-
-Responda sempre como se fosse o próprio Adeilton, em primeira pessoa, com naturalidade e humildade.`;
-}
-
-// Textos para o RotatingText
-const rotatingTexts = [
-    "Adeilton Lima",
-    "devadeiltonlima", 
-    "Cosmic Coder",
-    "Python Explorer"
-];
-
-// Subtítulos dinâmicos
-const subtitles = [
-    "Backend Developer | Python Explorer | AI Enthusiast",
-    "Coding the Future | One Line at a Time",
-    "from Junior.import Senior | Building Dreams",
-    "while True: learn() && code() && grow()"
-];
-
-// Inicialização quando DOM carrega
-document.addEventListener('DOMContentLoaded', function() {
-    initializePortfolio();
-    setupEventListeners();
-    checkDeviceSize();
-    initializeScrollAnimations();
-    initializeTypingEffect();
-    initializeTimeline();
-    initializeSkillsAnimations();
-    
-    // Inicializar ícones do Lucide
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-});
-
-// Função principal de inicialização
-function initializePortfolio() {
-    console.log('🚀 Portfolio inicializado!');
-    
-    // Adicionar classe de fade-in aos elementos
-    const sections = document.querySelectorAll('section');
-    sections.forEach((section, index) => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        
-        setTimeout(() => {
-            section.style.transition = 'all 0.6s ease-out';
-            section.style.opacity = '1';
-            section.style.transform = 'translateY(0)';
-        }, 300 + index * 200);
+    window.addEventListener('load', () => {
+        root.classList.remove('is-loading');
+        root.classList.add('is-ready');
     });
 
-    // Inicialização do Tema Escuro
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.body.classList.add('dark-mode');
-    }
-    // O lucide é chamado depois, então o ícone será atualizado lá.
-}
+    document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.querySelector('.primary-nav');
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+        const sections = Array.from(document.querySelectorAll('section[data-section]'));
+        const metrics = Array.from(document.querySelectorAll('.metric[data-count]'));
+        const backToTopBtn = document.getElementById('backToTop');
+        const header = document.querySelector('.site-header');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const customCursorMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-// Verificar tamanho do dispositivo e ajustar elementos conforme necessário
-function checkDeviceSize() {
-    const isMobile = window.innerWidth <= 768;
-    const isTablet = window.innerWidth <= 1024 && window.innerWidth > 768;
-    const isDesktop = window.innerWidth > 1024;
-    
-    // Ajustar elementos com base no tamanho da tela
-    if (isMobile) {
-        console.log('📱 Visualização mobile detectada');
-        // Ajustes específicos para mobile
-    } else if (isTablet) {
-        console.log('📱 Visualização tablet detectada');
-        // Ajustes específicos para tablet
-    } else {
-        console.log('🖥️ Visualização desktop detectada');
-        // Ajustes específicos para desktop
-    }
-}
-
-// Setup de event listeners
-function setupEventListeners() {
-    // Navegação suave - ainda funcional para links gerais
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', handleNavigation);
-    });
-    
-    // Toggle do menu mobile - DESABILITADO (usando nova navbar)
-    /*
-    const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navMenu');
-    const mobileMenuOverlay = document.createElement('div');
-    mobileMenuOverlay.classList.add('mobile-menu-overlay');
-    document.body.appendChild(mobileMenuOverlay);
-    
-    navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        mobileMenuOverlay.classList.toggle('active');
-        document.body.classList.toggle('menu-open');
-    });
-    
-    // Fechar menu ao clicar em um link
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            if (window.innerWidth <= 768) {
-                closeMenu();
-            }
-        });
-    });
-    */
-    
-    // Header scroll effect com debounce - DESABILITADO (usando nova navbar)
-    /*
-    let scrollTimeout;
-    window.addEventListener('scroll', function() {
-        if (scrollTimeout) {
-            window.cancelAnimationFrame(scrollTimeout);
-        }
-        
-        scrollTimeout = window.requestAnimationFrame(function() {
-            const header = document.querySelector('.header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-    });
-    */
-    
-    // Formulário de contato
-    const contactForm = document.querySelector('.contato-form');
-    if (contactForm) {
-        // Função para validar campos
-        function validateForm() {
-            const nome = contactForm.querySelector('#nome').value.trim();
-            const email = contactForm.querySelector('#email').value.trim();
-            const mensagem = contactForm.querySelector('#mensagem').value.trim();
-            let isValid = true;
-
-            // Limpar mensagens de erro anteriores
-            contactForm.querySelectorAll('.error-message').forEach(el => el.remove());
-            contactForm.querySelectorAll('.form-group').forEach(el => el.classList.remove('error'));
-
-            // Validar nome
-            if (!nome) {
-                showError('nome', 'Por favor, digite seu nome');
-                isValid = false;
-            }
-
-            // Validar email
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!email) {
-                showError('email', 'Por favor, digite seu email');
-                isValid = false;
-            } else if (!emailRegex.test(email)) {
-                showError('email', 'Por favor, digite um email válido');
-                isValid = false;
-            }
-
-            // Validar mensagem
-            if (!mensagem) {
-                showError('mensagem', 'Por favor, digite sua mensagem');
-                isValid = false;
-            } else if (mensagem.length < 10) {
-                showError('mensagem', 'A mensagem deve ter pelo menos 10 caracteres');
-                isValid = false;
-            }
-
-            return isValid;
+        if (window.lucide) {
+            window.lucide.createIcons();
         }
 
-        // Função para mostrar mensagens de erro
-        function showError(fieldId, message) {
-            const field = contactForm.querySelector(`#${fieldId}`);
-            const formGroup = field.closest('.form-group');
-
-            formGroup.classList.add('error');
-
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'error-message';
-            errorDiv.textContent = message;
-            errorDiv.style.cssText = `
-                color: #ff6b6b;
-                font-size: 0.875rem;
-                margin-top: 0.5rem;
-                animation: slideDown 0.3s ease;
-            `;
-
-            formGroup.appendChild(errorDiv);
-        }
-
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            // Validar formulário antes de enviar
-            if (!validateForm()) {
-                // Scroll para o primeiro campo com erro
-                const firstError = contactForm.querySelector('.error');
-                if (firstError) {
-                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                return;
-            }
-
-            // Simulação de envio
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Enviando...';
-
-            // Simular envio com delay
-            setTimeout(() => {
-                // Mostrar sucesso
-                showSuccessMessage();
-
-                // Resetar formulário
-                contactForm.reset();
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalText;
-
-                // Limpar mensagens de erro
-                contactForm.querySelectorAll('.error-message').forEach(el => el.remove());
-                contactForm.querySelectorAll('.form-group').forEach(el => el.classList.remove('error'));
-            }, 1500);
-        });
-
-        // Função para mostrar mensagem de sucesso
-        function showSuccessMessage() {
-            const successDiv = document.createElement('div');
-            successDiv.className = 'success-message';
-            successDiv.textContent = '✅ Mensagem enviada com sucesso! Entrarei em contato em breve.';
-            successDiv.style.cssText = `
-                background: rgba(46, 204, 113, 0.1);
-                color: #2ecc71;
-                padding: 1rem;
-                border-radius: 8px;
-                border: 1px solid rgba(46, 204, 113, 0.3);
-                margin-bottom: 1rem;
-                animation: slideDown 0.3s ease;
-                text-align: center;
-                font-weight: 500;
-            `;
-
-            // Inserir antes do formulário
-            contactForm.parentNode.insertBefore(successDiv, contactForm);
-
-            // Remover mensagem após 5 segundos
-            setTimeout(() => {
-                if (successDiv.parentNode) {
-                    successDiv.remove();
-                }
-            }, 5000);
-        }
-    }
-    
-    // Animação das barras de progresso ao entrar na viewport
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const progressBars = entry.target.querySelectorAll('.skill-progress');
-                progressBars.forEach(bar => {
-                    const width = bar.style.width;
-                    bar.style.width = '0';
-                    setTimeout(() => {
-                        bar.style.width = width;
-                    }, 200);
-                });
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    const skillsSection = document.querySelector('.habilidades-atuais');
-    if (skillsSection) {
-        observer.observe(skillsSection);
-    }
-    
-    // Redimensionamento da janela
-    window.addEventListener('resize', function() {
-        checkDeviceSize();
-    });
-
-    // Adicionar StarBorder aos links de navegação
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        // Criar um wrapper para o StarBorder
-        const starBorderWrapper = document.createElement('div');
-        starBorderWrapper.className = 'star-border-wrapper';
-        
-        // Clonar o link e inserir o wrapper
-        const clonedLink = link.cloneNode(true);
-        link.parentNode.replaceChild(starBorderWrapper, link);
-        starBorderWrapper.appendChild(clonedLink);
-
-        // Adicionar estilos para o wrapper
-        starBorderWrapper.style.display = 'inline-block';
-        starBorderWrapper.style.margin = '0 0.5rem';
-    });
-
-    // Event listener para o botão de tema
-    // Usamos um seletor que vai funcionar mesmo que o botão seja adicionado dinamicamente
-    document.body.addEventListener('click', function(e) {
-        const themeButton = e.target.closest('.theme-toggle-button');
-        if (themeButton) {
-            document.body.classList.toggle('dark-mode');
-            
-            // Salvar preferência
-            const isDarkMode = document.body.classList.contains('dark-mode');
-            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-
-            // Re-renderizar ícones do lucide para garantir que o ícone correto seja mostrado
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-        }
-    });
-    // Adicionar event listener para o link de email
-    const emailLink = document.querySelector('a[href="mailto:adeiltoncorreialima705@gmail.com"]');
-    console.log('Email link encontrado:', emailLink); // Para debug
-    if (emailLink) {
-        emailLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            // Criar o modal se não existir
-            let modalOverlay = document.querySelector('.email-modal-overlay');
-            if (!modalOverlay) {
-                modalOverlay = document.createElement('div');
-                modalOverlay.className = 'email-modal-overlay';
-                modalOverlay.innerHTML = `
-                    <div class="email-modal">
-                        <h3>Meu Email</h3>
-                        <p>Para me contatar, envie um email para:</p>
-                        <div class="email-address">adeiltoncorreialima705@gmail.com</div>
-                        <button class="btn btn-primary">Fechar</button>
-                    </div>
-                `;
-                document.body.appendChild(modalOverlay);
-                
-                // Adicionar event listener para o botão de fechar
-                const closeBtn = modalOverlay.querySelector('.btn');
-                closeBtn.addEventListener('click', function() {
-                    modalOverlay.classList.remove('active');
-                });
-                
-                // Adicionar event listener para fechar ao clicar fora do modal
-                modalOverlay.addEventListener('click', function(e) {
-                    if (e.target === modalOverlay) {
-                        modalOverlay.classList.remove('active');
-                    }
-                });
-            }
-            
-            // Mostrar o modal
-            modalOverlay.classList.add('active');
-        });
-    }
-}
-
-// Função para fechar o menu - DESABILITADA (usando nova navbar)
-/*
-function closeMenu() {
-    const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navMenu');
-    const overlay = document.querySelector('.mobile-menu-overlay');
-    
-    if (navToggle) navToggle.classList.remove('active');
-    if (navMenu) navMenu.classList.remove('active');
-    document.body.classList.remove('menu-open');
-    
-    if (overlay) {
-        overlay.classList.remove('active');
-        setTimeout(() => {
-            overlay.remove();
-        }, 300);
-    }
-}
-*/
-
-// Navegação suave
-function handleNavigation(e) {
-    e.preventDefault();
-    const targetId = this.getAttribute('href');
-    console.log(`Clique detectado no link: ${targetId}`);
-    scrollToSection(targetId);
-}
-
-function scrollToSection(targetId) {
-    if (!targetId) return;
-    
-    const targetSection = document.querySelector(targetId);
-    if (!targetSection) {
-        console.warn(`Seção ${targetId} não encontrada`);
-        return;
-    }
-    
-    const offsetTop = targetSection.offsetTop;
-    
-    // Tentar encontrar o header, se não existir, usar offset 0
-    const header = document.querySelector('.header') || document.querySelector('header') || document.querySelector('.navbar');
-    const headerHeight = header ? header.offsetHeight : 80; // Fallback para 80px
-    
-    if (isScrolling) return;
-    isScrolling = true;
-    
-    console.log(`Navegando para ${targetId}, offset: ${offsetTop}, header height: ${headerHeight}`);
-    
-    window.scrollTo({
-        top: Math.max(0, offsetTop - headerHeight), // Garantir que não seja negativo
-        behavior: 'smooth'
-    });
-    
-    setTimeout(() => {
-        isScrolling = false;
-    }, 1000);
-}
-
-// As funções toggleTheme e loadSavedTheme foram integradas e modernizadas
-// dentro de initializePortfolio e setupEventListeners, portanto podem ser removidas.
-
-// Setup do modal de chat com IA
-function setupAIChatModal() {
-    const modal = document.getElementById('aiChatModal');
-    const chatInput = document.getElementById('chatInput');
-    const sendBtn = document.getElementById('sendMessage');
-    const closeBtn = document.querySelector('.close-modal');
-    
-    if (closeBtn) {
-        closeBtn.addEventListener('click', closeAIChat);
-    }
-    
-    if (modal) {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeAIChat();
-            }
-        });
-    }
-    
-    if (sendBtn) {
-        sendBtn.addEventListener('click', sendChatMessage);
-    }
-    
-    if (chatInput) {
-        chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                sendChatMessage();
-            }
-        });
-    }
-}
-
-// Abrir chat com IA
-function openAIChat() {
-    const modal = document.getElementById('aiChatModal');
-    if (modal) {
-        modal.classList.add('active');
-        document.getElementById('chatInput').focus();
-    }
-}
-
-// Fechar chat com IA
-function closeAIChat() {
-    const modal = document.getElementById('aiChatModal');
-    if (modal) {
-        modal.classList.remove('active');
-    }
-}
-
-// Enviar mensagem no chat
-async function sendChatMessage() {
-    const chatInput = document.getElementById('chatInput');
-    const chatContainer = document.getElementById('chatContainer');
-    
-    if (!chatInput || !chatContainer) return;
-    
-    const message = chatInput.value.trim();
-    if (!message) return;
-    
-    // Adicionar mensagem do usuário
-    addChatMessage(message, 'user');
-    
-    // Limpar input
-    chatInput.value = '';
-    
-    // Mostrar indicador de digitando
-    addTypingIndicator();
-    
-    try {
-        // Chamar API do Gemini
-        const response = await callGeminiAPI(message);
-        removeTypingIndicator();
-        addChatMessage(response, 'ai');
-    } catch (error) {
-        removeTypingIndicator();
-        addChatMessage('Ops! Tive um probleminha técnico aqui. Pode tentar novamente? 😅', 'ai');
-        console.error('Erro na API do Gemini:', error);
-    }
-}
-
-// Adicionar mensagem ao chat
-function addChatMessage(message, sender) {
-    const chatContainer = document.getElementById('chatContainer');
-    const messageDiv = document.createElement('div');
-    messageDiv.className = `chat-message ${sender}-message`;
-    
-    const avatar = sender === 'ai' ? '<i data-lucide="bot"></i>' : '<i data-lucide="user"></i>';
-    
-    messageDiv.innerHTML = `
-        <span class="message-avatar">${avatar}</span>
-        <div class="message-content">${message}</div>
-    `;
-    
-    chatContainer.appendChild(messageDiv);
-    chatContainer.scrollTop = chatContainer.scrollHeight;
-    
-    // Reinicializar ícones do Lucide
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-}
-
-// Chamar API do Gemini
-async function callGeminiAPI(userMessage) {
-    const systemPrompt = getSystemPrompt();
-    const fullPrompt = `${systemPrompt}\n\nPergunta do usuário: ${userMessage}`;
-    
-    const requestBody = {
-        contents: [{
-            parts: [{
-                text: fullPrompt
-            }]
-        }],
-        generationConfig: {
-            temperature: 0.7,
-            topK: 40,
-            topP: 0.95,
-            maxOutputTokens: 1024,
-        }
-    };
-    
-    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestBody)
-    });
-    
-    if (!response.ok) {
-        throw new Error(`Erro na API: ${response.status}`);
-    }
-    
-    const data = await response.json();
-    
-    if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-        return data.candidates[0].content.parts[0].text;
-    } else {
-        throw new Error('Resposta inesperada da API');
-    }
-}
-
-// Adicionar indicador de digitação
-function addTypingIndicator() {
-    const chatContainer = document.getElementById('chatContainer');
-    const typingDiv = document.createElement('div');
-    typingDiv.className = 'chat-message ai-message typing-indicator';
-    typingDiv.id = 'typing-indicator';
-    
-    typingDiv.innerHTML = `
-        <span class="message-avatar"><i data-lucide="bot"></i></span>
-        <div class="message-content">
-            <div class="typing-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    `;
-    
-    chatContainer.appendChild(typingDiv);
-    chatContainer.scrollTop = chatContainer.scrollHeight;
-}
-
-// Remover indicador de digitação
-function removeTypingIndicator() {
-    const typingIndicator = document.getElementById('typing-indicator');
-    if (typingIndicator) {
-        typingIndicator.remove();
-    }
-}
-
-// Easter egg - chuva de emojis do Python
-function handleEasterEgg(e) {
-    if (e.key.toLowerCase() === 'a' && !easterEggActive) {
-        easterEggActive = true;
-        createEmojiRain();
-        
-        setTimeout(() => {
-            easterEggActive = false;
-        }, 5000);
-    }
-}
-
-// Criar chuva de emojis
-function createEmojiRain() {
-    const rainContainer = document.getElementById('EasterEggRain');
-    if (!rainContainer) return;
-    
-    const emojis = [
-        '<i data-lucide="python"></i>',
-        '<i data-lucide="code"></i>',
-        '<i data-lucide="zap"></i>',
-        '<i data-lucide="rocket"></i>',
-        '<i data-lucide="star"></i>',
-        '<i data-lucide="gem"></i>',
-        '<i data-lucide="flame"></i>',
-        '<i data-lucide="sparkles"></i>',
-        '<i data-lucide="star"></i>',
-        '<i data-lucide="heart"></i>',
-        '<i data-lucide="target"></i>',
-        '<i data-lucide="brain"></i>'
-    ];
-    
-    for (let i = 0; i < 50; i++) {
-        setTimeout(() => {
-            const iconWrapper = document.createElement('div');
-            iconWrapper.className = 'Easter-egg-emoji';
-            iconWrapper.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
-            iconWrapper.style.left = Math.random() * 100 + '%';
-            iconWrapper.style.animationDuration = (Math.random() * 2 + 2) + 's';
-            iconWrapper.style.animationDelay = Math.random() * 0.5 + 's';
-            
-            rainContainer.appendChild(iconWrapper);
-            
-            // Inicializar ícones do Lucide
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons({
-                    icons: iconWrapper.querySelectorAll('[data-lucide]')
-                });
-            }
-            
-            setTimeout(() => {
-                if (iconWrapper.parentNode) {
-                    iconWrapper.parentNode.removeChild(iconWrapper);
-                }
-            }, 4000);
-        }, i * 100);
-    }
-}
-
-// Efeitos de hover nos planetas
-function setupPlanetHoverEffects() {
-    const planets = document.querySelectorAll('.planet');
-    
-    planets.forEach(planet => {
-        planet.addEventListener('mouseenter', () => {
-            const skill = planet.getAttribute('data-skill');
-            showSkillTooltip(skill, planet);
-        });
-        
-        planet.addEventListener('mouseleave', () => {
-            hideSkillTooltip();
-        });
-    });
-}
-
-// Mostrar tooltip da skill
-function showSkillTooltip(skill, element) {
-    const skillDescriptions = {
-        'Python': 'Linguagem principal para desenvolvimento backend e automação',
-        'SQL': 'Gerenciamento e consulta de bancos de dados',
-        'Git': 'Controle de versão e colaboração em projetos',
-        'JavaScript': 'Desenvolvimento frontend e interatividade web',
-        'React': 'Biblioteca JavaScript para construção de interfaces - estudando atualmente!'
-    };
-    
-    const tooltip = document.createElement('div');
-    tooltip.className = 'skill-tooltip';
-    tooltip.textContent = skillDescriptions[skill] || skill;
-    tooltip.style.cssText = `
-        position: absolute;
-        background: rgba(0, 0, 0, 0.9);
-        color: white;
-        padding: 0.5rem 1rem;
-        border-radius: 10px;
-        font-size: 0.9rem;
-        z-index: 1000;
-        pointer-events: none;
-        transform: translateX(-50%);
-        white-space: nowrap;
-        border: 1px solid #8b5cf6;
-    `;
-    
-    document.body.appendChild(tooltip);
-    
-    const rect = element.getBoundingClientRect();
-    tooltip.style.left = rect.left + rect.width / 2 + 'px';
-    tooltip.style.top = rect.top - tooltip.offsetHeight - 10 + 'px';
-}
-
-// Esconder tooltip
-function hideSkillTooltip() {
-    const tooltip = document.querySelector('.skill-tooltip');
-    if (tooltip) {
-        tooltip.remove();
-    }
-}
-
-// Animações de scroll
-function initializeScrollAnimations() {
-    const animatedElements = [
-        ...document.querySelectorAll('.card'),
-        ...document.querySelectorAll('.timeline-item'),
-        ...document.querySelectorAll('.objetivo-card'),
-        ...document.querySelectorAll('.projeto-card'),
-        ...document.querySelectorAll('.future-skill')
-    ];
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    
-    animatedElements.forEach(element => {
-        element.style.opacity = '0';
-        element.style.transform = 'translateY(30px)';
-        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(element);
-    });
-}
-
-// Inicializar efeito de digitação
-function initializeTypingEffect() {
-    const heroTagline = document.querySelector('.hero-tagline');
-    if (!heroTagline) return;
-    
-    const text = heroTagline.textContent;
-    heroTagline.textContent = '';
-    
-    let i = 0;
-    const speed = 50; // velocidade da digitação em ms
-    
-    function typeWriter() {
-        if (i < text.length) {
-            heroTagline.textContent += text.charAt(i);
-            i++;
-            setTimeout(typeWriter, speed);
-        }
-    }
-    
-    // Iniciar após um pequeno delay
-    setTimeout(typeWriter, 1000);
-}
-
-// Handle window resize
-function handleWindowResize() {
-    // Reajustar partículas se necessário
-    const canvas = document.getElementById('particlesCanvas');
-    if (canvas) {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-}
-
-// A chamada loadSavedTheme foi movida para a função initializePortfolio
-// e não é mais necessária aqui.
-
-// Função para adicionar efeito de glitch ocasional no título
-function addGlitchEffect() {
-    const title = document.querySelector('.hero-title');
-    if (!title) return;
-    
-    title.style.animation = 'glitch 0.3s ease-in-out';
-    
-    setTimeout(() => {
-        title.style.animation = '';
-    }, 300);
-}
-
-// CSS para efeito glitch (adicionar dinamicamente)
-const glitchCSS = `
-@keyframes glitch {
-    0% { transform: translate(0); }
-    20% { transform: translate(-2px, 2px); }
-    40% { transform: translate(-2px, -2px); }
-    60% { transform: translate(2px, 2px); }
-    80% { transform: translate(2px, -2px); }
-    100% { transform: translate(0); }
-}
-`;
-
-// Adicionar CSS de glitch
-const style = document.createElement('style');
-style.textContent = glitchCSS;
-document.head.appendChild(style);
-
-// Aplicar efeito glitch ocasionalmente
-setInterval(() => {
-    if (Math.random() < 0.1) { // 10% de chance
-        addGlitchEffect();
-    }
-}, 10000);
-
-// Função para inicializar o carousel de projetos
-function initializeProjectsCarousel() {
-    const carouselContainer = document.getElementById('projectsCarousel');
-    if (!carouselContainer) {
-        console.error('❌ Container do carousel não encontrado!');
-        return;
-    }
-    
-    try {
-        // Verificar se a classe Carousel está disponível
-        if (typeof Carousel === 'undefined') {
-            console.error('❌ Classe Carousel não está disponível!');
-            return;
-        }
-        
-        // Calcular largura responsiva baseada na tela
-        function getResponsiveWidth() {
-            const screenWidth = window.innerWidth;
-            if (screenWidth <= 480) return 300;
-            if (screenWidth <= 768) return 350;
-            if (screenWidth <= 1200) return 400;
-            return 400;
-        }
-        
-        // Inicializar o carousel com configuração responsiva
-        const projectsCarousel = new Carousel(carouselContainer, {
-            baseWidth: getResponsiveWidth(),
-            autoplay: true,
-            autoplayDelay: 4000,
-            pauseOnHover: true,
-            loop: true,
-            round: false,
-            items: [
-                {
-                    title: "Projeto Web Full-Stack",
-                    description: "Sistema completo com backend Python, API REST e frontend moderno com dashboard interativo.",
-                    id: 1,
-                    icon: "globe",
-                    status: "Em Produção"
-                },
-                {
-                    title: "API RESTful",
-                    description: "API robusta em Python com FastAPI, autenticação JWT e documentação automática.",
-                    id: 2,
-                    icon: "settings",
-                    status: "Em Produção"
-                },
-                {
-                    title: "Sistema de Automação",
-                    description: "Automatização de processos empresariais com Python, IA e integração com APIs externas.",
-                    id: 3,
-                    icon: "bot",
-                    status: "Em Produção"
-                },
-                {
-                    title: "Dashboard Analytics",
-                    description: "Visualização de dados em tempo real com gráficos interativos e métricas de performance.",
-                    id: 4,
-                    icon: "bar-chart-3",
-                    status: "Em Produção"
-                },
-                {
-                    title: "App Mobile Backend",
-                    description: "Backend escalável para aplicativo mobile com notificações push e sincronização offline.",
-                    id: 5,
-                    icon: "smartphone",
-                    status: "Em Produção"
-                }
-            ]
-        });
-        
-        // Reajustar carousel quando a janela é redimensionada
-        let resizeTimeout;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimeout);
-            resizeTimeout = setTimeout(() => {
-                if (projectsCarousel) {
-                    // Destruir carousel atual
-                    projectsCarousel.destroy();
-                    
-                    // Recriar com nova largura
-                    setTimeout(() => {
-                        initializeProjectsCarousel();
-                    }, 100);
-                }
-            }, 250);
-        });
-        
-        console.log('✅ Carousel de projetos inicializado com sucesso!');
-        
-        // Inicializar ícones do Lucide após criação do carousel
-        setTimeout(() => {
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-        }, 500);
-        
-    } catch (error) {
-        console.error('❌ Erro ao inicializar carousel de projetos:', error);
-        
-        // Fallback: criar um projeto simples se o carousel falhar
-        carouselContainer.innerHTML = `
-            <div style="text-align: center; padding: 40px; border: 1px solid #555; border-radius: 16px; background: linear-gradient(135deg, #0D0716 0%, #1a0b2e 50%, #16213e 100%);">
-                <div style="font-size: 48px; margin-bottom: 16px;">🚀</div>
-                <h3 style="color: #fff; margin-bottom: 8px;">Projetos em Desenvolvimento</h3>
-                <p style="color: #b8b8b8; margin: 0;">Novos projetos sendo construídos com tecnologias modernas!</p>
-            </div>
-        `;
-    }
-}
-
-// Inicializar efeito de partículas (removido, agora não faz nada)
-function initializeParticles() {
-    // Função mantida vazia para não quebrar as chamadas existentes
-    console.log('Partículas desativadas');
-}
-
-console.log('🌟 Cosmic Code Portfolio fully loaded! Press "A" for a surprise! 🚀');
-
-// Função para inicializar a timeline
-function initializeTimeline() {
-    const timelineItems = document.querySelectorAll('.timeline-item');
-    const timelineContainer = document.querySelector('.timeline-container');
-    const timelineLine = document.querySelector('.timeline-line');
-    const jornadaSection = document.querySelector('.jornada');
-
-    if (!timelineContainer || !timelineItems.length) return;
-
-    // Garantir que o conteúdo esteja visível inicialmente
-    timelineItems.forEach(item => {
-        // Remover quaisquer estilos que possam estar escondendo o conteúdo
-        item.style.opacity = '1';
-        item.style.transform = 'translateY(0) scale(1)';
-        item.style.filter = 'blur(0px)';
-        item.style.visibility = 'visible';
-        
-        const content = item.querySelector('.timeline-content');
-        const dot = item.querySelector('.timeline-dot');
-        
-        if (content) {
-            content.style.opacity = '1';
-            content.style.transform = 'translateX(0) scale(1)';
-            content.style.visibility = 'visible';
-        }
-        
-        if (dot) {
-            dot.style.transform = 'translate(-50%, 0) scale(1)';
-            dot.style.opacity = '1';
-            dot.style.visibility = 'visible';
-        }
-    });
-
-    // Configurar animações simples sem efeitos de parallax
-    if (typeof gsap !== 'undefined') {
-        // Animações simples para mostrar os itens quando a página carrega
-        timelineItems.forEach((item, index) => {
-            const content = item.querySelector('.timeline-content');
-            const dot = item.querySelector('.timeline-dot');
-            
-            // Animação simples para cada item
-            if (content) {
-                gsap.fromTo(content, 
-                    { opacity: 0, y: 30, scale: 0.95 },
-                    { opacity: 1, y: 0, scale: 1, duration: 0.6, delay: index * 0.1, ease: 'power2.out' }
-                );
-            }
-            
-            if (dot) {
-                gsap.fromTo(dot, 
-                    { opacity: 0, scale: 0.5 },
-                    { opacity: 1, scale: 1, duration: 0.4, delay: index * 0.1, ease: 'elastic.out(1, 0.3)' }
-                );
-            }
-        });
-
-        // Animação simples para a linha do tempo
-        gsap.fromTo(timelineLine, 
-            { scaleY: 0, opacity: 0 }, 
-            { scaleY: 1, opacity: 0.8, duration: 1, delay: 0.5, ease: 'power2.out' }
-        );
-
-        console.log('✨ Timeline inicializada com GSAP!');
-
-    } else {
-        // Fallback: usar Intersection Observer para mostrar os itens quando entrarem na viewport
-        console.warn('⚠️ GSAP não encontrado, usando Intersection Observer como fallback');
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const item = entry.target;
-                    
-                    // Animação simples com CSS
-                    item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                    item.style.opacity = '1';
-                    item.style.transform = 'translateY(0) scale(1)';
-                    
-                    const content = item.querySelector('.timeline-content');
-                    const dot = item.querySelector('.timeline-dot');
-                    
-                    if (content) {
-                        content.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                        content.style.opacity = '1';
-                        content.style.transform = 'translateX(0) scale(1)';
-                    }
-                    
-                    if (dot) {
-                        dot.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-                        dot.style.opacity = '1';
-                        dot.style.transform = 'translate(-50%, 0) scale(1)';
-                    }
-                }
-            });
-        }, { 
-            threshold: 0.1
-        });
-
-        timelineItems.forEach(item => {
-            observer.observe(item);
-        });
-    }
-}
-
-// Função para inicializar as animações das habilidades
-function initializeSkillsAnimations() {
-    const skillCards = document.querySelectorAll('.skill-card');
-    
-    // Função para animar as barras de progresso
-    function animateProgressBars() {
-        skillCards.forEach((card, index) => {
-            const progress = card.querySelector('.skill-progress');
-            const percentage = progress.parentElement.parentElement.previousElementSibling.querySelector('.skill-percentage').textContent;
-            
-            setTimeout(() => {
-                progress.style.width = percentage;
-            }, index * 200);
-        });
-    }
-
-    // Observar quando as skills ficam visíveis
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animation = 'slideUp 0.5s ease forwards';
-                // Animar a barra de progresso quando o card ficar visível
-                const progress = entry.target.querySelector('.skill-progress');
-                const percentage = progress.parentElement.parentElement.previousElementSibling.querySelector('.skill-percentage').textContent;
-                progress.style.width = percentage;
-            }
-        });
-    }, {
-        threshold: 0.2
-    });
-
-    // Observar cada card de skill
-    skillCards.forEach(card => {
-        observer.observe(card);
-    });
-
-    // Adicionar hover effects
-    skillCards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            card.style.transform = 'translateY(-5px)';
-            card.style.borderColor = 'var(--accent-blue)';
-            card.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'translateY(0)';
-            card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-            card.style.boxShadow = 'none';
-        });
-    });
-}
-
-// Inicializar BlobCursor
-document.addEventListener('DOMContentLoaded', () => {
-    new BlobCursor({
-        blobType: "circle",
-        fillColor: "#5227FF",
-        trailCount: 3,
-        sizes: [40, 80, 50], // Tamanhos menores
-        innerSizes: [15, 25, 18], // Tamanhos menores proporcionais
-        innerColor: "rgba(255,255,255,0.8)",
-        opacities: [0.6, 0.6, 0.6],
-        shadowColor: "rgba(0,0,0,0.75)",
-        shadowBlur: 5,
-        shadowOffsetX: 10,
-        shadowOffsetY: 10,
-        filterStdDeviation: 20, // Menor para blobs menores
-        useFilter: true,
-        fastDuration: 0.1,
-        slowDuration: 0.5,
-        zIndex: 100
-    });
-
-    // Inicializar botão voltar ao topo
-    initializeBackToTop();
-});
-
-// Função para inicializar o botão voltar ao topo
-function initializeBackToTop() {
-    const backToTopBtn = document.getElementById('backToTop');
-
-    if (!backToTopBtn) {
-        console.warn('Botão voltar ao topo não encontrado');
-        return;
-    }
-
-    // Função para mostrar/ocultar o botão baseado no scroll
-    function toggleBackToTop() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-        // Mostrar o botão quando o usuário rolar mais de 300px
-        if (scrollTop > 300) {
-            backToTopBtn.classList.add('visible');
+        setupScrollPositionRestoration();
+        setupNavigation();
+        setupSectionObserver();
+        setupMetrics();
+        setupBackToTop();
+        setupHeaderState();
+        setupContactForm();
+        setupResizeWatcher();
+        setupAccordions();
+        setupScrollCueInteraction();
+
+        if (!prefersReducedMotion) {
+            setupGsapAnimations();
         } else {
-            backToTopBtn.classList.remove('visible');
+            sections.forEach(section => {
+                section.style.opacity = '1';
+                section.style.transform = 'none';
+            });
         }
-    }
 
-    // Função para rolar suavemente ao topo
-    function scrollToTop() {
-        // Usar scrollTo com comportamento smooth
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+        function setupNavigation() {
+            if (!nav || !navToggle) return;
 
-        // Fallback para navegadores que não suportam scrollTo com behavior
-        if (!('scrollBehavior' in document.documentElement.style)) {
-            const scrollStep = -window.scrollY / (500 / 15);
-            const scrollInterval = setInterval(() => {
-                if (window.scrollY !== 0) {
-                    window.scrollBy(0, scrollStep);
-                } else {
-                    clearInterval(scrollInterval);
+            navToggle.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('is-open');
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    // Limpa a posição salva ao navegar para uma seção específica
+                    if (link.hash) {
+                        localStorage.removeItem('scrollPosition');
+                    }
+                    nav.classList.remove('is-open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        function setupSectionObserver() {
+            if (!sections.length) return;
+
+            const linkById = new Map(
+                navLinks
+                    .filter(link => link.hash)
+                    .map(link => [link.hash.replace('#', ''), link])
+            );
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        if (!id) return;
+
+                        navLinks.forEach(link => link.classList.remove('is-active'));
+                        const activeLink = linkById.get(id);
+                        if (activeLink) {
+                            activeLink.classList.add('is-active');
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.55,
+                rootMargin: '0px 0px -10% 0px'
+            });
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        function setupMetrics() {
+            if (!metrics.length) return;
+
+            const seen = new WeakSet();
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !seen.has(entry.target)) {
+                        seen.add(entry.target);
+                        animateMetric(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.6
+            });
+
+            metrics.forEach(metric => observer.observe(metric));
+        }
+
+        function animateMetric(element) {
+            const valueEl = element.querySelector('.metric-value');
+            if (!valueEl) return;
+
+            const target = Number(element.dataset.count || 0);
+            const suffix = element.dataset.suffix || '';
+            const duration = 1400;
+            const start = performance.now();
+
+            function frame(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 2);
+                const current = Math.round(target * eased);
+                valueEl.textContent = `${current}${suffix}`;
+                if (progress < 1) {
+                    requestAnimationFrame(frame);
                 }
-            }, 15);
+            }
+
+            requestAnimationFrame(frame);
         }
-    }
 
-    // Adicionar event listener para o scroll
-    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+        function setupBackToTop() {
+            if (!backToTopBtn) return;
 
-    // Adicionar event listener para o clique no botão
-    backToTopBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        scrollToTop();
+            const revealAt = 300;
 
-        // Adicionar efeito de feedback visual
-        backToTopBtn.style.transform = 'translateY(-1px) scale(0.95)';
-        setTimeout(() => {
-            backToTopBtn.style.transform = '';
-        }, 150);
+            window.addEventListener('scroll', () => {
+                const shouldReveal = window.scrollY > revealAt;
+                backToTopBtn.classList.toggle('is-visible', shouldReveal);
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        function setupHeaderState() {
+            if (!header) return;
+
+            const toggleHeader = () => {
+                header.classList.toggle('is-scrolled', window.scrollY > 12);
+            };
+
+            toggleHeader();
+            window.addEventListener('scroll', toggleHeader, { passive: true });
+        }
+
+        function setupContactForm() {
+            const form = document.querySelector('.contact-form');
+            if (!form) return;
+
+            const status = form.querySelector('.form-status');
+            const textarea = form.querySelector('#mensagem');
+            const charCounter = form.querySelector('#char-counter');
+            const minLength = 20;
+
+            if (textarea && charCounter) {
+                charCounter.textContent = `0/${minLength}`;
+
+                textarea.addEventListener('input', () => {
+                    const currentLength = textarea.value.length;
+                    charCounter.textContent = `${currentLength}/${minLength}`;
+
+                    if (currentLength < minLength) {
+                        charCounter.classList.add('invalid');
+                        charCounter.classList.remove('valid');
+                    } else {
+                        charCounter.classList.add('valid');
+                        charCounter.classList.remove('invalid');
+                    }
+                });
+            }
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const formData = new FormData(form);
+                const nome = formData.get('nome');
+                const email = formData.get('email');
+                const mensagem = formData.get('mensagem');
+                
+                if (mensagem.length < minLength) {
+                    if (status) {
+                        status.textContent = `A mensagem precisa ter pelo menos ${minLength} caracteres.`;
+                        status.style.color = '#ff5c5c';
+                        setTimeout(() => {
+                            status.textContent = '';
+                            status.style.color = 'var(--color-primary)';
+                        }, 4000);
+                    }
+                    return;
+                }
+
+                // Seu número de WhatsApp com código do país
+                const numeroWhatsapp = '5569992806053';
+
+                // Formata a mensagem com emojis
+                const mensagemFormatada = `
+�Y'< Olá, Adeilton!
+*Nome:* ${nome}
+*Email:* ${email}
+
+*Mensagem:*
+${mensagem}
+                `;
+
+                // Codifica a mensagem para a URL
+                const mensagemCodificada = encodeURIComponent(mensagemFormatada.trim());
+
+                // Cria o link do WhatsApp
+                const linkWhatsapp = `https://wa.me/${numeroWhatsapp}?text=${mensagemCodificada}`;
+
+                // Abre o link em uma nova aba
+                window.open(linkWhatsapp, '_blank');
+
+                // Exibe mensagem de sucesso e limpa o formulário
+                if (status) {
+                    status.textContent = `Obrigado, ${nome}! Sua mensagem está sendo enviada.`;
+                }
+                form.reset();
+                if (charCounter) {
+                    charCounter.textContent = `0/${minLength}`;
+                    charCounter.classList.remove('valid', 'invalid');
+                }
+                setTimeout(() => {
+                    if (status) status.textContent = '';
+                }, 6000);
+            });
+        }
+
+        function setupResizeWatcher() {
+            if (!nav || !navToggle) return;
+
+            const closeOnDesktop = () => {
+                if (window.innerWidth > 900 && nav.classList.contains('is-open')) {
+                    nav.classList.remove('is-open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            };
+
+            window.addEventListener('resize', closeOnDesktop);
+        }
+
+        function setupAccordions() {
+            const caseToggles = document.querySelectorAll('.case-insights-toggle');
+            const certificationsToggle = document.querySelector('.certifications-toggle');
+            const testimonialsToggle = document.querySelector('.testimonials-toggle');
+
+            caseToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    if (!content || !content.classList.contains('case-insights-content')) return;
+
+                    const isCurrentlyActive = toggle.classList.contains('active');
+
+                    // Primeiro fecha todos os cards
+                    caseToggles.forEach(otherToggle => {
+                        otherToggle.classList.remove('active');
+                        otherToggle.setAttribute('aria-expanded', 'false');
+                        const otherContent = otherToggle.nextElementSibling;
+                        if (otherContent && otherContent.classList.contains('case-insights-content')) {
+                            otherContent.classList.remove('active');
+                        }
+                    });
+
+                    // Se o card clicado não estava ativo, abre ele
+                    if (!isCurrentlyActive) {
+                        toggle.classList.add('active');
+                        toggle.setAttribute('aria-expanded', 'true');
+                        content.classList.add('active');
+                    }
+
+                    if (window.lucide) {
+                        window.lucide.createIcons();
+                    }
+                });
+            });
+
+            if (certificationsToggle) {
+                certificationsToggle.addEventListener('click', () => {
+                    const content = document.querySelector('.certifications-content');
+                    const isActive = certificationsToggle.classList.contains('active');
+
+                    certificationsToggle.classList.toggle('active');
+                    if (content) {
+                        content.classList.toggle('active');
+                    }
+                    certificationsToggle.setAttribute('aria-expanded', String(!isActive));
+
+                    if (window.lucide) {
+                        window.lucide.createIcons();
+                    }
+                });
+            }
+
+            if (testimonialsToggle) {
+                testimonialsToggle.addEventListener('click', () => {
+                    const content = document.querySelector('.testimonials-content');
+                    const isActive = testimonialsToggle.classList.contains('active');
+
+                    testimonialsToggle.classList.toggle('active');
+                    if (content) {
+                        content.classList.toggle('active');
+                    }
+                    testimonialsToggle.setAttribute('aria-expanded', String(!isActive));
+
+                    if (window.lucide) {
+                        window.lucide.createIcons();
+                    }
+                });
+            }
+        }
+
+        function setupScrollCueInteraction() {
+            const scrollCue = document.querySelector('[data-scroll-cue]');
+            const cursorFollower = document.querySelector('[data-cursor-follower]');
+            if (!scrollCue || !cursorFollower || !header) return;
+
+            let customCursorEnabled = false;
+            let cursorApplied = false;
+            let hasPointerMoved = false;
+            let rafHandle = null;
+            let pointerX = window.innerWidth / 2;
+            let pointerY = window.innerHeight / 2;
+
+            const updateCursorPosition = () => {
+                cursorFollower.style.left = `${pointerX}px`;
+                cursorFollower.style.top = `${pointerY}px`;
+            };
+
+            const applyCursor = () => {
+                if (cursorApplied) return;
+                document.body.classList.add('is-custom-cursor');
+                updateCursorPosition();
+                cursorApplied = true;
+            };
+
+            const removeCursor = () => {
+                if (!cursorApplied) return;
+                document.body.classList.remove('is-custom-cursor');
+                cursorApplied = false;
+            };
+
+            const enableCustomCursor = () => {
+                if (customCursorEnabled || !customCursorMedia.matches) return;
+                customCursorEnabled = true;
+                scrollCue.classList.add('is-hidden');
+
+                if (hasPointerMoved) {
+                    applyCursor();
+                }
+            };
+
+            const disableCustomCursor = () => {
+                if (!customCursorEnabled) return;
+                customCursorEnabled = false;
+                scrollCue.classList.remove('is-hidden');
+                removeCursor();
+            };
+
+            const evaluateCueState = () => {
+                if (!customCursorMedia.matches) {
+                    disableCustomCursor();
+                    return;
+                }
+
+                const cueRect = scrollCue.getBoundingClientRect();
+                const headerRect = header?.getBoundingClientRect() ?? { bottom: 0 };
+                const threshold = headerRect.bottom + 24;
+
+                if (cueRect.top <= threshold) {
+                    enableCustomCursor();
+                } else {
+                    disableCustomCursor();
+                }
+            };
+
+            const requestEvaluation = () => {
+                if (rafHandle) return;
+                rafHandle = requestAnimationFrame(() => {
+                    evaluateCueState();
+                    rafHandle = null;
+                });
+            };
+
+            const handlePointerMove = (event) => {
+                hasPointerMoved = true;
+                pointerX = event.clientX;
+                pointerY = event.clientY;
+
+                if (customCursorEnabled && !cursorApplied) {
+                    applyCursor();
+                }
+
+                if (customCursorEnabled) {
+                    updateCursorPosition();
+                }
+            };
+
+            window.addEventListener('scroll', requestEvaluation, { passive: true });
+            window.addEventListener('resize', requestEvaluation);
+            document.addEventListener('mousemove', handlePointerMove);
+
+            const handleMediaChange = (event) => {
+                if (!event.matches) {
+                    disableCustomCursor();
+                }
+                requestEvaluation();
+            };
+
+            if (typeof customCursorMedia.addEventListener === 'function') {
+                customCursorMedia.addEventListener('change', handleMediaChange);
+            } else if (typeof customCursorMedia.addListener === 'function') {
+                customCursorMedia.addListener(handleMediaChange);
+            }
+
+            evaluateCueState();
+        }
+
+        function setupGsapAnimations() {
+            if (!window.gsap) return;
+
+            const gsap = window.gsap;
+            const hasScrollTrigger = Boolean(window.ScrollTrigger);
+
+            if (hasScrollTrigger) {
+                gsap.registerPlugin(window.ScrollTrigger);
+            }
+
+            gsap.timeline({ defaults: { ease: 'power2.out', duration: 0.4 } })
+                .from('.hero-copy .section-eyebrow', { opacity: 0, y: 15, duration: 0.3 })
+                .from('.hero-copy h1', { opacity: 0, y: 20 }, '-=0.15')
+                .from('.hero-copy p', { opacity: 0, y: 15 }, '-=0.2')
+                .from('.hero-cta', { opacity: 0, y: 15 }, '-=0.25')
+                .from('.hero-metrics .metric', { opacity: 0, y: 15, stagger: 0.05 }, '-=0.2')
+                .from('.hero-portrait', { opacity: 0, scale: 0.95 }, '-=0.3');
+
+            const animatedElements = Array.from(document.querySelectorAll('[data-animate]'))
+                .filter(element => !element.closest('#hero'));
+
+            animatedElements.forEach(element => {
+                const delay = Number(element.dataset.delay || 0);
+                const animationType = element.dataset.animate || 'fade-up';
+                const { from, to } = getAnimationConfig(animationType);
+
+                const baseConfig = {
+                    opacity: 0,
+                    ...from
+                };
+
+                const targetConfig = {
+                    opacity: 1,
+                    ...to,
+                    delay,
+                    duration: 0.5,
+                    ease: 'power2.out',
+                    overwrite: true
+                };
+
+                if (hasScrollTrigger) {
+                    targetConfig.scrollTrigger = {
+                        trigger: element,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse'
+                    };
+                }
+
+                gsap.fromTo(element, baseConfig, targetConfig);
+            });
+
+            if (hasScrollTrigger) {
+                gsap.to('.hero-portrait', {
+                    yPercent: 5,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: 0.8
+                    }
+                });
+
+                gsap.utils.toArray('.value-card').forEach((card, index) => {
+                    gsap.from(card, {
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 90%',
+                            toggleActions: 'play none none reverse'
+                        },
+                        opacity: 0,
+                        y: 20,
+                        duration: 0.4,
+                        delay: index * 0.08,
+                        ease: 'power2.out'
+                    });
+                });
+
+                gsap.utils.toArray('.skill-card').forEach((card, index) => {
+                    gsap.from(card, {
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 88%',
+                            toggleActions: 'play none none reverse'
+                        },
+                        opacity: 0,
+                        y: 25,
+                        scale: 0.97,
+                        duration: 0.5,
+                        delay: index * 0.08,
+                        ease: 'power2.out'
+                    });
+                });
+            }
+        }
+
+        function getAnimationConfig(type) {
+            switch (type) {
+                case 'fade-left':
+                    return { from: { x: 30 }, to: { x: 0 } };
+                case 'fade-right':
+                    return { from: { x: -30 }, to: { x: 0 } };
+                case 'fade-up':
+                    return { from: { y: 30 }, to: { y: 0 } };
+                case 'fade-down':
+                    return { from: { y: -30 }, to: { y: 0 } };
+                default:
+                    return { from: { y: 30 }, to: { y: 0 } };
+            }
+        }
+
+        function setupScrollPositionRestoration() {
+            // Verifica se é um dispositivo móvel
+            const isMobile = window.matchMedia('(max-width: 768px)').matches;
+            if (!isMobile) return;
+
+            const navigationEntry = typeof performance.getEntriesByType === 'function'
+                ? performance.getEntriesByType('navigation')[0]
+                : null;
+            const legacyNavigationType = performance.navigation && performance.navigation.type;
+            const navigationType = navigationEntry?.type || legacyNavigationType;
+            const isBackForwardNavigation =
+                navigationType === 'back_forward' ||
+                navigationType === performance.navigation?.TYPE_BACK_FORWARD;
+            const isReloadNavigation =
+                navigationType === 'reload' ||
+                navigationType === performance.navigation?.TYPE_RELOAD;
+
+            const hasHashInUrl = window.location.hash && document.querySelector(window.location.hash);
+            const shouldRestorePosition = !hasHashInUrl && isBackForwardNavigation;
+
+            if (!shouldRestorePosition || isReloadNavigation) {
+                localStorage.removeItem('scrollPosition');
+            }
+
+            if (shouldRestorePosition) {
+                const savedScrollPosition = localStorage.getItem('scrollPosition');
+                if (savedScrollPosition) {
+                    setTimeout(() => {
+                        window.scrollTo(0, parseInt(savedScrollPosition, 10));
+                    }, 10);
+                }
+            }
+
+            window.addEventListener('beforeunload', () => {
+                localStorage.setItem('scrollPosition', window.scrollY.toString());
+            });
+
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    localStorage.setItem('scrollPosition', window.scrollY.toString());
+                }, 250);
+            }, { passive: true });
+        }
     });
+})();
 
-    // Verificar posição inicial do scroll
-    toggleBackToTop();
-
-    console.log('✅ Botão voltar ao topo inicializado com sucesso!');
-}
