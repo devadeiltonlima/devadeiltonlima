@@ -1,7 +1,7 @@
 # Portfólio de Adeilton Lima
 
 <p align="center">
-  <img src="https://devadeiltonlima.github.io/devadeiltonlima/icones/oficial.jpeg" alt="Logo Adeilton Lima" width="150" style="border-radius: 50%;">
+  <img src="https://github.com/devadeiltonlima/devadeiltonlima/blob/master/icones/oficial.jpeg" alt="Logo Adeilton Lima" width="150" style="border-radius: 50%;">
 </p>
 
 <h1 align="center">Adeilton Lima | Engenharia de Software</h1>
