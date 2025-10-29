@@ -185,6 +185,7 @@
     cursor: pointer;
     transition: var(--transition);
     margin-right: 0.5rem;
+    vertical-align: middle; /* Garante alinhamento vertical */
 }
 
 .icone-visualizar i {
@@ -218,6 +219,10 @@
 }
 
 @media (max-width: 768px) {
+    .icone-visualizar {
+        margin-bottom: 0; /* Remove qualquer margem inferior em mobile */
+    }
+
     .modal-pdf-overlay {
         padding: 0;
     }
