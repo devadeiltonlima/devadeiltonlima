@@ -194,7 +194,7 @@
                 const nome = formData.get('nome');
                 const email = formData.get('email');
                 const mensagem = formData.get('mensagem');
-                
+
                 if (mensagem.length < minLength) {
                     if (status) {
                         status.textContent = `A mensagem precisa ter pelo menos ${minLength} caracteres.`;
@@ -451,8 +451,14 @@ ${mensagem}
                 .from('.hero-metrics .metric', { opacity: 0, y: 15, stagger: 0.05 }, '-=0.2')
                 .from('.hero-portrait', { opacity: 0, scale: 0.95 }, '-=0.3');
 
+            // Filtra elementos que não estão no hero e que não possuem animações específicas
+            // Isso evita conflitos de animação dupla (double-binding) em cards
             const animatedElements = Array.from(document.querySelectorAll('[data-animate]'))
-                .filter(element => !element.closest('#hero'));
+                .filter(element =>
+                    !element.closest('#hero') &&
+                    !element.classList.contains('skill-card') &&
+                    !element.classList.contains('case-card')
+                );
 
             animatedElements.forEach(element => {
                 const delay = Number(element.dataset.delay || 0);
@@ -511,6 +517,7 @@ ${mensagem}
                     });
                 });
 
+                // Animação específica para Skill Cards
                 gsap.utils.toArray('.skill-card').forEach((card, index) => {
                     gsap.from(card, {
                         scrollTrigger: {
@@ -523,6 +530,22 @@ ${mensagem}
                         scale: 0.97,
                         duration: 0.5,
                         delay: index * 0.08,
+                        ease: 'power2.out'
+                    });
+                });
+
+                // Animação específica para Case Cards (Projetos)
+                gsap.utils.toArray('.case-card').forEach((card, index) => {
+                    gsap.from(card, {
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 85%',
+                            toggleActions: 'play none none reverse'
+                        },
+                        opacity: 0,
+                        y: 30,
+                        duration: 0.6,
+                        delay: index * 0.1,
                         ease: 'power2.out'
                     });
                 });
