@@ -63,7 +63,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha512-16esztaSRplJROstbIIdwX3N97V1+pZvV33ABoG1H2OyTttBxEGkTsoIVsiP1iaTtM8b3+hu2kB6pQ4Clr5yug==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" integrity="sha512-Ic9xkERjyZ1xgJ5svx3y0u3xrvfT/uPkV99LBwe68xjy/mGtO+4eURHZBW2xW4SZbFrF1Tf090XqB+EVgXnVjw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 
-    <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V6l7 12V6'/></svg>">
 </head>
 <body data-page="portfolio">
@@ -71,26 +70,63 @@
 
     <header class="site-header" data-component="header">
         <div class="container header-inner">
+            <!-- Brand / Logo Section -->
             <a href="#hero" class="brand" aria-label="Voltar ao início">
-                <img src="icones/oficial.jpeg" alt="minha logo" class="brand-logo" loading="lazy">
+                <img src="icones/oficial.jpeg" alt="Logo de Adeilton Lima" class="brand-logo" loading="lazy">
                 <span class="brand-name">ADEILTON LIMA</span>
             </a>
 
+            <!-- Primary Navigation -->
             <nav class="primary-nav" aria-label="Navegação principal">
                 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
                     <span class="nav-toggle-icon" aria-hidden="true"></span>
                     <span class="sr-only">Alternar menu</span>
                 </button>
                 <ul id="primary-menu" class="nav-links">
-                    <li><a href="#hero">Início</a></li>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#habilidades">Habilidades</a></li>
-                    <li><a href="#projetos">Projetos</a></li>
-                    <li><a href="#experiencia">Experiência</a></li>
-                    <li><a href="icones/meucurriculo/Adeilton Corra Lima.pdf" download="Adeilton_Lima_Curriculo.pdf" class="nav-cv-download">Baixar CV</a></li>
-                    <li><a href="#contato" class="nav-cta">Contato</a></li>
+                    <li><a href="#hero" class="nav-link">Início</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+                    <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                    <li><a href="#experiencia" class="nav-link">Experiência</a></li>
                 </ul>
             </nav>
+
+            <!-- Header Right Section -->
+            <div class="header-actions">
+                <!-- Birthday Counter -->
+                <div class="birthday-counter" aria-label="Contagem regressiva para o próximo aniversário">
+                    <div class="counter-label">Próximo Aniversário</div>
+                    <div class="counter-display">
+                        <div class="counter-item">
+                            <div class="counter-digits" id="days-counter" aria-live="polite" aria-label="Dias">00</div>
+                            <div class="counter-label-small">Dias</div>
+                        </div>
+                        <div class="counter-item">
+                            <div class="counter-digits" id="hours-counter" aria-live="polite" aria-label="Horas">00</div>
+                            <div class="counter-label-small">Horas</div>
+                        </div>
+                        <div class="counter-item">
+                            <div class="counter-digits" id="minutes-counter" aria-live="polite" aria-label="Minutos">00</div>
+                            <div class="counter-label-small">Minutos</div>
+                        </div>
+                        <div class="counter-item">
+                            <div class="counter-digits" id="seconds-counter" aria-live="polite" aria-label="Segundos">00</div>
+                            <div class="counter-label-small">Segundos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Actions -->
+                <div class="header-cta-group">
+                    <a href="icones/meucurriculo/Adeilton Corra Lima.pdf" download="Adeilton_Lima_Curriculo.pdf" class="btn-header-secondary" aria-label="Baixar currículo em PDF">
+                        <i data-lucide="download"></i>
+                        <span>Baixar CV</span>
+                    </a>
+                    <a href="#contato" class="btn-header-primary" aria-label="Ir para seção de contato">
+                        <span>Contato</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -581,6 +617,7 @@
 
     <script src="js/truefocus.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/birthday-counter.js"></script>
     <script src="js/modal-pdf.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

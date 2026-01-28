@@ -31,3 +31,5 @@ dist/
 .env.development.local
 .env.test.local
 .env.production.local
+.temp_ag_kit
+.vscode
