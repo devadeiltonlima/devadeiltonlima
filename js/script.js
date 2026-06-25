@@ -52,7 +52,6 @@
 
             navLinks.forEach(link => {
                 link.addEventListener('click', (event) => {
-                    // Limpa a posição salva ao navegar para uma seção específica
                     if (link.hash) {
                         localStorage.removeItem('scrollPosition');
                     }
@@ -207,10 +206,8 @@
                     return;
                 }
 
-                // Seu número de WhatsApp com código do país
                 const numeroWhatsapp = '5569992806053';
 
-                // Formata a mensagem com emojis
                 const mensagemFormatada = `
 �Y'< Olá, Adeilton!
 *Nome:* ${nome}
@@ -220,16 +217,12 @@
 ${mensagem}
                 `;
 
-                // Codifica a mensagem para a URL
                 const mensagemCodificada = encodeURIComponent(mensagemFormatada.trim());
 
-                // Cria o link do WhatsApp
                 const linkWhatsapp = `https://wa.me/${numeroWhatsapp}?text=${mensagemCodificada}`;
 
-                // Abre o link em uma nova aba
                 window.open(linkWhatsapp, '_blank');
 
-                // Exibe mensagem de sucesso e limpa o formulário
                 if (status) {
                     status.textContent = `Obrigado, ${nome}! Sua mensagem está sendo enviada.`;
                 }
@@ -269,7 +262,6 @@ ${mensagem}
 
                     const isCurrentlyActive = toggle.classList.contains('active');
 
-                    // Primeiro fecha todos os cards
                     caseToggles.forEach(otherToggle => {
                         otherToggle.classList.remove('active');
                         otherToggle.setAttribute('aria-expanded', 'false');
@@ -279,7 +271,6 @@ ${mensagem}
                         }
                     });
 
-                    // Se o card clicado não estava ativo, abre ele
                     if (!isCurrentlyActive) {
                         toggle.classList.add('active');
                         toggle.setAttribute('aria-expanded', 'true');
@@ -451,8 +442,6 @@ ${mensagem}
                 .from('.hero-metrics .metric', { opacity: 0, y: 15, stagger: 0.05 }, '-=0.2')
                 .from('.hero-portrait', { opacity: 0, scale: 0.95 }, '-=0.3');
 
-            // Filtra elementos que não estão no hero e que não possuem animações específicas
-            // Isso evita conflitos de animação dupla (double-binding) em cards
             const animatedElements = Array.from(document.querySelectorAll('[data-animate]'))
                 .filter(element =>
                     !element.closest('#hero') &&
@@ -517,7 +506,6 @@ ${mensagem}
                     });
                 });
 
-                // Animação específica para Skill Cards
                 gsap.utils.toArray('.skill-card').forEach((card, index) => {
                     gsap.from(card, {
                         scrollTrigger: {
@@ -534,7 +522,6 @@ ${mensagem}
                     });
                 });
 
-                // Animação específica para Case Cards (Projetos)
                 gsap.utils.toArray('.case-card').forEach((card, index) => {
                     gsap.from(card, {
                         scrollTrigger: {
@@ -568,7 +555,6 @@ ${mensagem}
         }
 
         function setupScrollPositionRestoration() {
-            // Verifica se é um dispositivo móvel
             const isMobile = window.matchMedia('(max-width: 768px)').matches;
             if (!isMobile) return;
 
@@ -614,4 +600,3 @@ ${mensagem}
         }
     });
 })();
-
