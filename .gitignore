@@ -33,3 +33,7 @@ dist/
 .env.production.local
 .temp_ag_kit
 .vscode
+# Projeto Node antigo (nao usado pelo site estatico)
+package.json
+package-lock.json
+server.js
