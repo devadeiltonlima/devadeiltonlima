@@ -1,0 +1,86 @@
+/* Design system — tokens centrais.
+   Breakpoints (media queries não aceitam var): sm 640px · md 768px · lg 1024px · xl 1440px · 2xl 1920px */
+
+:root {
+  /* Cor — semântica */
+  --color-bg: #0a0a0a;
+  --color-surface: #171717;
+  --color-surface-2: #1f1f1f;
+  --color-text: #f2f2f2;
+  --color-text-muted: #858585; /* 5.4:1 sobre bg, 4.9:1 sobre surface */
+  --color-accent: #d0fa59;
+  --color-on-accent: #0a0a0a;
+  --color-line: #262626;
+  --color-line-strong: #3a3a3a;
+  --color-ghost: #161616; /* tipografia decorativa de fundo */
+
+  /* Tipografia */
+  /* Teste: Source Code Pro em tudo. Para voltar à Archivo:
+     --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;  --glyph: 0.36;
+     --font-mono: "JetBrains Mono", ...; e o link do Google Fonts no index.html. */
+  --font-sans: "Source Code Pro", ui-monospace, Consolas, monospace;
+  --font-mono: "Source Code Pro", ui-monospace, Consolas, monospace;
+  /* Largura média de uma letra dos títulos, em em. Os títulos monumentais usam isso
+     para caber na largura útil sem cortar: monoespaçada 0.6 · Archivo condensada 0.36 */
+  --glyph: 0.6;
+
+  --fs-mono: clamp(0.6875rem, 0.66rem + 0.12vw, 0.8125rem);
+  --fs-small: 0.875rem;
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  --fs-h3: clamp(1.75rem, 1.2rem + 2.2vw, 3.5rem);
+  --fs-h2: clamp(2.125rem, 1rem + 5.4vw, 7.5rem);
+  --fs-display: clamp(2.75rem, 1rem + 10vw, 14rem);
+  --fs-giant: clamp(6rem, 2rem + 22vw, 30rem);
+
+  --lh-tight: 0.9;
+  --lh-snug: 1.15;
+  --lh-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-mono: 0.04em;
+  --stretch-display: 78%;
+
+  /* Espaço — escala 4pt fluida */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: clamp(4rem, 3rem + 4vw, 7rem);
+  --space-9: clamp(5rem, 3rem + 5vw, 9rem);
+
+  /* Layout */
+  --container-max: 110rem;
+  --content-w: min(100vw - 2 * var(--margin), var(--container-max));
+  --margin: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --gutter: clamp(1rem, 0.6rem + 1vw, 1.5rem);
+  --nav-h: 4rem;
+
+  /* Bordas */
+  --border: 1px solid var(--color-line);
+  --border-strong: 1px solid var(--color-line-strong);
+  --radius: 2px;
+
+  /* Movimento */
+  --dur-micro: 200ms;
+  --dur-fast: 300ms;
+  --dur-base: 550ms;
+  --dur-type: 900ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --stagger: 70ms;
+
+  /* Estados */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+
+  /* Camadas */
+  --z-below: -1;
+  --z-raised: 1;
+  --z-nav: 100;
+  --z-menu: 90;
+  --z-skip: 1000;
+}

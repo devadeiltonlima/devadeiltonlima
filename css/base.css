@@ -1,0 +1,324 @@
+/* Base: reset, tipografia, grid editorial, componentes primitivos. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Escala o rem em telas muito largas para manter as proporções (16px → 24px). */
+  font-size: clamp(16px, 0.5vw + 9px, 24px);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Acessibilidade */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Layout */
+.container {
+  width: min(100% - 2 * var(--margin), var(--container-max));
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-9);
+}
+
+/* Camadas que vazam de propósito (frames, tipografia fantasma) são recortadas
+   na seção. `clip` não cria contêiner de rolagem, então o sticky continua funcionando. */
+main > section {
+  overflow-x: clip;
+}
+
+/* Tipografia */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.label--accent {
+  color: var(--color-accent);
+}
+
+.display {
+  /* nunca maior que a largura útil: "vira produto." tem 13 letras */
+  font-size: min(var(--fs-display), calc(var(--content-w) * 0.95 / (13 * var(--glyph))));
+  font-weight: 600;
+  font-stretch: var(--stretch-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.section-title {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  font-stretch: var(--stretch-display);
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+/* Cabeçalho de seção: rótulo numerado + título */
+.section-head {
+  row-gap: var(--space-5);
+  margin-bottom: var(--space-8);
+  align-items: end;
+}
+
+.section-head .label {
+  grid-column: 1 / -1;
+}
+
+.section-head .section-title {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .section-head .label {
+    grid-column: 1 / span 3;
+    align-self: start;
+    padding-top: 0.6em;
+  }
+
+  .section-head .section-title {
+    grid-column: 4 / -1;
+  }
+}
+
+/* Botões e links de ação */
+.btn,
+.link {
+  position: relative;
+}
+
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.btn .icon {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.btn--accent {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-on-accent);
+  border-color: var(--color-accent);
+  font-weight: 500;
+}
+
+.btn--sm {
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  gap: var(--space-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    border-color: var(--color-text);
+  }
+
+  .btn--accent:hover {
+    --btn-bg: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .btn:hover .icon--up-right {
+    transform: translate(2px, -2px);
+  }
+
+  .btn:hover .icon--down {
+    transform: translateY(3px);
+  }
+}
+
+/* Link editorial com sublinhado animado */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition:
+    background-size var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--color-accent);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.icon--brand {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Regra horizontal que se desenha ao entrar */
+.rule {
+  height: 1px;
+  background: var(--color-line-strong);
+  transform-origin: left;
+}

@@ -1,0 +1,354 @@
+/* Projetos: vitrine editorial. Cada projeto tem composição e ritmo próprios.
+   --p (0→1: elemento atravessando a viewport) e --q (0→1: progresso dentro do sticky)
+   vêm de js/scroll-fx.js. Os valores padrão representam o estado final, para que
+   tudo fique correto sem JS ou com movimento reduzido. */
+
+.projects {
+  padding-bottom: 0;
+}
+
+.projects .section-head .count {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .projects .section-head .count {
+    grid-column: 4 / -1;
+  }
+}
+
+.project {
+  --fs-project: clamp(3rem, 1.4rem + 6.5vw, 9.5rem);
+  position: relative;
+}
+
+.project__rule-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: var(--space-3);
+}
+
+.project__info {
+  container-type: inline-size;
+  position: relative;
+  z-index: var(--z-raised);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* --chars = letras da palavra mais longa do título. 0.62em por letra cobre a
+   largura no estado de hover (font-stretch 92%), então nunca sai da coluna. */
+.project__title {
+  font-size: min(var(--fs-project), calc(100cqi / (var(--chars, 8) * 0.62)));
+  font-weight: 600;
+  font-stretch: var(--stretch-display);
+  line-height: 0.88;
+  letter-spacing: var(--tracking-display);
+  transition: font-stretch var(--dur-base) var(--ease-out);
+}
+
+.project__desc {
+  max-width: 36ch;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.specs {
+  border-top: var(--border);
+  font-size: var(--fs-small);
+}
+
+.specs > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-bottom: var(--border);
+}
+
+.specs dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-top: 0.15em;
+}
+
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 479.98px) {
+  .project__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Moldura de screenshot: barra com o domínio real + imagem */
+.frame {
+  position: relative;
+  border: var(--border-strong);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.frame__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  height: 1.75rem;
+  padding: 0 var(--space-3);
+  border-bottom: var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.frame__img {
+  overflow: hidden;
+}
+
+.frame__img img {
+  width: 100%;
+  transform-origin: 50% 0;
+}
+
+.frame--phone {
+  border-radius: 0.75rem;
+  border-color: var(--color-line-strong);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.7);
+}
+
+.frame--phone .frame__img {
+  border-radius: inherit;
+}
+
+/* Tipografia fantasma: vive só atrás da mídia (nunca atrás de texto), dimensionada
+   pela coluna e aparecendo no respiro abaixo do frame. Só no desktop. */
+.project__media {
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.project__ghost {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  bottom: -0.42em;
+  /* ocupa no máximo 80% da coluna da mídia, seja qual for a fonte */
+  font-size: min(28cqi, calc(100cqi * 0.8 / (var(--chars, 2) * var(--glyph))));
+  font-weight: 700;
+  font-stretch: 62%;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--color-ghost);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 1024px) {
+  .project__ghost {
+    display: block;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project:hover .project__title {
+    font-stretch: 92%;
+  }
+}
+
+/* ---------- 01 · Destaque (BLIUSS) ---------- */
+
+.project--feature .project__stage {
+  position: relative;
+  padding-block: 0 var(--space-8);
+  overflow: clip;
+}
+
+.project--feature .project__grid {
+  row-gap: var(--space-7);
+  align-items: center;
+}
+
+.project--feature .project__info,
+.project--feature .project__media {
+  grid-column: 1 / -1;
+}
+
+.project--feature .project__media {
+  position: relative;
+  --r: min(1, calc(var(--q, 1) * 2.2));
+}
+
+/* A máscara age dentro da moldura: borda e barra do domínio ficam sempre nítidas */
+.project--feature .frame--desktop .frame__img {
+  clip-path: inset(calc((1 - var(--r)) * 12%) calc((1 - var(--r)) * 9%));
+}
+
+.project--feature .frame--desktop img {
+  transform: scale(calc(1.16 - var(--r) * 0.16));
+}
+
+.project--feature .frame--phone {
+  position: absolute;
+  width: 26%;
+  /* avança só metade da calha: nunca encosta na coluna de texto */
+  left: calc(var(--gutter) * -0.5);
+  bottom: -12%;
+  transform: translate3d(0, calc((1 - var(--q, 1)) * 40%), 0);
+}
+
+.project--feature .project__ghost {
+  right: 0;
+  /* desliza para dentro da coluna, nunca para fora da viewport */
+  transform: translate3d(calc((1 - var(--q, 1)) * -18%), 0, 0);
+}
+
+@media (min-width: 1024px) {
+  .project--feature .project__info {
+    grid-column: 1 / span 4;
+    transform: translate3d(0, calc((0.5 - var(--q, 0.5)) * 3rem), 0);
+  }
+
+  .project--feature .project__media {
+    grid-column: 5 / -1;
+  }
+}
+
+/* Composição sticky: só em telas largas e altas, e com movimento permitido */
+@media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .js .project--feature {
+    height: 210vh;
+  }
+
+  .js .project--feature .project__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--nav-h) + var(--space-4)) var(--space-6);
+  }
+
+  .js .project--feature .project__stage > .container {
+    width: min(100% - 2 * var(--margin), var(--container-max));
+  }
+
+  .js .project--feature .frame--desktop {
+    max-height: calc(100vh - var(--nav-h) - 8rem);
+  }
+}
+
+/* ---------- 02 / 03 · Composições divididas ---------- */
+
+.project--split {
+  padding-block: var(--space-8);
+}
+
+.project--split .project__grid {
+  row-gap: var(--space-7);
+  align-items: start;
+}
+
+.project--split .project__info,
+.project--split .project__media {
+  grid-column: 1 / -1;
+}
+
+.project--split .project__media {
+  position: relative;
+  --rv: clamp(0, calc((var(--p, 0.5) - 0.04) / 0.26), 1);
+}
+
+.project--split .frame--desktop .frame__img {
+  clip-path: inset(calc((1 - var(--rv)) * 10%) calc((1 - var(--rv)) * 7%));
+}
+
+.project--split .frame--desktop img {
+  transform: scale(calc(1.2 - var(--rv) * 0.2));
+}
+
+.project--split .frame--phone {
+  position: absolute;
+  width: 28%;
+  bottom: -10%;
+  transform: translate3d(0, calc((0.5 - var(--p, 0.5)) * 50%), 0);
+}
+
+.project--split .project__ghost {
+  transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * -30%), 0);
+}
+
+.project--right .frame--phone {
+  right: -2%;
+}
+
+.project--right .project__ghost {
+  left: 0;
+}
+
+.project--left .frame--phone {
+  left: -2%;
+}
+
+.project--left .project__ghost {
+  right: 0;
+}
+
+@media (min-width: 768px) {
+  .project--split .frame--phone {
+    width: 22%;
+  }
+}
+
+/* Empilhado: o celular fica dentro do frame e o parallax só sobe, para não
+   cobrir o texto que vem logo abaixo. */
+@media (max-width: 1023.98px) {
+  .project--split .frame--phone {
+    bottom: var(--space-4);
+    transform: translate3d(0, min(0%, calc((0.5 - var(--p, 0.5)) * 50%)), 0);
+  }
+
+  .project--right .frame--phone {
+    right: var(--space-4);
+  }
+
+  .project--left .frame--phone {
+    left: var(--space-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .project--split .project__grid {
+    align-items: center;
+  }
+
+  .project--right .project__info {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+
+  .project--right .project__media {
+    grid-column: 6 / -1;
+    grid-row: 1;
+  }
+
+  .project--left .project__media {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+
+  .project--left .project__info {
+    grid-column: 8 / -1;
+    grid-row: 1;
+  }
+}

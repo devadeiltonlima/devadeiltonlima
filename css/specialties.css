@@ -1,0 +1,133 @@
+/* Especialidades: lista editorial com <details> nativo (acordeão acessível sem JS). */
+
+.specialties__list {
+  grid-column: 1 / -1;
+  border-top: var(--border-strong);
+}
+
+.spec {
+  border-bottom: var(--border-strong);
+}
+
+.spec summary {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: var(--gutter);
+  min-height: 3rem;
+  padding-block: var(--space-5);
+  cursor: pointer;
+  list-style: none;
+}
+
+.spec summary::-webkit-details-marker {
+  display: none;
+}
+
+.spec__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--color-text-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.spec__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  font-stretch: var(--stretch-display);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transition: transform var(--dur-base) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.spec__toggle {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.spec__toggle::before,
+.spec__toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.spec__toggle::after {
+  transform: rotate(90deg);
+}
+
+.spec[open] .spec__toggle::after {
+  transform: rotate(0deg);
+}
+
+.spec[open] .spec__num,
+.spec[open] .spec__title {
+  color: var(--color-accent);
+}
+
+.spec__body {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0 0 var(--space-6) calc(3rem + var(--gutter));
+  max-width: 62rem;
+}
+
+.spec__body p {
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+.spec__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+/* Expansão animada onde o navegador suporta (progressivo) */
+@supports (interpolate-size: allow-keywords) {
+  .spec {
+    interpolate-size: allow-keywords;
+  }
+
+  .spec::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-base) var(--ease-out),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+
+  .spec[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spec summary:hover .spec__title {
+    transform: translateX(var(--space-4));
+  }
+
+  .spec summary:hover .spec__num {
+    color: var(--color-accent);
+  }
+}
+
+@media (min-width: 1024px) {
+  .specialties .specialties__list {
+    grid-column: 4 / -1;
+  }
+
+  .spec summary {
+    grid-template-columns: 4rem 1fr auto;
+  }
+
+  .spec__body {
+    padding-left: calc(4rem + var(--gutter));
+  }
+}

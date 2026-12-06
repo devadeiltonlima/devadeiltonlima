@@ -3,694 +3,593 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Adeilton Lima | Desenvolvedor de Software</title>
+    <title>Adeilton Lima | Desenvolvedor de Software e IA Aplicada</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
 
     <meta
       name="description"
-      content="Adeilton Lima — desenvolvedor de software. Crio sites, sistemas e automações com estratégia e propósito. Do front ao back, entrego a solução completa."
-    />
-    <meta
-      name="keywords"
-      content="Adeilton Lima, desenvolvedor, portfólio, engenharia de software, front-end, back-end, Python, JavaScript, Ji-Paraná"
+      content="Adeilton Lima, desenvolvedor de software e estudante de Engenharia de Software em Ji-Paraná (RO). Trabalha com agentes de IA em produção e cria produtos web do zero, da interface ao banco de dados. Projetos: BLIUSS, Simulador OSI e PDV Minimalista."
     />
     <meta name="author" content="Adeilton Corrêa Lima" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0a0a0a" />
 
-    <meta
-      property="og:title"
-      content="Adeilton Lima | Desenvolvedor de Software"
-    />
+    <meta property="og:title" content="Adeilton Lima | Desenvolvedor de Software e IA Aplicada" />
     <meta
       property="og:description"
-      content="Crio software com estratégia e propósito — do front ao back."
+      content="Código que vira produto. Agentes de IA e produtos web de Adeilton Lima, do front ao back."
     />
-    <meta
-      property="og:image"
-      content="https://devadeiltonlima.github.io/devadeiltonlima/icones/oficial.jpeg"
-    />
-    <meta
-      property="og:url"
-      content="https://devadeiltonlima.github.io/devadeiltonlima/"
-    />
+    <meta property="og:image" content="https://devadeiltonlima.vercel.app/icones/oficial.jpeg" />
+    <meta property="og:url" content="https://devadeiltonlima.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <link rel="canonical" href="https://devadeiltonlima.vercel.app/" />
 
     <link
-      rel="canonical"
-      href="https://devadeiltonlima.github.io/devadeiltonlima/"
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0a'/><text x='4' y='23' font-family='Arial' font-weight='700' font-size='18' fill='%23d0fa59'>AL</text></svg>"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400..700&display=swap"
     />
 
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <link rel="stylesheet" href="css/about.css" />
+    <link rel="stylesheet" href="css/specialties.css" />
+    <link rel="stylesheet" href="css/contact.css" />
 
-    <script src="https://unpkg.com/lucide@latest" defer></script>
-
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2301ffac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V6l7 12V6'/></svg>"
-    />
+    <script src="js/scroll-fx.js" defer></script>
+    <script src="js/reveal.js" defer></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/scramble.js" defer></script>
+    <script src="js/contact.js" defer></script>
   </head>
-  <body data-page="portfolio">
+  <body id="topo">
+    <!-- Sprite de ícones (substitui o Lucide via CDN) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" /></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3" />
+      </symbol>
+    </svg>
+
     <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-    <header class="site-header" data-component="header">
-      <div class="container header-inner">
-        <a href="#hero" class="brand" aria-label="Adeilton Lima — início">
-          <img
-            src="icones/oficial.jpeg"
-            alt=""
-            class="brand-logo"
-            aria-hidden="true"
-          />
-          <span class="brand-name"
-            >ADEILTON<span class="brand-dot">.</span>LIMA</span
-          >
+    <header class="nav" data-nav>
+      <div class="container grid nav__inner">
+        <a class="nav__brand" href="#topo" aria-label="Adeilton Lima, voltar ao início">
+          <span class="nav__name">Adeilton Lima</span>
+          <span class="nav__role" aria-hidden="true">Software e IA aplicada</span>
         </a>
 
-        <nav class="primary-nav" aria-label="Navegação principal">
-          <button
-            class="nav-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="primary-menu"
-            aria-label="Abrir menu"
-          >
-            <span class="nav-toggle-icon" aria-hidden="true"></span>
-          </button>
-          <ul id="primary-menu" class="nav-links">
-            <li><a href="#hero" class="nav-link">Início</a></li>
-            <li><a href="#sobre" class="nav-link">Sobre</a></li>
-            <li><a href="#servicos" class="nav-link">Serviços</a></li>
-            <li><a href="#projetos" class="nav-link">Projetos</a></li>
-            <li><a href="#contato" class="nav-link">Contato</a></li>
-            <li class="nav-cv">
-              <a
-                href="icones/meucurriculo/Adeilton Corra Lima.pdf"
-                download="Adeilton_Lima_Curriculo.pdf"
-                class="nav-link"
-                >Baixar CV</a
-              >
-            </li>
+        <nav class="nav__primary" id="menu" aria-label="Principal">
+          <ul class="nav__links">
+            <li><a href="#projetos" style="--i: 0"><span class="nav__num" aria-hidden="true">01</span>Projetos</a></li>
+            <li><a href="#sobre" style="--i: 1"><span class="nav__num" aria-hidden="true">02</span>Sobre</a></li>
+            <li><a href="#especialidades" style="--i: 2"><span class="nav__num" aria-hidden="true">03</span>Especialidades</a></li>
+            <li><a href="#contato" style="--i: 3"><span class="nav__num" aria-hidden="true">04</span>Contato</a></li>
           </ul>
+          <div class="nav__extra">
+            <a class="btn btn--accent" href="https://wa.me/5569992806053" target="_blank" rel="noopener">
+              Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+              <svg class="icon icon--up-right" aria-hidden="true"><use href="#i-up-right" /></svg>
+            </a>
+            <a class="btn" href="https://github.com/devadeiltonlima" target="_blank" rel="noopener">
+              GitHub<span class="sr-only"> (abre em nova aba)</span>
+              <svg class="icon icon--up-right" aria-hidden="true"><use href="#i-up-right" /></svg>
+            </a>
+          </div>
         </nav>
 
-        <div class="header-actions">
-          <a
-            href="icones/meucurriculo/Adeilton Corra Lima.pdf"
-            download="Adeilton_Lima_Curriculo.pdf"
-            class="btn btn-ghost btn-sm"
-            aria-label="Baixar currículo em PDF"
-          >
-            <i data-lucide="download" aria-hidden="true"></i>
-            <span>Baixar CV</span>
+        <div class="nav__actions">
+          <a class="link" href="https://github.com/devadeiltonlima" target="_blank" rel="noopener">
+            GitHub<span class="sr-only"> (abre em nova aba)</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
           </a>
-          <a
-            href="https://wa.me/5569992806053"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-accent btn-sm"
-            >Contato</a
-          >
+          <a class="btn btn--accent btn--sm" href="#contato">Contato</a>
         </div>
+
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span data-toggle-label>Menu</span>
+          <span class="nav__burger" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
     <main id="main">
-      <section id="hero" class="hero" data-section aria-label="Apresentação">
-        <div class="hero-media" aria-hidden="true">
-          <img src="icones/oficial.jpeg" alt="" class="hero-img" />
-          <div class="hero-overlay"></div>
-        </div>
+      <section class="hero" aria-labelledby="hero-title" data-scroll="hero">
+        <div class="container grid hero__grid">
+          <div class="hero__meta label">
+            <p><span data-scramble>Portfólio</span> 2026</p>
+            <p>Ji-Paraná, Rondônia</p>
+            <p class="status" data-availability>
+              <span class="status__dot" aria-hidden="true"></span>
+              <span data-availability-text>Seg a sex, das 18h às 23h</span>
+            </p>
+          </div>
 
-        <button
-          class="hero-arrow hero-arrow--prev"
-          type="button"
-          aria-label="Frase anterior"
-        >
-          <i data-lucide="arrow-left" aria-hidden="true"></i>
-        </button>
-        <button
-          class="hero-arrow hero-arrow--next"
-          type="button"
-          aria-label="Próxima frase"
-        >
-          <i data-lucide="arrow-right" aria-hidden="true"></i>
-        </button>
-
-        <div class="container hero-inner">
-          <p class="hero-eyebrow">Desenvolvedor de Software</p>
-          <h1 class="hero-title is-in" data-hero-title>
-            Eu transformo desafios em soluções reais
+          <h1 id="hero-title" class="hero__title display">
+            <span class="line"><span class="line__inner" style="--i: 0">Código que</span></span>
+            <span class="line"><span class="line__inner" style="--i: 1">vira produto<span class="accent">.</span></span></span>
           </h1>
-          <div class="hero-meta">
-            <p class="hero-location">Ji-Paraná, Rondônia<br />Brasil</p>
-            <a
-              class="hero-phone"
-              href="https://wa.me/5569992806053"
-              target="_blank"
-              rel="noopener"
-            >
-              <i data-lucide="phone" aria-hidden="true"></i>
-              <span>+55 69 99280-6053</span>
-            </a>
+
+          <a class="hero__scroll label" href="#projetos">
+            <span>Role<span class="sr-only"> até os projetos</span></span>
+            <span class="hero__scroll-line" aria-hidden="true"></span>
+          </a>
+
+          <div class="hero__body">
+            <p class="lead" style="--i: 0">
+              Sou o Adeilton, desenvolvedor e estudante de Engenharia de Software. Cuido de
+              agentes de IA em produção e gosto de construir o produto inteiro: a tela, as
+              regras e os dados.
+            </p>
+            <div class="hero__ctas" style="--i: 1">
+              <a class="btn btn--accent" href="#projetos">
+                Ver projetos
+                <svg class="icon icon--down" aria-hidden="true"><use href="#i-down" /></svg>
+              </a>
+              <a class="btn" href="https://github.com/devadeiltonlima" target="_blank" rel="noopener">
+                GitHub<span class="sr-only"> (abre em nova aba)</span>
+                <svg class="icon icon--up-right" aria-hidden="true"><use href="#i-up-right" /></svg>
+              </a>
+            </div>
           </div>
+
+          <nav class="hero__index" aria-label="Índice de projetos">
+            <ol>
+              <li style="--i: 0"><a href="#bliuss"><span>BLIUSS</span><span class="label">01</span></a></li>
+              <li style="--i: 1"><a href="#simulador-osi"><span>Simulador OSI</span><span class="label">02</span></a></li>
+              <li style="--i: 2"><a href="#pdv-minimalista"><span>PDV Minimalista</span><span class="label">03</span></a></li>
+            </ol>
+          </nav>
         </div>
 
-        <span class="hero-accent-line" aria-hidden="true"></span>
       </section>
 
-      <section id="sobre" class="section about" data-section>
-        <div class="container about-grid">
-          <div class="about-head">
-            <p class="eyebrow">Sobre mim</p>
-            <h2 class="section-title">
-              Software feito com<br />estratégia e propósito
-            </h2>
-            <a href="#projetos" class="btn btn-accent">
-              <span>Ver projetos</span>
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-            </a>
-          </div>
+      <!-- 02 · Projetos -->
+      <section id="projetos" class="projects section" aria-labelledby="projetos-title" data-section>
+        <header class="container grid section-head">
+          <p class="label label--accent">(01) Trabalho</p>
+          <h2 id="projetos-title" class="section-title" data-split>Projetos selecionados</h2>
+          <p class="count label" data-reveal="fade">3 projetos, todos no ar</p>
+        </header>
 
-          <div class="about-body">
-            <p>
-              Opa, sou o Adeilton! Tô na lida da engenharia de software criando
-              projetos diretos ao ponto, com estratégia e propósito firme. Meu
-              foco é HTML, CSS, JavaScript e Python — e cada pedaço de código
-              que escrevo é parte de uma história: de um perrengue a uma solução
-              que ajeita a vida das pessoas.
-            </p>
-
-            <div class="stats">
-              <div class="stat">
-                <span class="stat-value">Desde 2025</span>
-                <span class="stat-label">Na engenharia de software</span>
+        <!-- Projeto 01 · BLIUSS (destaque, composição sticky) -->
+        <article id="bliuss" class="project project--feature" aria-labelledby="p1-title" data-scroll="sticky">
+          <div class="project__stage">
+            <div class="container">
+              <div class="project__rule-row label">
+                <span><span data-scramble>Projeto 01</span> / Destaque</span>
+                <span>01 / 03</span>
               </div>
-              <div class="stat">
-                <span class="stat-value">+3 projetos</span>
-                <span class="stat-label">Entregues e no ar</span>
+              <div class="rule" data-reveal="rule"></div>
+              <div class="grid project__grid" style="margin-top: var(--space-6)">
+                <div class="project__info">
+                  <h3 id="p1-title" class="project__title" style="--chars: 6">BLIUSS</h3>
+                  <p class="project__desc">
+                    Um sistema para profissionais de beleza que junta atendimento no WhatsApp,
+                    agenda, clientes, caixa e equipe num lugar só. A Bliuss conversa com as
+                    clientes e só marca o horário quando elas confirmam.
+                  </p>
+                  <dl class="specs">
+                    <div><dt>Tipo</dt><dd>Produto SaaS</dd></div>
+                    <div><dt>Stack</dt><dd>React, TypeScript, Vite, Tailwind, Supabase</dd></div>
+                    <div><dt>Ano</dt><dd>2025 até hoje</dd></div>
+                    <div><dt>Código</dt><dd>Privado, por segurança</dd></div>
+                  </dl>
+                  <div class="project__actions">
+                    <a class="btn btn--accent" href="https://bliuss.com.br/" target="_blank" rel="noopener">
+                      Visitar bliuss.com.br<span class="sr-only"> (abre em nova aba)</span>
+                      <svg class="icon icon--up-right" aria-hidden="true"><use href="#i-up-right" /></svg>
+                    </a>
+                  </div>
+                </div>
+
+                <figure class="project__media">
+                    <p class="project__ghost" aria-hidden="true" style="--chars: 6">BLIUSS</p>
+                  <div class="frame frame--desktop">
+                    <div class="frame__bar" aria-hidden="true"><span>bliuss.com.br</span><span>1440 × 900</span></div>
+                    <div class="frame__img">
+                      <img
+                        src="assets/projetos/bliuss-desktop-1280.webp"
+                        srcset="assets/projetos/bliuss-desktop-1280.webp 1280w, assets/projetos/bliuss-desktop-2880.webp 2880w"
+                        sizes="(min-width: 1024px) 62vw, 92vw"
+                        width="1280"
+                        height="800"
+                        alt="Página inicial do BLIUSS: título “Seu WhatsApp marca horários” ao lado de uma demonstração de atendimento com escolha de especialidade, conversa e agenda do dia."
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                  <div class="frame frame--phone">
+                    <div class="frame__img">
+                      <img
+                        src="assets/projetos/bliuss-mobile-600.webp"
+                        width="600"
+                        height="1200"
+                        alt="Versão mobile do BLIUSS."
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                </figure>
               </div>
             </div>
           </div>
+        </article>
+
+        <!-- Projeto 02 · Simulador OSI -->
+        <article id="simulador-osi" class="project project--split project--right" aria-labelledby="p2-title" data-scroll>
+          <div class="container">
+            <div class="project__rule-row label">
+              <span><span data-scramble>Projeto 02</span> / Educação</span>
+              <span>02 / 03</span>
+            </div>
+            <div class="rule" data-reveal="rule"></div>
+            <div class="grid project__grid" style="margin-top: var(--space-6)">
+              <div class="project__info">
+                <h3 id="p2-title" class="project__title" style="--chars: 9">Simulador OSI</h3>
+                <p class="project__desc">
+                  Você digita uma mensagem e vê, camada por camada do modelo OSI, como os
+                  dados são empacotados e desempacotados. Alunos usam para entender redes
+                  na prática.
+                </p>
+                <dl class="specs">
+                  <div><dt>Tipo</dt><dd>Ferramenta educacional</dd></div>
+                  <div><dt>Stack</dt><dd>HTML, CSS, JavaScript</dd></div>
+                  <div><dt>Plataforma</dt><dd>Desktop</dd></div>
+                  <div><dt>Ano</dt><dd>2025</dd></div>
+                </dl>
+                <div class="project__actions">
+                  <a class="btn btn--accent" href="https://simuladorosifaculdade.netlify.app/" target="_blank" rel="noopener">
+                    Abrir simulador<span class="sr-only"> (abre em nova aba)</span>
+                    <svg class="icon icon--up-right" aria-hidden="true"><use href="#i-up-right" /></svg>
+                  </a>
+                  <a class="btn" href="https://github.com/devadeiltonlima/simulatorOSI" target="_blank" rel="noopener">
+                    <svg class="icon icon--brand" aria-hidden="true"><use href="#i-github" /></svg>
+                    Código<span class="sr-only"> do Simulador OSI no GitHub (abre em nova aba)</span>
+                  </a>
+                </div>
+              </div>
+
+              <figure class="project__media">
+                    <p class="project__ghost" aria-hidden="true">02</p>
+                <div class="frame frame--desktop">
+                  <div class="frame__bar" aria-hidden="true"><span>simuladorosifaculdade.netlify.app</span></div>
+                  <div class="frame__img">
+                    <img
+                      src="assets/projetos/simulador-osi-desktop-1280.webp"
+                      srcset="assets/projetos/simulador-osi-desktop-1280.webp 1280w, assets/projetos/simulador-osi-desktop-2880.webp 2880w"
+                      sizes="(min-width: 1024px) 58vw, 92vw"
+                      width="1280"
+                      height="800"
+                      alt="Tela do Simulador de Encapsulamento de Mensagens: campo para digitar até cinco palavras e as sete camadas do modelo OSI, da Aplicação à Física, em cores."
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Projeto 03 · PDV Minimalista -->
+        <article id="pdv-minimalista" class="project project--split project--left" aria-labelledby="p3-title" data-scroll>
+          <div class="container">
+            <div class="project__rule-row label">
+              <span><span data-scramble>Projeto 03</span> / Varejo</span>
+              <span>03 / 03</span>
+            </div>
+            <div class="rule" data-reveal="rule"></div>
+            <div class="grid project__grid" style="margin-top: var(--space-6)">
+              <figure class="project__media">
+                    <p class="project__ghost" aria-hidden="true">03</p>
+                <div class="frame frame--desktop">
+                  <div class="frame__bar" aria-hidden="true"><span>pdvcontroll.netlify.app</span></div>
+                  <div class="frame__img">
+                    <img
+                      src="assets/projetos/pdv-minimalista-desktop-1280.webp"
+                      srcset="assets/projetos/pdv-minimalista-desktop-1280.webp 1280w, assets/projetos/pdv-minimalista-desktop-2880.webp 2880w"
+                      sizes="(min-width: 1024px) 58vw, 92vw"
+                      width="1280"
+                      height="800"
+                      alt="Tela do PDV Simples com as abas Dashboard, Produtos, Entradas, Vendas, Relatórios e Configurações, e o formulário de dados da empresa."
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+                <div class="frame frame--phone">
+                  <div class="frame__img">
+                    <img src="assets/projetos/pdv-minimalista-mobile-600.webp" width="600" height="1200" alt="Versão mobile do PDV Minimalista." loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </figure>
+
+              <div class="project__info">
+                <h3 id="p3-title" class="project__title" style="--chars: 11">PDV Minimalista</h3>
+                <p class="project__desc">
+                  Um ponto de venda pensado para mercadinho pequeno. Tem cadastro de produtos,
+                  entrada de estoque, vendas e relatórios, tudo numa tela simples que funciona
+                  no celular e no computador.
+                </p>
+                <dl class="specs">
+                  <div><dt>Tipo</dt><dd>Sistema de gestão</dd></div>
+                  <div><dt>Stack</dt><dd>HTML, CSS, JavaScript</dd></div>
+                  <div><dt>Ano</dt><dd>2025</dd></div>
+                </dl>
+                <div class="project__actions">
+                  <a class="btn btn--accent" href="https://pdvcontroll.netlify.app/" target="_blank" rel="noopener">
+                    Abrir PDV<span class="sr-only"> (abre em nova aba)</span>
+                    <svg class="icon icon--up-right" aria-hidden="true"><use href="#i-up-right" /></svg>
+                  </a>
+                  <a class="btn" href="https://github.com/devadeiltonlima/pdvcontroll" target="_blank" rel="noopener">
+                    <svg class="icon icon--brand" aria-hidden="true"><use href="#i-github" /></svg>
+                    Código<span class="sr-only"> do PDV Minimalista no GitHub (abre em nova aba)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 03 · Sobre -->
+      <section id="sobre" class="about section" aria-labelledby="sobre-title" data-section>
+        <div class="container grid about__grid">
+          <div class="about__text">
+            <p class="label label--accent">(02) Sobre</p>
+            <h2 id="sobre-title" class="section-title" data-split>Aprendo construindo.</h2>
+            <p class="lead" data-reveal="fade">
+              Opa, sou o Adeilton. Comecei na engenharia de software em 2025 e, desde então,
+              quase tudo que eu estudo acaba virando projeto.
+            </p>
+            <p class="muted" data-reveal="fade" style="--i: 1">
+              Já fiz um simulador para entender redes, um PDV para mercadinho e um sistema
+              inteiro para profissionais de beleza. Gosto de participar do caminho todo:
+              entender o problema, desenhar a tela, escrever a lógica e cuidar dos dados.
+              Sem enrolação, com estratégia e propósito.
+            </p>
+            <p class="muted" data-reveal="fade" style="--i: 2">
+              Desde abril de 2026 trabalho com agentes de IA na Arantes Nutrição Animal, e
+              sigo me aprofundando em IA aplicada, arquitetura front-end e performance.
+            </p>
+            <p data-reveal="fade" style="--i: 3">
+              <a class="link" href="icones/meucurriculo/Curriculo_IA_Adeilton_Lima.pdf" download="Adeilton_Lima_Curriculo.pdf">
+                Baixar currículo (PDF, 68 KB)
+                <svg class="icon" aria-hidden="true"><use href="#i-down" /></svg>
+              </a>
+            </p>
+          </div>
+
+          <figure class="about__figure" data-scroll>
+            <div class="about__photo">
+              <img
+                src="assets/foto/adeilton-720.webp"
+                srcset="assets/foto/adeilton-720.webp 720w, assets/foto/adeilton-1440.webp 1440w"
+                sizes="(min-width: 1024px) 36vw, (min-width: 768px) 50vw, 92vw"
+                width="720"
+                height="720"
+                alt="Retrato em preto e branco de Adeilton Lima, de camiseta preta, com a mão no queixo."
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="label"><span>Adeilton Corrêa Lima</span><span>Ji-Paraná, RO</span></figcaption>
+          </figure>
+
+          <dl class="facts">
+            <div data-reveal="fade">
+              <dt>Experiência</dt>
+              <dd class="exp">
+                <p class="exp__role">
+                  <strong>Arantes Nutrição Animal</strong><br />
+                  Auxiliar de marketing, com atuação técnica em agentes de IA
+                </p>
+                <p class="muted">Abril de 2026 até hoje</p>
+                <ul class="exp__list">
+                  <li>Sou o responsável técnico pelo agente de prospecção (SDR) que conversa com mais de 600 clientes.</li>
+                  <li>Reestruturei os prompts e módulos do agente. Depois disso, a conversão do funil subiu cerca de 5% e mais de 25 leads qualificados chegaram ao time de vendas.</li>
+                  <li>Monto a base de conhecimento em módulos (prompt base, módulos e skills) e integro dados consultados no PostgreSQL.</li>
+                  <li>Configuro modelos e chamadas pela API da OpenRouter, num motor próprio em TypeScript.</li>
+                  <li>Achei a causa de uma parada no funil de vendas, tabelas que faltavam no PostgreSQL, e corrigi para o fluxo voltar a rodar.</li>
+                </ul>
+              </dd>
+            </div>
+            <div data-reveal="fade" style="--i: 1">
+              <dt>Formação</dt>
+              <dd>Bacharelado em Engenharia de Software na Universidade Estácio de Sá, no 4º período, com conclusão prevista para agosto de 2029</dd>
+            </div>
+            <div data-reveal="fade" style="--i: 2">
+              <dt>IA aplicada</dt>
+              <dd>Agentes de IA, engenharia de prompts, arquitetura modular de conhecimento e integração com LLMs pela OpenRouter</dd>
+            </div>
+            <div data-reveal="fade" style="--i: 3">
+              <dt>Stack</dt>
+              <dd>
+                <ul class="stack" aria-label="Tecnologias">
+                  <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>Vite</li><li>Bun</li><li>SQL</li><li>PostgreSQL</li><li>Supabase</li><li>APIs REST</li><li>Python</li><li>Git</li>
+                </ul>
+              </dd>
+            </div>
+            <div data-reveal="fade" style="--i: 4">
+              <dt>Estudando</dt>
+              <dd>Java, no curso Java Completo da Udemy</dd>
+            </div>
+            <div data-reveal="fade" style="--i: 5">
+              <dt>Idiomas</dt>
+              <dd>Português nativo e inglês básico, com foco em leitura técnica</dd>
+            </div>
+            <div data-reveal="fade" style="--i: 6">
+              <dt>Base</dt>
+              <dd>Ji-Paraná, Rondônia, Brasil</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section id="servicos" class="section services" data-section>
-        <span class="section-watermark" aria-hidden="true">Serviços</span>
+      <!-- 04 · Especialidades -->
+      <section id="especialidades" class="specialties section" aria-labelledby="esp-title" data-section>
         <div class="container">
-          <header class="section-header">
-            <p class="eyebrow">O que entrego</p>
-            <h2 class="section-title">O que eu faço</h2>
-            <p class="section-lead">
-              Do front ao back, entrego a solução completa — pensada para
-              resolver de verdade.
-            </p>
+          <header class="grid section-head">
+            <p class="label label--accent">(03) Especialidades</p>
+            <h2 id="esp-title" class="section-title" data-split>Onde eu atuo</h2>
           </header>
 
-          <div class="services-grid">
-            <div class="service">
-              <span class="service-icon"
-                ><i data-lucide="monitor-smartphone" aria-hidden="true"></i
-              ></span>
-              <h3 class="service-title">Sites Responsivos</h3>
-              <p>
-                Layouts que se ajeitam em qualquer tela, do celular ao desktop,
-                sem perder a qualidade.
-              </p>
-            </div>
+          <div class="grid">
+            <div class="specialties__list">
+              <details class="spec" open>
+                <summary>
+                  <span class="spec__num" aria-hidden="true">01</span>
+                  <h3 class="spec__title">Agentes de IA e automação</h3>
+                  <span class="spec__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="spec__body">
+                  <p class="muted">
+                    Cuido em produção de um agente de prospecção que conversa com mais de 600
+                    clientes: escrevo os prompts, organizo o conhecimento em módulos e integro os
+                    modelos pela OpenRouter. Também fiz o atendimento automático do BLIUSS no
+                    WhatsApp, que conversa com as clientes e agenda quando elas confirmam.
+                  </p>
+                  <ul class="spec__tags label"><li>Agentes de IA</li><li>Prompts</li><li>LLMs</li><li>OpenRouter</li><li>WhatsApp</li><li>Python</li></ul>
+                </div>
+              </details>
 
-            <div class="service">
-              <span class="service-icon"
-                ><i data-lucide="layout-panel-left" aria-hidden="true"></i
-              ></span>
-              <h3 class="service-title">Front-End</h3>
-              <p>
-                Interfaces rápidas e acessíveis com HTML, CSS e JavaScript,
-                focadas na experiência.
-              </p>
-            </div>
+              <details class="spec">
+                <summary>
+                  <span class="spec__num" aria-hidden="true">02</span>
+                  <h3 class="spec__title">Engenharia front-end</h3>
+                  <span class="spec__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="spec__body">
+                  <p class="muted">
+                    Telas rápidas, que se ajeitam do celular ao computador, que qualquer pessoa
+                    consegue usar e que o Google encontra fácil. Trabalho tanto com HTML, CSS e
+                    JavaScript puros quanto com React e TypeScript.
+                  </p>
+                  <ul class="spec__tags label"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Acessibilidade</li><li>SEO</li></ul>
+                </div>
+              </details>
 
-            <div class="service">
-              <span class="service-icon"
-                ><i data-lucide="server" aria-hidden="true"></i
-              ></span>
-              <h3 class="service-title">Back-End &amp; APIs</h3>
-              <p>
-                Lógica, integrações e APIs para fazer o sistema funcionar por
-                trás das cortinas.
-              </p>
-            </div>
+              <details class="spec">
+                <summary>
+                  <span class="spec__num" aria-hidden="true">03</span>
+                  <h3 class="spec__title">Back-end e dados</h3>
+                  <span class="spec__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="spec__body">
+                  <p class="muted">
+                    A parte que ninguém vê, mas que faz tudo funcionar: regras de negócio, APIs
+                    REST, consultas em PostgreSQL e importação de dados. Quando algo para, vou
+                    atrás da causa, como as tabelas que faltavam e derrubaram um funil de vendas.
+                  </p>
+                  <ul class="spec__tags label"><li>APIs REST</li><li>SQL</li><li>PostgreSQL</li><li>Supabase</li><li>Node.js</li></ul>
+                </div>
+              </details>
 
-            <div class="service">
-              <span class="service-icon"
-                ><i data-lucide="bot" aria-hidden="true"></i
-              ></span>
-              <h3 class="service-title">Automação Python</h3>
-              <p>
-                Robôs e scripts que tiram o trabalho repetitivo das suas costas
-                e poupam seu tempo.
-              </p>
-            </div>
-
-            <div class="service">
-              <span class="service-icon"
-                ><i data-lucide="accessibility" aria-hidden="true"></i
-              ></span>
-              <h3 class="service-title">Acessibilidade &amp; SEO</h3>
-              <p>
-                Páginas que todo mundo consegue usar e que o Google encontra com
-                facilidade.
-              </p>
-            </div>
-
-            <div class="service">
-              <span class="service-icon"
-                ><i data-lucide="wrench" aria-hidden="true"></i
-              ></span>
-              <h3 class="service-title">Manutenção</h3>
-              <p>
-                Cuido, corrijo e faço seu projeto evoluir com segurança e sem
-                dor de cabeça.
-              </p>
+              <details class="spec">
+                <summary>
+                  <span class="spec__num" aria-hidden="true">04</span>
+                  <h3 class="spec__title">Manutenção e evolução</h3>
+                  <span class="spec__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="spec__body">
+                  <p class="muted">
+                    Pego projetos que já existem, corrijo o que precisa e faço eles evoluírem
+                    com segurança, sem dor de cabeça.
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
         </div>
       </section>
 
-      <section
-        id="disponibilidade"
-        class="availability"
-        data-section
-        aria-label="Disponibilidade e contato"
-      >
-        <div class="availability-media" aria-hidden="true">
-          <img src="icones/oficial.jpeg" alt="" class="availability-img" />
-          <div class="availability-overlay"></div>
-        </div>
-
-        <div class="container availability-grid">
-          <div class="avail-card avail-cta">
-            <h2 class="avail-title">Bora tirar sua<br />ideia do papel</h2>
-            <p>
-              Me conta o desafio que você tem em mãos. A gente troca uma ideia,
-              define a estratégia e transforma isso num projeto que resolve.
-            </p>
-            <a
-              href="https://wa.me/5569992806053"
-              target="_blank"
-              rel="noopener"
-              class="btn btn-accent"
-            >
-              <i data-lucide="message-circle" aria-hidden="true"></i>
-              <span>Agendar conversa</span>
-            </a>
-          </div>
-
-          <div class="avail-card avail-hours">
-            <h3 class="avail-subtitle">Disponibilidade</h3>
-            <ul class="hours-list">
-              <li>
-                <span class="day">Seg</span
-                ><span class="time">18:00 – 23:00</span>
-              </li>
-              <li>
-                <span class="day">Ter</span
-                ><span class="time">18:00 – 23:00</span>
-              </li>
-              <li>
-                <span class="day">Qua</span
-                ><span class="time">18:00 – 23:00</span>
-              </li>
-              <li>
-                <span class="day">Qui</span
-                ><span class="time">18:00 – 23:00</span>
-              </li>
-              <li>
-                <span class="day">Sex</span
-                ><span class="time">18:00 – 23:00</span>
-              </li>
-              <li>
-                <span class="day">Sáb / Dom</span
-                ><span class="time time--off">Sob demanda</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="projetos" class="section projects" data-section>
-        <span class="section-watermark" aria-hidden="true">Projetos</span>
+      <!-- 05 · Contato -->
+      <section id="contato" class="contact section" aria-labelledby="contato-title" data-section data-scroll>
         <div class="container">
-          <header class="section-header">
-            <p class="eyebrow">Cases reais</p>
-            <h2 class="section-title">Meus projetos</h2>
-            <p class="section-lead">
-              Cada projeto é uma história de desafio, solução e resultado —
-              documentada e no ar.
-            </p>
-          </header>
+          <p class="label label--accent" style="margin-bottom: var(--space-6)">(04) Contato</p>
+          <h2 id="contato-title" class="contact__title" data-reveal="mask">
+            <span class="line"><span class="line__inner">Vamos</span></span>
+            <span class="line"><span class="line__inner" style="--i: 1">conversar<span class="accent">.</span></span></span>
+          </h2>
 
-          <div class="projects-grid">
-            <article class="project">
-              <div class="project-thumb project-thumb--a">
-                <i data-lucide="network" aria-hidden="true"></i>
-              </div>
-              <div class="project-body">
-                <span class="project-tag">HTML · CSS · JS — 2025</span>
-                <h3 class="project-title">Simulador OSI Network</h3>
-                <p>
-                  Sistema interativo que simula cada camada do modelo OSI com
-                  visualização em tempo real, usado por alunos para entender
-                  redes na prática.
-                </p>
-                <div class="project-actions">
-                  <a
-                    href="https://simuladorosifaculdade.netlify.app/"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn-accent btn-sm"
-                  >
-                    <i data-lucide="external-link" aria-hidden="true"></i
-                    ><span>Ver demo</span>
-                  </a>
-                  <a
-                    href="https://github.com/devadeiltonlima/simulatorOSI"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn-ghost btn-sm"
-                  >
-                    <i data-lucide="github" aria-hidden="true"></i
-                    ><span>Código</span>
-                  </a>
-                </div>
-              </div>
-            </article>
+          <div class="grid contact__grid">
+            <div class="contact__main">
+              <p class="lead">
+                Tem uma ideia, um projeto ou uma oportunidade? Me chama no WhatsApp. Respondo em até 24 horas.
+              </p>
+              <a class="magnetic" href="https://wa.me/5569992806053" target="_blank" rel="noopener" data-magnetic>
+                <span class="magnetic__inner">
+                  Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                </span>
+              </a>
 
-            <article class="project">
-              <div class="project-thumb project-thumb--b">
-                <i data-lucide="shopping-cart" aria-hidden="true"></i>
-              </div>
-              <div class="project-body">
-                <span class="project-tag">HTML · CSS · JS — 2025</span>
-                <h3 class="project-title">PDV Minimalista</h3>
-                <p>
-                  Ponto de venda completo e funcional, com interface intuitiva e
-                  responsiva, pensado para facilitar a vida de um mercadinho
-                  pequeno.
-                </p>
-                <div class="project-actions">
-                  <a
-                    href="https://pdvcontroll.netlify.app/"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn-accent btn-sm"
-                  >
-                    <i data-lucide="external-link" aria-hidden="true"></i
-                    ><span>Ver demo</span>
-                  </a>
-                  <a
-                    href="https://github.com/devadeiltonlima/pdvcontroll"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn-ghost btn-sm"
-                  >
-                    <i data-lucide="github" aria-hidden="true"></i
-                    ><span>Código</span>
-                  </a>
+              <form class="callme" data-callme novalidate>
+                <label class="label" for="callme-email">Prefere que eu chame? Deixe seu e-mail</label>
+                <div class="callme__row">
+                  <input type="email" id="callme-email" name="email" placeholder="seu@email.com" autocomplete="email" required />
+                  <button type="submit">Enviar <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg></button>
                 </div>
-              </div>
-            </article>
+                <p class="callme__status" data-callme-status role="status" aria-live="polite"></p>
+              </form>
+            </div>
 
-            <article class="project">
-              <div class="project-thumb project-thumb--c">
-                <i data-lucide="sparkles" aria-hidden="true"></i>
+            <dl class="channels">
+              <div data-reveal="fade">
+                <dt>E-mail</dt>
+                <dd><a class="link" href="mailto:adeiltoncorreialima705@gmail.com">adeiltoncorreialima705@gmail.com</a></dd>
               </div>
-              <div class="project-body">
-                <span class="project-tag">TypeScript · JS — 2025</span>
-                <h3 class="project-title">BLIUSS — CRM</h3>
-                <p>
-                  CRM completo para nail designers: cadastro de clientes,
-                  agendamentos, histórico de serviços e painel de acompanhamento
-                  num só lugar.
-                </p>
-                <div class="project-actions">
-                  <a
-                    href="https://bliuss.com.br/"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn-accent btn-sm"
-                  >
-                    <i data-lucide="external-link" aria-hidden="true"></i
-                    ><span>Ver demo</span>
-                  </a>
-                  <span
-                    class="btn btn-ghost btn-sm is-disabled"
-                    aria-disabled="true"
-                    title="Código privado por segurança"
-                  >
-                    <i data-lucide="lock" aria-hidden="true"></i
-                    ><span>Privado</span>
-                  </span>
-                </div>
+              <div data-reveal="fade" style="--i: 1">
+                <dt>WhatsApp</dt>
+                <dd><a class="link" href="https://wa.me/5569992806053" target="_blank" rel="noopener">+55 69 99280-6053<span class="sr-only"> (abre em nova aba)</span></a></dd>
               </div>
-            </article>
+              <div data-reveal="fade" style="--i: 2">
+                <dt>Horários</dt>
+                <dd>Segunda a sexta, das 18h às 23h<br /><span class="muted">Sábado e domingo, sob demanda</span></dd>
+              </div>
+              <div data-reveal="fade" style="--i: 3">
+                <dt>Redes</dt>
+                <dd>
+                  <ul class="socials">
+                    <li><a class="link" href="https://github.com/devadeiltonlima" target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+                    <li><a class="link" href="https://www.linkedin.com/in/adeiltoncorrealima/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (abre em nova aba)</span></a></li>
+                    <li><a class="link" href="https://www.instagram.com/ahadeilton" target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre em nova aba)</span></a></li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
     </main>
 
-    <footer id="contato" class="footer" data-section>
-      <div class="container footer-top">
-        <div class="footer-brand">
-          <a
-            href="#hero"
-            class="brand brand--footer"
-            aria-label="Adeilton Lima — início"
-          >
-            <img
-              src="icones/oficial.jpeg"
-              alt=""
-              class="brand-logo"
-              aria-hidden="true"
-            />
-            <span class="brand-name"
-              >ADEILTON<span class="brand-dot">.</span>LIMA</span
-            >
-          </a>
-          <p class="footer-tagline">
-            Desenvolvedor de software. Transformo desafios em soluções que fazem
-            a diferença.
-          </p>
-
-          <ul class="footer-contacts">
-            <li>
-              <i data-lucide="phone" aria-hidden="true"></i>
-              <a
-                href="https://wa.me/5569992806053"
-                target="_blank"
-                rel="noopener"
-                >+55 69 99280-6053</a
-              >
-            </li>
-            <li>
-              <i data-lucide="mail" aria-hidden="true"></i>
-              <a href="mailto:adeiltoncorreialima705@gmail.com"
-                >adeiltoncorreialima705@gmail.com</a
-              >
-            </li>
-            <li>
-              <i data-lucide="map-pin" aria-hidden="true"></i>
-              <span>Ji-Paraná, Rondônia — Brasil</span>
-            </li>
-          </ul>
-
-          <div class="socials">
-            <a
-              href="https://github.com/devadeiltonlima"
-              target="_blank"
-              rel="noopener"
-              class="social"
-              aria-label="GitHub"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.5 11.5 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                />
-              </svg>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/adeiltoncorrealima/"
-              target="_blank"
-              rel="noopener"
-              class="social"
-              aria-label="LinkedIn"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                />
-              </svg>
-            </a>
-            <a
-              href="https://www.instagram.com/ahadeilton"
-              target="_blank"
-              rel="noopener"
-              class="social"
-              aria-label="Instagram"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.332.014 7.052.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-newsletter">
-          <h2 class="footer-news-title">Vamos conversar</h2>
-          <p>
-            Tem uma ideia, projeto ou oportunidade? Deixa seu e-mail que eu te
-            chamo — respondo em até 24 horas.
-          </p>
-          <form class="newsletter-form" data-newsletter novalidate>
-            <label class="sr-only" for="news-email">Seu e-mail</label>
-            <input
-              type="email"
-              id="news-email"
-              name="email"
-              placeholder="seu@email.com"
-              required
-              autocomplete="email"
-            />
-            <button type="submit" class="btn btn-accent">
-              <span>Enviar</span>
-              <i data-lucide="send" aria-hidden="true"></i>
-            </button>
-          </form>
-          <p
-            class="newsletter-status"
-            data-newsletter-status
-            role="status"
-            aria-live="polite"
-          ></p>
-        </div>
-      </div>
-
-      <div class="container footer-bottom">
-        <p>© 2025 Adeilton Lima. Feito com código e propósito.</p>
-        <nav class="footer-links" aria-label="Links do rodapé">
-          <a href="#sobre">Sobre</a>
-          <a href="#servicos">Serviços</a>
-          <a href="#projetos">Projetos</a>
-        </nav>
+    <footer class="footer">
+      <div class="container grid footer__inner label">
+        <p>© <span data-year>2026</span> Adeilton Lima</p>
+        <p>Feito com código e propósito em Ji-Paraná, Rondônia</p>
+        <a class="footer__top" href="#topo">
+          Voltar ao topo
+          <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg>
+        </a>
       </div>
     </footer>
-
-    <button
-      id="backToTop"
-      class="back-to-top"
-      type="button"
-      aria-label="Voltar ao topo"
-    >
-      <i data-lucide="arrow-up" aria-hidden="true"></i>
-    </button>
-
-    <script src="js/script.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        if (window.lucide) window.lucide.createIcons();
-
-        const titleEl = document.querySelector("[data-hero-title]");
-        const prev = document.querySelector(".hero-arrow--prev");
-        const next = document.querySelector(".hero-arrow--next");
-        const frases = [
-          "Eu transformo desafios em soluções reais",
-          "Código limpo e direto ao ponto",
-          "Da ideia ao sistema no ar",
-        ];
-        let i = 0;
-        const reduceMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
-
-        const render = () => {
-          if (!titleEl) return;
-          titleEl.textContent = frases[i];
-          if (!reduceMotion) {
-            titleEl.classList.remove("is-in");
-            void titleEl.offsetWidth;
-            titleEl.classList.add("is-in");
-          }
-        };
-        const go = (dir) => {
-          i = (i + dir + frases.length) % frases.length;
-          render();
-        };
-
-        if (prev && next && titleEl) {
-          prev.addEventListener("click", () => go(-1));
-          next.addEventListener("click", () => go(1));
-          if (!reduceMotion) {
-            setInterval(() => go(1), 6000);
-          }
-        }
-
-        const form = document.querySelector("[data-newsletter]");
-        const status = document.querySelector("[data-newsletter-status]");
-        if (form) {
-          form.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const email = form.querySelector("#news-email").value.trim();
-            const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-            if (!valido) {
-              if (status) {
-                status.textContent = "Digite um e-mail válido, por favor.";
-                status.classList.add("is-error");
-              }
-              return;
-            }
-            if (status) {
-              status.textContent =
-                "Show! Abrindo o Whatsapp para a gente conversar...";
-              status.classList.remove("is-error");
-            }
-            const msg = encodeURIComponent(
-              `Olá, Adeilton! Meu e-mail é ${email} e quero conversar sobre um projeto.`,
-            );
-            window.open(
-              `https://wa.me/5569992806053?text=${msg}`,
-              "_blank",
-              "noopener",
-            );
-            form.reset();
-          });
-        }
-      });
-    </script>
   </body>
 </html>

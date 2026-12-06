@@ -1,0 +1,150 @@
+/* Sobre: foto e texto em composição assimétrica, com parallax contido na foto. */
+
+.about__grid {
+  row-gap: var(--space-7);
+}
+
+.about__text {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.about__text p {
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.about__text .lead {
+  max-width: 30ch;
+}
+
+.about__figure {
+  grid-column: 1 / -1;
+  position: relative;
+}
+
+.about__photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.about__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * -10%), 0) scale(1.14);
+}
+
+.about__figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+
+.facts {
+  grid-column: 1 / -1;
+  border-top: var(--border);
+}
+
+.facts > div {
+  display: grid;
+  gap: var(--space-1) var(--gutter);
+  padding-block: var(--space-4);
+  border-bottom: var(--border);
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Experiência profissional dentro da ficha */
+.exp {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.exp__role strong {
+  font-weight: 600;
+}
+
+.exp__list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  max-width: 62ch;
+}
+
+.exp__list li {
+  position: relative;
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.exp__list li::before {
+  /* glifo em vez de linha de 1px: segue a linha de base do texto e não borra
+     quando o item cai em meio pixel. O "/ ''" esconde o traço do leitor de tela. */
+  content: "—" / "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .about__text {
+    grid-column: 1 / span 4;
+  }
+
+  .about__figure {
+    grid-column: 5 / -1;
+    margin-top: var(--space-8);
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(8rem, 1fr) 3fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about__text {
+    grid-column: 1 / span 6;
+    padding-top: var(--space-6);
+  }
+
+  .about__figure {
+    grid-column: 8 / -1;
+    margin-top: 0;
+  }
+
+  .facts {
+    grid-column: 4 / -1;
+    margin-top: var(--space-6);
+  }
+
+  .facts > div {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+
+  .facts dt {
+    grid-column: 1 / span 3;
+  }
+
+  .facts dd {
+    grid-column: 4 / -1;
+  }
+}
