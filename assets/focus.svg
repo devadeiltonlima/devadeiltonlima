@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="130" viewBox="0 0 900 130" role="img" aria-labelledby="title">
+  <title id="title">Engineering focus: AI, software, and product design</title>
+  <defs><style>
+  .h{font:600 19px system-ui,-apple-system,Segoe UI,sans-serif;fill:#e8eef8}
+  .s{font:12px ui-monospace,Consolas,monospace;fill:#9fb1c8;letter-spacing:.3px}
+  .line{stroke-dasharray:260;stroke-dashoffset:0;animation:draw 1.9s ease-out both}
+  .b{animation:draw 1.9s .2s ease-out both}.c{animation:draw 1.9s .4s ease-out both}
+  @keyframes draw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style></defs>
+  <g fill="#111923" stroke="#34455a"><rect x="1" y="1" width="290" height="128" rx="12"/><rect x="305" y="1" width="290" height="128" rx="12"/><rect x="609" y="1" width="290" height="128" rx="12"/></g>
+  <g stroke="#8be9d1" stroke-width="2" fill="none"><path class="line" d="M20 110H272"/><path class="line b" d="M324 110H576"/><path class="line c" d="M628 110H880"/></g>
+  <g class="s"><text x="20" y="30">01 / INTELLIGENCE</text><text x="324" y="30">02 / SYSTEMS</text><text x="628" y="30">03 / EXPERIENCE</text></g>
+  <g class="h"><text x="20" y="65">AI Engineering</text><text x="324" y="65">Software Engineering</text><text x="628" y="65">Product &amp; Design</text></g>
+  <g class="s"><text x="20" y="89">Agents · Context · Evaluation</text><text x="324" y="89">Architecture · Reliability</text><text x="628" y="89">SaaS · UI/UX · Design Systems</text></g>
+</svg>
