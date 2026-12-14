@@ -1,57 +1,72 @@
-## Building in public
 
 <div align="center">
 
 # ADEILTON CORRÊA LIMA
 
-> Technical founder
+`Technical Founder` · `Software Engineering` · `AI Systems Builder`
 
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/hero?username=devadeiltonlima&theme=satan&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F93473052%3Fu%3D4799f4d03ced4b7d3073558a92a76568a07e9e77%26v%3D4" alt="devadeiltonlima hero visual" />
-</p>
+Construindo produtos digitais, sistemas inteligentes e experiências que resolvem problemas reais.
+
+[Website](https://devadeiltonlima.netlify.app) · [GitHub](https://github.com/devadeiltonlima)
 
 </div>
 
-## The point of view
+---
 
-> # Olá, eu sou o Adeilton Lima!  
-🎓 Estudante de Engenharia de Software  
-💻 Apaixonado por tecnologia, design e soluções criativas
+### About me
 
-- 🌐 [Website](devadeiltonlima.netlify.app)
-- 👥 **2** followers · **0** following
+Sou estudante de Engenharia de Software, desenvolvedor e designer, com foco na construção de produtos digitais e sistemas de inteligência artificial.
 
-*Small, useful work over vague claims.*
+Meu interesse está na interseção entre engenharia de software, inteligência artificial, automação, segurança e design de interfaces.
 
-## What I’m shipping
+Atualmente, desenvolvo soluções que combinam inteligência, eficiência operacional e experiência do usuário.
 
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/highlights?username=devadeiltonlima&theme=satan&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F93473052%3Fu%3D4799f4d03ced4b7d3073558a92a76568a07e9e77%26v%3D4" alt="devadeiltonlima highlights visual" />
-</p>
+### What I'm building
 
-<p><b>ADEILTON CORRÊA LIMA</b> is shipping 4 public projects with 9 stars of proof.</p>
+| Project | Description |
+| :--- | :--- |
+| **Bliuss** | SaaS de atendimento inteligente, automação e agendamento para profissionais da beleza. |
+| **GODMODE** | Sistema de engenharia multiagente para Claude Code e Codex, com 260 especialistas, orquestração dinâmica, inteligência matemática e auditoria independente. |
+| **[ClawFast](https://github.com/devadeiltonlima/ClawFast-)** | Agente de inteligência artificial voltado à auditoria de segurança, identificação de vulnerabilidades e testes autorizados. |
+| **[PDV Controll](https://github.com/devadeiltonlima/pdvcontroll)** | Projeto de software voltado à gestão de pontos de venda. |
+| **[Simulator OSI](https://github.com/devadeiltonlima/simulatorOSI)** | Projeto educacional relacionado ao modelo de comunicação OSI. |
 
-## Products and proof
+### Engineering interests
 
-<table>
-<tr><td width="32%"><b><a href="https://github.com/devadeiltonlima/ClawFast-">ClawFast-</a></b></td><td>Powerful, advanced endpoint pentesting agent with the ability to easily find vulnerabilities.<br/><sub>open source · 8 stars</sub></td></tr>
-<tr><td width="32%"><b><a href="https://github.com/devadeiltonlima/devadeiltonlima">devadeiltonlima</a></b></td><td>A selected project from this GitHub profile.<br/><sub>JavaScript · 1 stars</sub></td></tr>
-<tr><td width="32%"><b><a href="https://github.com/devadeiltonlima/pdvcontroll">pdvcontroll</a></b></td><td>A selected project from this GitHub profile.<br/><sub>JavaScript · 0 stars</sub></td></tr>
-<tr><td width="32%"><b><a href="https://github.com/devadeiltonlima/simulatorOSI">simulatorOSI</a></b></td><td>A selected project from this GitHub profile.<br/><sub>JavaScript · 0 stars</sub></td></tr>
-</table>
+```text
+Artificial Intelligence
+├── Agentic Engineering
+├── Prompt & Context Engineering
+├── Multi-Agent Orchestration
+└── AI Evaluation & Reliability
 
-## Momentum
+Software Engineering
+├── Software Architecture
+├── Full-Stack Development
+├── Cybersecurity
+└── Performance & Scalability
 
-<table>
-<tr><td align="center"><b>4</b><br/><sub>repos</sub></td><td align="center"><b>9</b><br/><sub>stars</sub></td><td align="center"><b>165</b><br/><sub>contributions</sub></td></tr>
-</table>
+Product & Design
+├── SaaS Engineering
+├── UI/UX Design
+├── Human-Computer Interaction
+└── Design Systems
+```
 
-## Start a conversation
+### Engineering philosophy
 
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/social?username=devadeiltonlima&theme=satan&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F93473052%3Fu%3D4799f4d03ced4b7d3073558a92a76568a07e9e77%26v%3D4" alt="devadeiltonlima social visual" />
-</p>
+- Simplicity over unnecessary complexity.
+- Evidence over assumptions.
+- Security by design.
+- Quality through independent verification.
+- Intelligence through continuous improvement.
 
-<a href="https://github.com/devadeiltonlima">GitHub</a> · <a href="https://devadeiltonlima.netlify.app">Website</a>
+---
 
-<p align="center"><sub>ADEILTON CORRÊA LIMA · Founder profile generated with <a href="https://www.gitskins.com/readme-generator">GitSkins</a></sub></p>
+<div align="center">
+
+**Build with purpose. Engineer with precision.**
+
+<sub>ADEILTON CORRÊA LIMA · BUILDING IN PUBLIC</sub>
+
+</div>
