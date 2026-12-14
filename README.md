@@ -1,72 +1,53 @@
-
 <div align="center">
+  <img src="./assets/hero.svg" width="100%" alt="Adeilton Corrêa Lima | Technical Founder, Software Engineering and AI Systems" />
 
-# ADEILTON CORRÊA LIMA
+  <br />
 
-`Technical Founder` · `Software Engineering` · `AI Systems Builder`
+  [**PORTFOLIO**](https://devadeiltonlima.netlify.app) &nbsp; · &nbsp; [**GITHUB**](https://github.com/devadeiltonlima)
 
-Construindo produtos digitais, sistemas inteligentes e experiências que resolvem problemas reais.
-
-[Website](https://devadeiltonlima.netlify.app) · [GitHub](https://github.com/devadeiltonlima)
-
+  <sub>BUILDING IN PUBLIC · BRAZIL</sub>
 </div>
 
 ---
 
-### About me
+## 01 / About
 
-Sou estudante de Engenharia de Software, desenvolvedor e designer, com foco na construção de produtos digitais e sistemas de inteligência artificial.
+Estudante de Engenharia de Software, desenvolvedor, designer e fundador técnico da **Bliuss**. Construo produtos digitais na interseção entre engenharia de software, inteligência artificial e experiência do usuário.
 
-Meu interesse está na interseção entre engenharia de software, inteligência artificial, automação, segurança e design de interfaces.
+Meu foco é transformar problemas reais em sistemas úteis, seguros e evolutivos, com atenção à arquitetura, à automação e à qualidade da implementação.
 
-Atualmente, desenvolvo soluções que combinam inteligência, eficiência operacional e experiência do usuário.
+## 02 / Selected projects
 
-### What I'm building
-
-| Project | Description |
+| Projeto | Engenharia e propósito |
 | :--- | :--- |
-| **Bliuss** | SaaS de atendimento inteligente, automação e agendamento para profissionais da beleza. |
-| **GODMODE** | Sistema de engenharia multiagente para Claude Code e Codex, com 260 especialistas, orquestração dinâmica, inteligência matemática e auditoria independente. |
-| **[ClawFast](https://github.com/devadeiltonlima/ClawFast-)** | Agente de inteligência artificial voltado à auditoria de segurança, identificação de vulnerabilidades e testes autorizados. |
-| **[PDV Controll](https://github.com/devadeiltonlima/pdvcontroll)** | Projeto de software voltado à gestão de pontos de venda. |
-| **[Simulator OSI](https://github.com/devadeiltonlima/simulatorOSI)** | Projeto educacional relacionado ao modelo de comunicação OSI. |
+| **Bliuss** | SaaS de atendimento inteligente e agendamento para profissionais da beleza. |
+| **GODMODE** | Sistema de engenharia multiagente para Claude Code e Codex, com 260 especialistas, roteamento matemático e orquestração agêntica. Em evolução e homologação. |
+| **[ClawFast ↗](https://github.com/devadeiltonlima/ClawFast-)** | Agente de IA para auditoria de segurança e identificação de vulnerabilidades em ambientes autorizados. |
+| **[PDV Controll ↗](https://github.com/devadeiltonlima/pdvcontroll)** | Projeto disponível no GitHub. |
+| **[Simulator OSI ↗](https://github.com/devadeiltonlima/simulatorOSI)** | Projeto disponível no GitHub. |
 
-### Engineering interests
+## 03 / Engineering focus
 
-```text
-Artificial Intelligence
-├── Agentic Engineering
-├── Prompt & Context Engineering
-├── Multi-Agent Orchestration
-└── AI Evaluation & Reliability
+<div align="center">
+  <img src="./assets/focus.svg" width="100%" alt="Áreas de interesse: AI Engineering, Software Engineering, Product and Design" />
+</div>
 
-Software Engineering
-├── Software Architecture
-├── Full-Stack Development
-├── Cybersecurity
-└── Performance & Scalability
+| AI Engineering | Software Engineering | Product & Design |
+| :--- | :--- | :--- |
+| Agentic systems | Software architecture | SaaS development |
+| Prompt & context engineering | Full-stack development | UI/UX design |
+| AI evaluation | Security & reliability | Design systems |
 
-Product & Design
-├── SaaS Engineering
-├── UI/UX Design
-├── Human-Computer Interaction
-└── Design Systems
-```
+## 04 / Principles
 
-### Engineering philosophy
+> Build with purpose. Engineer with precision.
 
-- Simplicity over unnecessary complexity.
-- Evidence over assumptions.
-- Security by design.
-- Quality through independent verification.
-- Intelligence through continuous improvement.
+`Evidence over assumptions` · `Security by design` · `Simplicity over complexity`
 
 ---
 
 <div align="center">
-
-**Build with purpose. Engineer with precision.**
-
-<sub>ADEILTON CORRÊA LIMA · BUILDING IN PUBLIC</sub>
-
+  <sub>DESIGN · ENGINEERING · INTELLIGENCE</sub>
+  <br />
+  <sub>© Adeilton Corrêa Lima</sub>
 </div>
